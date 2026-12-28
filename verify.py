@@ -1,0 +1,397 @@
+#!/usr/bin/env python3
+"""Exact finite checks for moving centers and hard spectral windows.
+
+Runs with Python 3.9+ and the standard library. No network, files, or random
+inputs. These are finite algebra and examples, not the continuum proof.
+"""
+from fractions import Fraction as Q
+from itertools import product, combinations, combinations_with_replacement
+from math import ceil, factorial
+from collections import Counter
+
+
+counts = Counter()
+
+
+def check(name, condition, *data):
+    if not condition:
+        raise AssertionError((name, data))
+    counts[name] += 1
+
+
+def ceil_pow2(x):
+    k = 0
+    while 2**k < x:
+        k += 1
+    return k
+
+
+def constants():
+    # Taking powers of 1/c at the least possible value checks the worst
+    # end of the monotone majorants used in sections 4 and 5.
+    c0 = Q(1, 1024)
+    for tag, lhs, rhs in (
+        ("density_start", 40*c0**21, c0**7),
+        ("direction_difference", 40*c0**21, c0**8/32),
+        ("ratio_exponent", 30000*16*c0**2, 1),
+        ("digit_gap", 24*c0**2+c0**5+Q(1, 16), Q(1, 2)),
+        ("coefficient_cost", 9+10**5*33*c0**3, 10),
+        ("cover_cost", 3*c0*(10+1000*c0**11), 1),
+        ("digit_count_loss", 120*c0**13+c0, Q(1, 2)),
+        ("parent_separation", 100*c0**21, 1),
+        ("projection_slack", 184*c0, 1),
+        ("phase_error", 100*c0**22, 3),
+        ("directions_fit", 150*c0, 1),
+    ):
+        check("uniform power majorants", lhs < rhs, tag, lhs, rhs)
+    for q in sorted({Q(j, 100) for j in range(1, 101)} |
+                    {Q(1, 2**j) for j in range(1, 45)}):
+        c = q / 1024
+        ell = Q(1, 8*ceil(2/c))
+        dstar = ell*c**22
+        gain = q*dstar/16
+        S = 1+q
+        check("cap and total gain", c/24 <= ell <= c/16 and
+              (Q(1, 8)/ell).denominator == 1 and
+              (q/2-256*c)*dstar/S >= 2*gain > 0, q)
+        check("early and late step", min(2*c-8*ell, 2*c-dstar-8*ell) >
+              8*c*(Q(1, 8)-8*ell), q)
+        check("two step minimizer", (8*c-2*c)*ell > 0 and
+              8*c*ell >= 2*c*ell and 16*c < 1, q)
+        if q == 1:
+            check("explicit gain", gain == Q(1, 2**238))
+            check("residual exponent", 4*Q(7, 40) == Q(7, 10))
+        H = ceil_pow2(c**-2)
+        b = c**6
+        m = ceil(2/c)
+        J = ceil((1-c/2)/b)
+        check("ratio packing", 2**H*c > 2*(H+1) and
+              c**-2 <= 2**H < 2*c**-2, q)
+        check("density and denominator", 40*c**21 < b*c and
+              40*c**21 < b*c*c/32 and m*c >= 2, q)
+        expo, loss = 10000, Q(0)
+        for j in range(H):
+            check("denominator recurrence", loss == 2*b*(2**(j+1)-j-2)
+                  and loss+2*b*(j+1) <= 2**(H+2)*b, q, j)
+            # Numerator recurrence in (23)-(24). Add eQ only if needed.
+            plus = lambda x, y: x+y+1000
+            mult = lambda x, y: x+y+min(x, y)+1000
+            f = plus(expo, expo)
+            two_f = plus(f, f)
+            new_num = plus(mult(two_f, expo), mult(plus(f, f), expo))
+            new_den = mult(plus(two_f, two_f), expo)
+            check("cover recurrence", max(new_num, new_den) <= 16*expo)
+            expo *= 16
+            loss = 2*loss+2*b*(j+1)
+        check("polynomial complexity", 3*expo <= c**-10 and
+              3*m*c**-10 + 10**5*33*c**-2*J <= 10*c**-11 and
+              (10*c**-11+1000)*m*J <= c**-19, q)
+        check("digit string separation", m*2**(H+2)*b+b+
+              b*(1+c/16)*(J-1) < 1 and J <= c**-6, q)
+        check("digit string growth", b*J-40*m*J*c**21 > 1-c+c**2)
+        check("all angular losses fit", 184 < 1/c and
+              100*c**21 <= 1 and 16*c*100/c > 6+28 and
+              dstar <= ell*c**22)
+    # Bookkeeping in powers K^e, and in powers B^e from section 5.
+    for need, budget in (
+        (2+2-32, -28), (-28+18, -4), (32+7, 40), (3+40, 48),
+        (2*48+6, 120), (2*120+48+2*40, 400),
+        (400+48+6, 600), (120+4, 124),
+        (14-1, 15), (1+4+15, 20), (20+3*50, 180),
+        (2*20+50, 91), (6+100+32, 150), (180+1, 184)
+    ):
+        check("loss ledger", need <= budget, need, budget)
+
+
+def geometry():
+    # Upper half-plane. B=log(y)-log((u-b)^2+y^2).
+    for u, b, y in product(range(-3, 4), range(-4, 5),
+                           (Q(1, 3), Q(1), Q(2), Q(7, 2))):
+        a = u-b
+        d = a*a+y*y
+        Bu, By = -2*a/d, 1/y-2*y/d
+        Buu, Byy = -2/d+4*a*a/d**2, -1/y**2-2/d+4*y*y/d**2
+        check("Busemann equations", y*y*(Bu**2+By**2) == 1 and
+              y*y*(Buu+Byy) == -1)
+        tang_u, tang_y = y*(2/d-4*a*a/d**2), -4*y*y*a/d**2
+        check("angular density", abs(y*Bu*tang_y-y*By*tang_u) == 2*y/d)
+    for x, z, y in product(range(1, 9), range(1, 9), range(-7, 1)):
+        if x == z:
+            continue
+        X, Z, Y = Q(x), Q(z), Q(y)
+        kx = 2/(X-Y)**2
+        kz = 2/(Z-Y)**2
+        ratio = ((X-Y)/(Z-Y))**2
+        deriv = -2*(X-Y)/(Z-Y)**2+2*(X-Y)**2/(Z-Y)**3
+        check("log phase direction", kz/kx == ratio and
+              deriv == 2*(X-Y)*(X-Z)/(Z-Y)**3 and deriv != 0)
+    # Normal point over height Y on the axis with endpoints 0, infinity.
+    for j in range(1, 12):
+        t = Q(j, 12)
+        th, sh = 2*t/(1+t*t), (1-t*t)/(1+t*t)
+        for Y in (Q(1), Q(2, 3), Q(4)):
+            u, y = Y*th, Y*sh
+            check("common normal factor", y/Y == sh == y*Y/(u*u+y*y))
+
+
+def grid(E):
+    return {x//1 for x in E}
+
+
+def dif(A, B):
+    return {x-y for x in A for y in B}
+
+
+def graph_checks():
+    universe = [Q(-5, 3), Q(-1, 3), Q(0), Q(2, 3), Q(5, 3)]
+    sets = [set(z) for n in (1, 2, 3) for z in combinations(universe, n)]
+    pairs = {(i, j): dif(a, b) for i, a in enumerate(sets)
+             for j, b in enumerate(sets)}
+    bins = {k: len(grid(v)) for k, v in pairs.items()}
+    for i, j, k in product(range(len(sets)), repeat=3):
+        check("exact Ruzsa triangle", len(pairs[i, k])*len(sets[j])
+              <= len(pairs[i, j])*len(pairs[j, k]))
+        check("mesh triangle", bins[i, k]*len(grid(sets[j]))
+              <= 16*bins[i, j]*bins[j, k])
+    for slope in (Q(2, 3), Q(3, 2), Q(-1), Q(5, 4)):
+        for a, v, u, b in product(range(-2, 3), repeat=4):
+            triple = (a-slope*v, u-slope*v, u-slope*b)
+            x, y, z = triple
+            target = a-slope*b
+            check("three-edge record", x-y+z == target and
+                  -1 <= target//1 - (x//1-y//1+z//1) <= 1)
+    for P1, P2, P3, P4 in product(range(-2, 3), repeat=4):
+        if P3 == P4:
+            continue
+        R = Q(P1-P2, P3-P4)
+        if not 0 <= R <= 1:
+            continue
+        for e, den in product((0, 1), (3, -5)):
+            D = P3-P4
+            compound = Q(2*D*P2+(P1-P2+e*D)*P3, 4*D*den)
+            check("common denominator update", compound ==
+                  (Q(P2, den)+(R+e)/2*Q(P3, den))/2)
+    # Check the constructive squaring step with a gap in the ratios.
+    for data in ((0, 1, 5), (0, 2, 8, 10), (1, 7, 20), (2, 5)):
+        ratios = {Q(x-y, v-w) for x, y, v, w in product(data, repeat=4)
+                  if v != w and 0 <= Q(x-y, v-w) <= 1}
+        for r, e in product(ratios, (0, 1)):
+            t = (r+e)/2
+            gap = min(abs(t-y) for y in ratios)
+            if gap:
+                Y = sorted((x+t*y)/2 for x, y in product(data, repeat=2))
+                check("separated squaring", len(set(Y)) == len(data)**2 and
+                      min(v-u for u, v in zip(Y, Y[1:])) >= gap/2)
+
+
+def fourth_moment():
+    # Fourth roots of unity give a finite exact model of (31)-(32).
+    # All sums and squared magnitudes here are Gaussian integers.
+    char = (1+0j, 1j, -1+0j, -1j)
+    sq = lambda z: int(z.real)**2+int(z.imag)**2
+    for U, V in product(combinations_with_replacement(range(4), 3), repeat=2):
+        freqs = [k*(u-v) for k in (1, 2, 3) for u, v in product(U, repeat=2)]
+        hat = lambda z: sum(char[(z*x) % 4] for x in V)
+        mean = sum(sq(hat(z)) for z in freqs)
+        lhs = sum(sq(hat(z-t)) for z, t in product(freqs, repeat=2))
+        rhs = sum(sq(sum(char[((x-y)*z) % 4] for z in freqs))
+                  for x, y in product(V, repeat=2))
+        check("shared-law covariance", lhs == rhs and
+              lhs*len(V)**2 >= mean*mean)
+
+
+def path_tests():
+    # f and g have reversed complementary increments, the equality case.
+    for rates in product(range(3), repeat=7):
+        f, g = [0], [0]
+        for a, b in zip(rates, reversed(rates)):
+            f.append(f[-1]+a)
+            g.append(g[-1]+2-b)
+        check("complementary prefix", all(
+            f[t]+g[-1]-g[7-t] == 2*t and g[t]+f[-1]-f[7-t] == 2*t
+            for t in range(8)))
+        d = Q(1, 7)
+        for t in range(7):
+            # Finite tests for the Stieltjes start sampling (40).
+            check("positive translation sampling",
+                  d*(f[t+1]-f[t])*(f[min(t+2, 7)]-f[t]) ==
+                  d*rates[t]*sum(rates[t:t+2]))
+        # Discrete covering version of the one-sided bad-start estimate.
+        for c in (Q(1, 4), Q(1, 2), Q(3, 4)):
+            bad = [j for j in range(7) if any(
+                f[k]-f[j] < c*(k-j) for k in range(j+1, 8))]
+            check("bad start cover", sum(rates[j] for j in bad) <= 14*c)
+    # Layer-cake inequality (37) for equal mass transports with a shifted
+    # threshold. Atom endpoints are handled by exact truncated lengths.
+    for i, j, D in product(range(11), range(11), range(1, 11)):
+        if i+j >= D:
+            check("cutoff integration", min(i, D)+min(j, D) >= D and
+                  all(int(i <= r)+int(j < D-r) <= 1 for r in range(D)))
+    for S in range(9, 17):
+        for left in range(17-S):
+            for right in range(17-S-left):
+                if left+right != 16-S:
+                    continue
+                for cost in range(17):
+                    if cost+left+right >= 8:
+                        check("moving center mass", cost >= S-8)
+    for a, b in product(range(1, 21), range(11, 20)):
+        if a+b >= 20:
+            continue
+        alpha, beta = Q(a, 20), Q(b, 20)
+        mid = (alpha-beta)/2
+        for j in range(-10, 11):
+            t = mid+Q(j, 20)
+            check("packet intersection", t-1 <= -beta < alpha <= t+1 and
+                  1-beta > alpha and 2*beta > 1)
+    check("exact packet band filtering", 1-16*Q(2, 100)**2 > Q(98, 100))
+    check("filtered packet interior", Q(-3, 20)-Q(2, 5) > -Q(3, 5) and
+          Q(-3, 20)+Q(2, 5) < Q(3, 10))
+
+
+
+def spectral_tests():
+    # Symmetric time moments for the two width losses.
+    moment = lambda j: Q(0) if j % 2 else Q(1, j+1)
+    check("symmetric time moments", moment(2) == Q(1, 3) and
+          2*moment(2)+2*moment(1)**2 == Q(2, 3))
+    for b in [Q(i, 10) for i in range(501)]+[Q(1, 10**103), Q(100)]:
+        n = ceil(8*(1+b))
+        N = 16*n
+        A = Q((2*N)**(n-1), factorial(n-1))
+        check("Lagrange exponent", A <= 128**(n-1) and N <= 2**n and
+              8*N*A**2 <= 2**(15*n) and 15*n <= 135*(1+b))
+        check("interpolation tail", b/N <= Q(1, 128) and
+              Q(n, 4)*Q(3, 8)**n < Q(1, 16) and
+              2*(1+b*b)*(b**n/factorial(n))**2 < Q(1, 16)**2)
+        check("hit threshold", Q(1, 4)-b/N > Q(3, 16) and
+              Q(3, 16)-Q(n, N) == Q(1, 8) and
+              Q(1, 8) > (Q(1, 16)+Q(1, 4))**2)
+    for n in range(1, 151):
+        check("sinc bound", (1-Q(1, 6*n))**(2*n) >= Q(2, 3) and
+              n <= (2*n-1)**2)
+    # Exact interpolation on many subsets. Scaling the denominator grid
+    # does not affect the Lagrange coefficients at the origin.
+    for n in range(1, 8):
+        N = 16*n
+        indices = sorted(set([1, 2, 3, 5, N//3, N//2, N-4, N-2, N-1, N]))
+        for chosen in combinations(indices, n):
+            nodes = [Q(2*j-1, 2*N) for j in chosen]
+            weights = []
+            for k, x in enumerate(nodes):
+                coef = Q(1)
+                for y in nodes:
+                    if x != y:
+                        coef *= -y/(x-y)
+                weights.append(coef)
+                check("coefficient bound", abs(coef) <=
+                      Q(N**(n-1), factorial(k)*factorial(n-1-k)))
+            check("coefficient sum", sum(abs(x) for x in weights) <=
+                  Q((2*N)**(n-1), factorial(n-1)))
+            for r in range(n):
+                check("interpolation exactness", sum(
+                    w*x**r for w, x in zip(weights, nodes)) == int(r == 0))
+    # Binary simultaneous readings form a probability and preserve the
+    # individual expectations. Endpoint probabilities 0 and 1 are included.
+    for ps in product((Q(0), Q(1, 3), Q(1, 2), Q(1)), repeat=4):
+        weights = {}
+        for omega in product((0, 1), repeat=len(ps)):
+            mass = Q(1)
+            for p, bit in zip(ps, omega):
+                mass *= p if bit else 1-p
+            weights[omega] = mass
+        check("binary readout norm", sum(weights.values()) == 1)
+        for j, p in enumerate(ps):
+            check("binary readout marginal", sum(
+                v for k, v in weights.items() if k[j]) == p)
+    # Fourier projection on Z/4Z, including repeated frequencies.
+    roots = (1+0j, 1j, -1+0j, -1j)
+    sq = lambda z: int(z.real)**2 + int(z.imag)**2
+    for spec in combinations_with_replacement(range(4), 3):
+        for chi in product(range(3), repeat=4):
+            if not any(chi):
+                continue
+            coeff = (1+2j, -1+1j, 2-3j)
+            # Arbitrary linear readout of filtered coordinates.
+            lhs = sum(sq(sum(z*chi[(p-r) % 4] for p, z in zip(spec, coeff)))
+                      for r in range(4))
+            rhs = 0
+            for s in range(4):
+                fhat = sum(x*roots[(-s*t) % 4] for t, x in enumerate(chi))
+                wave = sum(z*roots[(s*p) % 4] for p, z in zip(spec, coeff))
+                rhs += sq(fhat)*sq(wave)
+            check("spectral Plancherel", 4*lhs == rhs)
+    # The order of compressing and exponentiating matters.
+    for r in range(2, 101):
+        check("compression order", Q(1, r) < (1+Q(1, r*r))/2)
+
+
+def measured_returns():
+    # Test (48a) on exact noncommuting rotations and rank-two cutoffs.
+    # The two generators rotate (0,2) and (1,2); all three coordinates
+    # have different roles before the final projection.
+    for a, d in ((Q(3, 5), Q(4, 5)), (Q(5, 13), Q(12, 13))):
+        I = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
+        P = I[:2]+((0, 0, 0),)
+        rots = [((a, 0, s*d), (0, 1, 0), (-s*d, 0, a)) for s in (-1, 1)]
+        rots += [((1, 0, 0), (0, a, s*d), (0, -s*d, a)) for s in (-1, 1)]
+
+        def tr(A):
+            return tuple(zip(*A))
+
+        def mm(A, B):
+            return tuple(tuple(sum(x*y for x, y in zip(row, col))
+                               for col in tr(B)) for row in A)
+
+        def avg(mats):
+            return tuple(tuple(sum(Q(t[i][j]) for t in mats)/len(mats)
+                               for j in range(3)) for i in range(3))
+
+        def trace(A):
+            return sum(A[i][i] for i in range(3))
+
+        check("noncommuting tests", mm(rots[0], rots[2]) !=
+              mm(rots[2], rots[0]) and all(mm(tr(u), u) == I for u in rots))
+        loss = avg([mm(mm(tr(u), P), u) for u in rots])
+        rho = (1+a*a)/2
+        check("average projection", loss ==
+              ((rho, 0, 0), (0, rho, 0), (0, 0, d*d)))
+        # rho may be smaller than d^2. The conditional inequality on the
+        # full space uses max(rho,d^2), even when the vectors lie in ran P.
+        H = P
+        for m in range(1, 20):
+            H = avg([mm(mm(P, mm(mm(u, H), tr(u))), P) for u in rots])
+            check("iterated trace", trace(H) == 2*rho**m <=
+                  2*max(rho, d*d)**m)
+        for m in range(1, 5):
+            total = Q(0)
+            for word in product(rots, repeat=m):
+                Z = P
+                for U in word:
+                    Z = mm(P, mm(U, Z))
+                total += trace(mm(tr(Z), Z))
+            check("explicit word trace", total/len(rots)**m == 2*rho**m)
+    # Squared triangle bound for positive B0 in the proof of (48).
+    for a, b, c, d, e in product(range(-2, 3), repeat=5):
+        check("positive block comparison", (a*c+b*d+e)**2 <=
+              2*(a*c+b*d)**2+2*e**2)
+    check("grid margin", (2-Q(1, 8)-1)/2 > Q(1, 4))
+
+
+def main():
+    constants()
+    geometry()
+    graph_checks()
+    fourth_moment()
+    path_tests()
+    spectral_tests()
+    measured_returns()
+    for title, count in counts.items():
+        print(f"{title:34s} {count:7d}")
+    print(f"PASS: {sum(counts.values()):,} exact finite checks in {len(counts)} groups")
+    print("No analytic estimate or eigenfunction limit was machine-certified.")
+
+
+if __name__ == "__main__":
+    main()
+

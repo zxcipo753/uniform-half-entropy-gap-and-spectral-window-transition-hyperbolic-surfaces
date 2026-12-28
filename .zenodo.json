@@ -1,0 +1,29 @@
+{
+  "title": "A uniform gap above half entropy and the spectral window transition on hyperbolic surfaces",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "On every closed surface of curvature -1, each semiclassical limit of normalized Laplace eigenfunctions has time-one entropy at least 1/2+2^(-238). The same bound holds for spectral windows of width o(1/log R) in the frequency R. For windows of half-width b/log R, the infimum of limiting entropies is positive for each fixed b and decays exponentially in b, up to constants in the exponent. If b tends to infinity, suitably chosen windows admit limits supported on a single oriented closed geodesic. We prove a lower bound for a time-averaged operator on an entire unit frequency band. A positive gain uniform over the coding functions holds precisely when the observation centers range over an interval longer than log R. The proof combines a projection estimate for the logarithmic boundary phase with a sampling identity for translated states.",
+  "publication_date": "2026-12-29",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "language": "eng",
+  "license": "CC-BY-4.0",
+  "access_right": "open",
+  "keywords": [
+    "quantum limits",
+    "metric entropy",
+    "hyperbolic surfaces",
+    "geodesic flow",
+    "spectral windows",
+    "semiclassical analysis"
+  ]
+}

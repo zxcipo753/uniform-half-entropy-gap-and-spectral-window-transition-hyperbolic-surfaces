@@ -1,0 +1,2066 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.92in,
+  hcentering,top=1.05in,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{
+  pdftitle={A uniform gap above half entropy and the spectral window transition on hyperbolic surfaces},
+  pdfauthor={Qian Peng and Peiwei Wu},
+  pdfsubject={Semiclassical measures and the entropy of geodesic flow}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\paper}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\sect}[1]{Section~\ref{sec:#1}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.35em}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\raggedbottom
+\title{\vspace{-1.7em}\Large\bfseries A uniform gap above half entropy and the spectral\\[3pt]
+window transition on hyperbolic surfaces}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}
+\and Peiwei Wu}
+\date{December 29, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On every closed surface of curvature \(-1\), each semiclassical limit of
+normalized Laplace eigenfunctions has time-one entropy at least
+\(1/2+2^{-238}\). The same bound holds for spectral windows of width
+\(o(1/\log R)\) in the frequency \(R\). For windows of half-width
+\(b/\log R\), the infimum of limiting entropies is positive for each
+fixed \(b\) and decays exponentially in \(b\), up to constants in the
+exponent. If \(b\) tends to infinity, suitably chosen windows admit
+limits supported on a single oriented closed geodesic. We prove a
+lower bound for a time-averaged operator on an entire unit frequency
+band. A positive gain uniform over the coding functions holds precisely
+when the observation centers range over an interval longer than
+\(\log R\). The proof combines a projection estimate for the logarithmic
+boundary phase with a sampling identity for translated states.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+How much entropy can a Laplace eigenfunction lose if one allows a small
+spread of frequencies? On a surface of curvature \(-1\), a unit-speed
+geodesic expands transverse unstable displacements by a factor \(R\)
+in time \(\log R\). A frequency spread of order \(1/\log R\) produces a
+phase difference of order one on this same interval. We study the
+entropy of the limiting measure on both sides of this scale.
+
+Let \(M\) be a closed hyperbolic surface of curvature \(-1\).
+Write \(X_0=S^*M\), let \(g^t\) denote its unit-speed geodesic flow, and set
+\[
+ P=\sqrt{-\Delta_g},\qquad U(t)=e^{-itP},\qquad h=R^{-1},\qquad L=\log R .
+\]
+All logarithms in entropy formulas are natural. We use the Kolmogorov--Sinai
+entropy of the time-one map. The surface is fixed as \(R\to\infty\).
+The numerical gains below are independent of \(M\). The proof gives
+no effective threshold in \(R\).
+
+A semiclassical limit of unit vectors \(v_R\in L^2(M;\mathbb C)\) is a
+measure \(\mu\) obtained along some sequence of real \(R\to\infty\) by
+\[
+ \langle v_R,\operatorname{Op}_h(F)v_R\rangle\longrightarrow
+ \int_{T^*M} F\,d\mu,\qquad F\in C_c^\infty(T^*M),
+\]
+in a fixed standard quantization. We write \(\mu(F)=\int F\,d\mu\).
+For \(v_R\) supported in a frequency interval of radius \(o(1)\) about
+\(R\), spectral localization and compactness give probability limits
+supported on \(X_0\). For each fixed \(t\), the spectral theorem gives
+\(\|U(t)v_R-e^{-itR}v_R\|=o(1)\), so fixed-time Egorov gives invariance.
+We impose no arithmetic, reality, orientability or multiplicity condition.
+
+\subsection{The operator and the entropy bounds}
+
+We first describe the observable used to test a single vector at many
+centers. Let \(\Pi\) be the spectral projection of \(P\) onto any
+subinterval of \([R-1,R+1]\), including the entire interval or
+\([R,R+1]\). We omit empty bands. The identity in a compressed operator
+will always mean the identity on its indicated space.
+
+A \emph{code} consists of a finite smooth partition of unity
+\(p_i\ge0\) on \(X_0\), an integer \(k\ge1\), and a strictly positive
+probability law \(\pi\) on the words \(w\) of length \(k\) in the
+partition alphabet. For the Sasaki metric require the support diameters
+to be less than
+\(\operatorname{inj}(X_0)/(4(1+\max_{\pm}\operatorname{Lip}(g^{\pm1})))\).
+The expected cost per symbol at \(z\) is
+\begin{equation}\label{eq:code}
+ a(z)=\frac1k\sum_w \log(1/\pi_w)\prod_{j=0}^{k-1}p_{w_j}(g^jz).
+\end{equation}
+The diameter restriction lets us follow a name in a single lift.
+A code may be chosen after the limiting measure is known and is then
+held fixed as the frequency grows.
+
+Choose \(0\le\psi\le1\) smooth, supported in \((1/2,2)\) and equal
+to one near \(1\). For \(F\in C^\infty(X_0;\R)\), let \(A_h(F)\) be a
+self-adjoint semiclassical quantization of the symbol
+\(\psi(|\xi|)^2F(z,\xi/|\xi|)\). On the band define
+\begin{equation}\label{eq:average}
+ D_R(F)=\Pi\left[\int_{-1}^{1}U(tL)^* A_h(F)U(tL)\,dt-I\right]\Pi .
+\end{equation}
+We will also use \(H_R(a)\), defined by the two boundary measurements
+in \eqref{eq:matrix}. It differs from \(D_R(a)\) by \(o(1)\) in band
+norm. Its normalization matters when we exponentiate the operator.
+
+For \(0<q\le1\) put
+\begin{equation}\label{eq:constants}
+ \begin{gathered}
+ S=1+q,\qquad c=q/1024,\qquad \ell=\frac1{8\lceil2/c\rceil},\\
+ d_*=\ell c^{22},\qquad G(q)=q d_*/16,\qquad G=G(1)=2^{-238}.
+ \end{gathered}
+\end{equation}
+
+\begin{theorem}[Moving centers]\label{thm:centers}
+For every fixed code, every \(q\) as in \eqref{eq:constants}, and
+\(K_R=D_R(a)\) or \(H_R(a)\), one has
+\begin{equation}\label{eq:moving}
+ \liminf_{R\to\infty}\lambda_{\min}\left(
+ \frac1S\int_0^S U(sL)^*K_R U(sL)\,ds\right)\ge 2G(q).
+\end{equation}
+The center interval may be translated by any amount depending on \(R\).
+For every fixed \(S>2\) a positive bound follows by subdivision.
+For \(0<S\le1\), on the band \([R,R+1]\) the infimum over fixed codes
+of the left side is zero.
+\end{theorem}
+
+Translation conjugates the average by a unitary on the band. For
+\(S>2\), subdivision into \(\lceil S/2\rceil\) equal intervals gives
+lengths in \((1,2]\). In particular the choice \(S=2\) gives
+\[
+ \liminf_{R\to\infty}\lambda_{\min}\left(
+ \frac1{2L}\int_L^{3L} U(t)^*H_R(a)U(t)\,dt\right)\ge 2G .
+\]
+The minimum is taken \emph{after} integration. The same vector must
+have small cost at many centers to make this minimum small. The
+obstruction \eqref{eq:short} supplies a whole subspace with that
+property for shorter spans, with a code depending on the tolerance.
+
+\begin{theorem}[Entropy]\label{thm:entropy}
+Every probability semiclassical limit \(\mu\) of normalized Laplace eigenfunctions
+on \(M\) satisfies
+\begin{equation}\label{eq:entropy}
+ h_\mu(g^1)\ge \tfrac12+2^{-238}.
+\end{equation}
+The same estimate holds for unit vectors in hard spectral windows of
+width \(o(1/L)\). For half-width \(b/L\) with
+\(0\le b\le\sqrt{3G/4}\), the lower bound is at least \(1/2+G/2\).
+\end{theorem}
+
+For \(b\ge0\) let \(\mathcal H_M(b)\) denote the infimum of
+\(h_\mu(g^1)\) over all limits of unit vectors satisfying
+\[
+ \ind_{[R-b/L,R+b/L]}(P)v_R=v_R .
+\]
+The centers \(R\) may vary along the sequence. In particular \(b=0\)
+allows every eigenfunction sequence. The family is nested in \(b\).
+
+\begin{theorem}[Hard spectral windows]\label{thm:windows}
+For every finite \(b\ge0\),
+\[
+ \mathcal H_M(b)\ge
+ \max\bigl\{\tfrac12+2^{-238}-\tfrac23 b^2,\ 2^{-135(1+b)}\bigr\}.
+\]
+For \(b\ge10\) one also has
+\(\mathcal H_M(b)\le3\cdot4^{-\lfloor b/10\rfloor}\).
+If \(b(R)\to\infty\), there are centers tending to infinity and
+unit vectors of spectral radius at most \(b(R)/\log R\) about those
+centers whose entire limit is the invariant probability on a single
+oriented simple closed geodesic. Their actual radii may tend to zero.
+\end{theorem}
+
+Thus bounded scaled widths exclude every zero-entropy limit. Diverging
+scaled widths permit complete periodic concentration along selected
+centers. The two exponential rates in Theorem~\ref{thm:windows} need
+not be optimal. In particular we do not determine \(\mathcal H_M(b)\)
+at a fixed positive \(b\).
+
+\subsection{Relation to earlier work}
+
+Anantharaman \cite{An} proved positivity of the entropy of eigenfunction
+limits for Anosov geodesic flows. Anantharaman and Nonnenmacher
+\cite[Theorem~1.2 and Remark~1.3]{AN} obtained half the maximal entropy
+in constant negative curvature, including the regime of residuals
+\(o(h/|\log h|)\) for \(-h^2\Delta_g-1\). Dyatlov and Jin \cite{DJ}
+proved full support on compact hyperbolic surfaces using the fractal
+uncertainty principle of Bourgain and Dyatlov \cite{BD}. To see why a
+further estimate is needed, let \(m\) be Liouville probability and
+\(\gamma\) a periodic orbit probability. Then
+\[
+ \nu=\tfrac12(m+\gamma),\qquad
+ \operatorname{supp}\nu=X_0,\qquad h_\nu(g^1)=\tfrac12 .
+\]
+Here we used affinity of entropy and \(h_m(g^1)=1\).
+This is a test of the two constraints on invariant measures. We know
+of no eigenfunction sequence realizing \(\nu\).
+
+Cohen and Dyatlov announced a universal positive improvement on
+compact hyperbolic surfaces in December 2026 \cite{talk}. Their work
+on nonlinear uncertainty \cite[Section~3.2]{CD} motivates the
+fourth-moment comparison in \sect{strict}. In our earlier work
+\cite[Theorem~1]{finite} we obtained a non-effective
+\(\epsilon_M>0\) for exact eigenfunctions on each fixed finite-area
+hyperbolic surface, assuming a probability limit. Our Anosov surface
+result \cite{anosov} also gives a metric-dependent gain. The
+dimension-dependent uniform bound of \cite[Theorem~1]{higher}
+starts in dimension \(d=3\). We retain the description of orbit
+segments by words and the comparison of two input intervals with
+one output interval. Here we track a numerical gain in dimension
+two and work on the entire unit band before using spectral
+concentration.
+
+Brooks \cite{Bro} and Eswarathasan and Nonnenmacher \cite{EN}
+constructed logarithmic quasimodes with positive mass on a closed
+orbit. Eswarathasan \cite{Esw} gave entropy bounds depending on the
+spectral width. Our earlier papers \cite{residual,negative} concern
+the weight of components of positive entropy and the spectral mass
+outside a window for a prescribed limit. In particular they already
+exclude zero entropy for fixed hard logarithmic windows. In
+\cite[Theorem~B and the estimate following (8)]{negative}, the
+component estimate also implies an exponential entropy lower bound
+in constant curvature.
+For comparison, the endpoints in the present frequency convention
+become \(1\pm 2bh/L+b^2h^2/L^2\) for \(-h^2\Delta_g\).
+The quantity estimated here is the infimum of the \emph{entropy itself}
+under exact support in the interval. Our lower estimate uses a
+simultaneous interpolation on one boundary data space. The upper
+estimate selects a frequency center after filtering an orbit packet.
+All arguments for the three theorems are given below using classical
+analytic and dynamical tools. No theorem from a recent preprint or
+announcement is used as an input.
+
+\subsection{How the proof uses the center}
+
+Think of a code cost accumulated over \([-L,L]\), divided by \(L\).
+At a single center the elementary uncertainty estimate forces total
+cost at least one. A trajectory that costs very little on an interval
+of length nearly \(L\) can still meet this constraint by paying at rate
+one elsewhere. The key is to move the center. If the rate is bounded
+by one and a centered interval of length two costs at least one in
+scaled time, its middle interval of length \(1+q\) must cost at least
+\(q\). We sample the centers in this middle interval in proportion to
+their local cost.
+
+The two signs of time lead to separate endpoint observations
+(\sect{measure}). We cap the code cost while preserving its control
+of angular covering numbers (\sect{cost}). Near equality in the
+elementary estimate would force small projections of pairs from two
+fixed sets in many directions. The logarithmic phase produces the
+directions. Sections~\ref{sec:projection} and~\ref{sec:strict} exclude
+this configuration when both initial costs grow at a definite rate.
+The sampling identity \eqref{eq:sampling} bounds the exceptional
+starts using each sign separately. This yields the excess in
+\eqref{eq:gain} without a joint law for noncommuting observations.
+Each propagation estimate stops at \(L\), even though the extreme
+observations can be \((3+q)L\) apart.
+
+Section~\ref{sec:spectral} passes to narrow windows and derives a
+Hilbert--Schmidt estimate with intervening projections
+\eqref{eq:survival}. Section~\ref{sec:interpolation} treats arbitrary
+fixed widths. The same packet construction in \sect{packets} proves
+the short-span obstruction and the upper bound for hard windows.
+
+\section{Measuring the two endpoints}\label{sec:measure}
+
+For each sign of time, record the endpoint at infinity of a lifted
+geodesic. Initial points with the same endpoint give nearly the same
+time-averaged observation. This permits propagation in one direction
+up to a full logarithmic time. The comparison of the two signs will
+be a one-dimensional oscillatory operator. We use ordinary smooth
+semiclassical calculus, functional calculus and fixed-time Egorov
+as in~\cite{Zw}.
+
+\subsection{Boundary data and transport}
+
+Cover \(M\) by finitely many small patches lifted to the upper half-plane with real cutoffs
+\(\sum_i\theta_i^2=1\). In each patch use smooth boundary charts with
+\(\sum_j\eta_{ij}^2=1\). For \(z=(u,y)\) set
+\[
+ \begin{gathered}
+ B_b(z)=\log\frac{y}{(u-b)^2+y^2},\qquad v_\sigma(z,b)=(z,\sigma dB_b(z)),\\
+ E_\sigma(z,\lambda,b)=\exp((1/2+i\sigma\lambda/h)B_b(z)),\qquad \sigma=\pm1 .
+ \end{gathered}
+\]
+In the chart where \(b=0\) denotes infinity, replace the denominator
+by \((1-bu)^2+b^2y^2\). For an isometry \(G\) in these coordinates
+we have \(B_{Gb}(Gz)=B_b(z)-\log|G'(b)|\). The half-density factors
+cancel the boundary Jacobian in a product of a wave and its conjugate.
+The absolute Jacobian also handles reflections. Starting with
+\(B_\infty=\log y\), or differentiating directly, we obtain
+\[
+ \begin{gathered}
+ |dB_b|=1,\qquad \Delta B_b=-1,\qquad
+ |d\theta_{\mathrm{angle}}|=2e^{B_b(z)}|db|,\\
+ -h^2\Delta E_\sigma=(\lambda^2+h^2/4)E_\sigma .
+ \end{gathered}
+\]
+For \(\lambda>0\) define transforms into the direct sum of \(L^2(d\lambda\,db)\) by
+\begin{equation}\label{eq:transform}
+ (V_\sigma w)_{ij}=\frac{\sqrt{2\lambda}}{2\pi h}\psi(\lambda)
+ \eta_{ij}(b)\int \theta_i(z)\overline{E_\sigma(z,\lambda,b)}w(z)\,dz_g .
+\end{equation}
+For any fixed smooth real function \(F\) on \(X_0\) write
+\begin{equation}\label{eq:paths}
+ \begin{aligned}
+ C_{\sigma,I} &=\int_I U(\sigma tL)^* A_h(F) U(\sigma tL)\,dt,\\
+ p_{\sigma,h}(t,b)&=\frac1L\int_0^{tL} F(g^{\sigma r}v_\sigma(z_i,b))\,dr,\\
+ p_{\sigma,h}(I,b)&=p_{\sigma,h}(b_1,b)-p_{\sigma,h}(a_1,b),
+    \quad I=[a_1,b_1]\subset[0,1].
+ \end{aligned}
+\end{equation}
+Here \(z_i\) is a fixed point of the lifted patch. We suppress the
+chart indices and often \(b\). These paths act by multiplication on
+the data, independently of \(\lambda\).
+
+\begin{proposition}[Integrated observations]\label{prop:transport}
+For \(0\le\psi\le1\), and uniformly on families with \(\|w\|\le C,\ \|(P-R)w\|\le C\), we have
+\begin{equation}\label{eq:transport}
+ \begin{aligned}
+ V_\sigma^*V_\sigma&=\psi(hP)^2+O(h),\qquad \|V_\sigma\|\le1+O(h),\\
+ \|\ind_{|\lambda-1|>hL}V_\sigma w\|&=O(1/L),\\
+ V_\sigma C_{\sigma,I}w&=p_{\sigma,h}(I)V_\sigma w+o(1).
+ \end{aligned}
+\end{equation}
+The first identity is an operator norm assertion globally. The last estimate is uniform over
+all subintervals. It holds for ordered products of any fixed number of such integrals, all of
+the same sign, with the corresponding product of readings. Also, for an ordinary fixed smooth
+order-zero test \(W\) cut off radially,
+\begin{equation}\label{eq:commute}
+ [C_{\sigma,I},W]w=o(1).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{Norm and localization.}
+In the kernel of \(V_\sigma V_\sigma^*\) choose common lifts on overlaps.
+We can remove factors of modulus one depending on the separate endpoints. The spatial
+gradient of the phase difference has length comparable to
+\(\Delta_0=|\lambda-\lambda'|+\operatorname{dist}(b,b')\)
+in common boundary coordinates by the smooth nonsingular polar parametrization. All higher
+spatial derivatives are \(O_j(\Delta_0)\). Integration by parts in the spatial variables
+bounds the kernel by \(C_N h^{-2}(1+\Delta_0/h)^{-N}\). Schur's test gives a uniform bound
+for each transform even with amplitudes having just uniformly bounded spatial derivatives of
+sufficiently many orders.
+
+The corresponding operator bound for an amplitude depending on both spatial variables follows
+by Fourier expansion in the second position on a larger compact chart with a cutoff. The two
+transforms for each Fourier term have summable norm products.
+
+In \(V_\sigma^* V_\sigma\) there are no stationary points off
+the diagonal in a small patch. Indeed, the parameter gradient of
+\(\lambda(B_b(z)-B_b(z'))\) is the averaged mixed derivative on the
+segment applied to \(z-z'\). Its norm is comparable to \(|z-z'|\)
+by the polar Jacobian and compactness. Near the diagonal change the parameters in
+\(V_\sigma^* V_\sigma\) to the average of \(\sigma\lambda dB_b\) on the coordinate segment
+between positions. At the diagonal the fiber Jacobian in orthonormal coordinates is
+\(2\lambda e^{B_b}\). Take patches small enough for local invertibility throughout. The usual
+smooth calculus and the two square partitions give the first assertion.
+
+Integrating \(D_h=(h^2P^2-1)/(2h)\) by parts gives the scalar factor
+\((\lambda^2+h^2/4-1)/(2h)\) and bounded transforms from cutoff derivatives. This gives the
+tail bound with \(\|D_hw\|\) in place of \(\|(P-R)w\|\). Split at \(P=3R\), using
+\(|D_h|\le2|P-R|\) below and the small norm above, to get~\eqref{eq:transport}. In particular
+\(V_\sigma^*V_\sigma w=w+o(1)\).
+
+\emph{Propagation before the endpoint time.}
+First work up to \(\theta L\), \(\theta<1\). Replace \(e^{itR}U(t)\) by \(e^{-itD_h}\) on the
+stated vectors, at cost \(O(\sqrt{h|t|}\|(P-R)w\|)\) from \(D_h=P-R+h(P-R)^2/2\). The same
+replacement after \(A_h(F)\) is legitimate since \([P,A_h(F)]\) is bounded. In the small
+lifted diagonal kernel use
+\begin{equation}\label{eq:kernel}
+ \begin{gathered}
+ \frac{\chi(z,z')}{(2\pi h)^2}\int 2\lambda\psi(\lambda)^2
+ E_\sigma(z,\lambda,b)\overline{E_\sigma(z',\lambda,b)}
+ f_t(z,\lambda,b)\,db\,d\lambda,\\
+ f_t(z,\lambda,b)=\psi_1(\lambda)F(g^{\sigma\lambda t}v_\sigma(z,b)).
+ \end{gathered}
+\end{equation}
+Here \(\chi=1\) near the diagonal, supported in the uniqueness region, and \(\psi_1=1\) near
+1 with \(\lambda\theta<\theta'<1\) on its support. At zero this differs from \(A_h(F)\) by
+\(o(1)\) on our vectors and their translates, by smooth calculus and localization.
+
+All fixed spatial derivatives of \(f_t\) at fixed endpoint are bounded. Send the endpoint to
+infinity. Motion in the chosen time direction is \((u,e^x)\mapsto(u,e^{x+\lambda t})\) with
+vertical covector of the designated sign. The horizontal derivative contracts, the height
+shift has bounded derivatives. Each derivative in the boundary parameter costs at most \(C
+e^{\lambda t}\) in a unit frame, also after fixed initial spatial derivatives. Indeed
+differentiating the inverse isometry inserts the infinitesimal fractional linear fields
+\(1,z,z^2\) in complex coordinates, whose coefficients and fixed frame derivatives at bounded
+horizontal coordinate and height \(e^{x+\lambda t}\) are \(O(e^{\lambda t})\), including the
+angle action. Radial derivatives give powers of \(1+t\). Thus \(j\) parameter derivatives
+cost \(O_j(h^{-j\theta''})\) for \(\theta'<\theta''<1\). In the support of derivatives of
+\(\chi\) the parameter gradient of the phase is bounded below by the invertible averaged
+mixed Jacobian. Repeated parameter integrations give arbitrary powers of \(h\) there.
+
+In the remaining commutator the plane-wave eigenvalues cancel. If \(Q(f_t)\)
+denotes~\eqref{eq:kernel}, the cross derivative and \(\partial_t f_t=\lambda\nabla
+B_b\cdot\nabla_z f_t\) give
+\[
+ i\sigma[D_h,Q(f_t)]=Q(\partial_t f_t)+O(h).
+\]
+For clarity, the spatial operator on the left acts on \(E_\sigma f_t\).
+After removing the scalar eigenvalue and the factor \(E_\sigma\), it
+contributes
+\[
+ -\left(i\sigma\lambda+\tfrac h2\right)
+ \nabla B_b\cdot\nabla_z f_t-\tfrac h2\Delta_z f_t .
+\]
+Multiplication by \(i\sigma\) gives the transport term. The remaining
+amplitudes are \(O(h)\) in the spatial seminorms used in Schur's
+test. Integration by unitary conjugation costs \(O(hL)\).
+
+\emph{Reduction to a fixed initial point.}
+Restore \(\sum_i\theta_i(z)\theta_i(z')\) in the kernel, choosing patches so each product is
+supported where \(\chi=1\). The difference vanishes on the diagonal. Write it near there as
+smooth multiples of \(z-z'\), convert the increments into parameter derivatives of the phase
+by the averaged mixed Jacobian and integrate once by parts. The norm cost is
+\(O(h^{1-\theta''})\), using the same spatial bounds.
+
+After time integration the initial position can be moved to \(z_i\) for \(O(1/L)\) in
+amplitude with its necessary spatial derivatives. In vertical coordinates the horizontal
+change has integrable effect, and a bounded change in log height translates the integration
+endpoints by bounded amounts. On \(|\lambda-1|\le hL\) change speed to 1 by changing
+integration limits, at cost \(O(hL)\). The other radii have negligible data norm
+by~\eqref{eq:transport}. We get
+\begin{equation}\label{eq:compression}
+ C_{\sigma,I}w=V_\sigma^*p_{\sigma,h}(I)V_\sigma w+o(1).
+\end{equation}
+Cut off any interval at \(\theta\), then let \(\theta\uparrow1\). Both deleted pieces are
+bounded by \(C_F(1-\theta)\) in norm.
+
+\emph{Intertwining and products.}
+The commutator of \(V_\sigma V_\sigma^*\) with the reading in~\eqref{eq:compression} has norm
+\(O_F(1/L)\). In common coordinates changing reference points at the same endpoint costs
+\(O_F(1/L)\) as above. The endpoint derivative is bounded by \(C_F \int_0^L e^t dt/L\). The
+same-sign kernel therefore gains \(C_F(1+\Delta_0/h)/L\) in Schur's test. In particular,
+writing \(p=p_{\sigma,h}(I)\), we get
+\[
+ V_\sigma C_{\sigma,I}w
+ =V_\sigma V_\sigma^*p V_\sigma w+o(1)
+ =p V_\sigma V_\sigma^*V_\sigma w+o(1)
+ =p V_\sigma w+o(1).
+\]
+This proves the intertwining in~\eqref{eq:transport}.
+
+The commutator bound holds for \(V_\sigma W V_\sigma^*\) up to \(O(h)\) as well. In fact
+applying \(W^*\) to a cut off plane wave multiplies its amplitude by the principal symbol at
+\(\sigma\lambda dB_b\) with a remainder \(O(h)\) in fixed spatial derivatives after factoring
+the wave. This follows from ordinary smooth stationary phase in the local pseudodifferential
+kernel, whose position-frequency critical point is nondegenerate, uniformly on the fixed
+parameter support. Off the patch use rapid decay. The same Schur estimate applies. Inserting
+\(V_\sigma^*V_\sigma\) on localized vectors gives
+\[
+ [C_{\sigma,I},W]w
+ =V_\sigma^*[p,V_\sigma W V_\sigma^*]V_\sigma w+o(1),
+\]
+which proves~\eqref{eq:commute}.
+
+The bound on \((P-R)w\) is preserved with changed constants by each fixed test and each
+integral, since the respective commutators with \(P\) are bounded. For example, first
+use~\eqref{eq:transport} on \(C_{\sigma,I_2}w\) and then on
+\(w\) to obtain
+\[
+ V_\sigma C_{\sigma,I_1}C_{\sigma,I_2}w
+ =p_{\sigma,h}(I_1)p_{\sigma,h}(I_2)V_\sigma w+o(1).
+\]
+Iteration gives the product assertion.
+\end{proof}
+
+\subsection{Comparison of the two signs}
+
+\begin{lemma}[Boundary phase]\label{lem:phase}
+Set \(T=V_+V_-^*\). Restrict the input and output by measurable sets of their respective
+boundary variables, independently of \(\lambda\). Up to \(O(h^N)\)
+for every fixed \(N\), the norm is bounded by a constant times a
+finite sum of suprema of \(L^2(dy)\to L^2(dx)\) norms of operators
+\begin{equation}\label{eq:phase}
+ \ind_X(x)\,h^{-1/2}\int_Y e^{i\Phi(x,y)/h}f(y)\,dy,\qquad
+ \Phi(x,y)=\kappa_h\log|x-y|,
+\end{equation}
+in separated bounded real intervals, with \(1\le\kappa_h\le4\). The sets \(X,Y\) are the transformed endpoint restrictions.
+The supremum in each rectangle is over the two radial parameters,
+with \(\kappa_h=\lambda+\lambda'\). We can change the sign of the phase by conjugation.
+The coordinate changes and their inverses have bounded derivatives on these boxes.
+\end{lemma}
+
+\begin{proof}
+In a common lift the phase in the spatial integral is \(-\lambda B_x-\lambda'B_y\). Away from
+possibly opposite directions integration by parts is rapidly small. Remaining endpoints are
+uniformly separated on the circle, and finitely many chart rectangles suffice. On the axis
+from \(y\) toward \(x\) use arclength \(l\) from the apex and signed normal distance \(w\).
+The values of the two Busemann functions on the axis are \(\pm l-\log|x-y|\). Each decreases
+off the axis by \(\log\cosh w\), as one sees on the imaginary axis using the normal point
+\((Y\tanh w,Y/\cosh w)\). The phase becomes
+\[
+ (\lambda+\lambda')\log|x-y|+(\lambda+\lambda')\log\cosh w
+    +(\lambda'-\lambda)l .
+\]
+A one-dimensional second derivative estimate in \(w\) and integration by parts in \(l\)
+leave, after factoring out the first phase, a kernel with bounds
+\(C_j h^{-3/2}(1+|\lambda-\lambda'|/h)^{-2}\)
+also for fixed endpoint derivatives of the amplitude. The point here is that in the \((l,w)\)
+coordinates the remaining
+phase contains neither \(x\) nor \(y\). Differentiating in either
+endpoint therefore differentiates only a smooth amplitude on a fixed
+compact set. The prefactor is \(O(h^{-2})\) and the normal integral
+gains \(h^{1/2}\). Expand the smooth angular amplitude in a Fourier series on slightly larger
+rectangles with cutoffs. Its separated terms have summable bounds and modulation costs no
+norm. The extra radial factor \(h^{-1}(1+|\lambda-\lambda'|/h)^{-2}\) has bounded Schur
+integrals. This proves the reduction and also the pointwise \(C h^{-3/2}\) cross-kernel
+bound. The argument differentiates only the smooth amplitude. The endpoint
+sets may have arbitrary measurable boundaries.
+\end{proof}
+
+\section{Coding orbit segments at bounded cost}\label{sec:cost}
+
+\subsection{Approximation of entropy and truncation of the cost}
+
+For an invariant probability \(\mu\) and any \(\varepsilon>0\), one can choose a
+code~\eqref{eq:code} such that
+\begin{equation}\label{eq:approx}
+ \mu(a)<h_\mu(g^1)+\varepsilon.
+\end{equation}
+Choose a small measurable partition with null boundaries, for example by successively
+subtracting earlier balls with null spheres. By subadditivity its length-\(k\) word entropy
+divided by \(k\) is below the right side with room for error for sufficiently large \(k\).
+Approximate its indicators in \(L^1(\mu)\) by a smooth partition with slightly enlarged
+supports, using disjoint compact cores, bump functions and a subordinate partition on the
+remainder. In fact if \(q_w=\int\prod_{j<k}p_{w_j}(g^jz)\,d\mu(z)\), then
+\[
+ \mu(a)=k^{-1}\sum_w q_w\log(1/\pi_w).
+\]
+For fixed \(k\), telescoping the products and using invariance shows
+that the word laws converge as the partition is smoothed. Entropy is continuous on this
+finite simplex. Using the resulting law mixed with a small positive uniform component for
+\(\pi\) gives~\eqref{eq:approx}.
+
+The raw code can be expensive at individual points. For an integer \(T_0\to\infty\) define
+the fixed smooth function at that stage by
+\begin{equation}\label{eq:cap}
+ F(z)=F_{T_0}(z)=\frac1{T_0}
+   \log\frac{1+2e^{-T_0}}{e^{-T_0}+\exp(-\int_0^{T_0}a(g^t z)\,dt)} .
+\end{equation}
+It is strictly positive, at most \(1+\epsilon_T\) and at most the forward \(T_0\)-average of
+\(a\) plus \(\epsilon_T=\log(1+2e^{-T_0})/T_0\). Thus, for any interval \(I\subset[-B,B]\)
+with \(B\) fixed and any band unit vector \(v\),
+\begin{equation}\label{eq:compare}
+ \begin{aligned}
+ &\int_I\langle U(tL)v,A_h(F)U(tL)v\rangle\,dt\\
+ &\quad\le\int_I\langle U(tL)v,A_h(a)U(tL)v\rangle\,dt
+    + |I|\epsilon_T+o_{T_0}(1).
+ \end{aligned}
+\end{equation}
+The error tends to zero as \(h\to0\) with the stage fixed. Indeed use smooth symbol
+positivity up to \(o(1)\), fixed-time Egorov on \(0\le t\le T_0\), and translate the
+integration interval, losing \(O_a(T_0/L)\). Positivity here follows also by smooth square
+roots after adding an arbitrarily small constant. All estimates are uniform in the center
+vector.
+
+\subsection{Local angular covering numbers}
+
+\begin{lemma}\label{lem:count}
+Take \(F\) from~\eqref{eq:cap}. Suppose \(T_0\to\infty\) sufficiently slowly as \(h\to0\). On
+a subset \(Y\) of a boundary chart where the paths~\eqref{eq:paths} approach \(f\) uniformly,
+one has
+\begin{equation}\label{eq:count}
+ N_{h^v}(Y\cap B(x,h^u))\ \le
+    h^{-[f(v)-f(u)]-o(1)},\qquad 0\le u\le v\le1.
+\end{equation}
+Here \(N_r\) counts occupied half-open grid intervals of mesh \(r\) and \(B(x,r)\) is an
+interval of radius \(r\). Constant changes in radii or grids are harmless. All limiting
+profiles start at zero and are nondecreasing and 1-Lipschitz by~\eqref{eq:cap}. The loss
+\(o(1)\) is uniform in \(x,u,v\).
+\end{lemma}
+
+\begin{proof}
+We first count the names of individual orbit segments. Write \(z_b(t)=g^{\sigma
+t}v_\sigma(z_i,b)\). For \(r,D\ge0\) in physical time and \(b\) in an interval of length
+\(O(e^{-r})\), there is a constant independent of \(r,D\) such that
+\begin{equation}\label{eq:kraft}
+ \sum_{b\in B_0}\exp\left(-\int_r^{r+D} a(z_b(t))\,dt\right)\le C_a
+\end{equation}
+for any \(e^{-(r+D)}\)-separated family \(B_0\) there. For the negative sign read the segment
+from its earlier flow endpoint. Set \(n=\lfloor D/k\rfloor\). The total cost dominates the
+average over \(0\le t<k\) of the sum of \(k a\) at the \(n\) starts \(t+jk,\ 0\le j<n\),
+measured in increasing flow time. Jensen twice bounds the exponential by the offset average
+of the products of the \(n\) functions \(\sum_w \pi_w\prod_{l=0}^{k-1}p_{w_l}(g^l z)\) at
+these starts. More explicitly, let \(z(t)\) be the ray on this segment in
+increasing flow time, parametrized from \(0\) to \(D\), with a bounded
+extension if needed. Writing \(q_w(z)=\prod_{l<k}p_{w_l}(g^lz)\),
+the estimate is
+\[
+ \exp\left(-\int_0^D a(z(t))\,dt\right)
+ \le\frac1k\int_0^k\prod_{j=0}^{n-1}
+ \left(\sum_w\pi_w q_w(z(t+jk))\right)dt .
+\]
+The product of the \(\pi_w\)'s sums to one over lists of words.
+
+A given word list has just \(O_a(1)\) separated witnesses. In fact the integer samples are
+consecutive and come within \(O(k+1)\) of both ends. The initial lifted rays at time \(r\)
+have bounded diameter by the cosine law. At the first sample in the direction away from time
+zero there are boundedly many possible lifts of a given small support, including a bounded
+overshoot of the segment. Take the support diameter so small that one unit of propagation in
+either direction keeps two close lifts within the uniqueness radius for comparison at the
+next sample, for instance diameter times \(1+\max_\pm\operatorname{Lip}(g^{\pm1})\) less than
+a quarter of the injectivity radius on the unit bundle. Within each initial choice the lifts
+remain close at successive samples. At distance \(r+D-O(k+1)\) the lifted points therefore
+have bounded diameter. The cosine law at the fixed origin bounds their angular diameter by
+\(C_k e^{-r-D}\). This proves~\eqref{eq:kraft}, using direct packing for bounded \(D\).
+
+\emph{Passing to the truncated cost.}
+For a full block of length \(T_0\) the sum at its child scale of the suprema of
+\(\exp(-T_0 F(z_b(r)))\) for \(\sigma=+\), or \(\exp(-T_0 F(z_b(r+T_0)))\) for \(\sigma=-\),
+is bounded by a constant \(C'_a\ge1\) independent of \(T_0,r\). Indeed use~\eqref{eq:cap},
+\eqref{eq:kraft} and \(O(e^{T_0})\) cells for the constant term. Choose near-maximizers in
+alternate cells to ensure separation.
+
+For a segment \([r,r+D]\), apply offset Jensen now to \(T_0F\) in increasing flow time, using
+\(n'=\max(0,\lfloor D/T_0\rfloor-1)\) whole blocks and offset in \([0,T_0]\). The blocks lie
+inside the segment, and the average sampled sum is at most \(\int_r^{r+D}F(z_b(t))dt\).
+
+At each fixed offset read the blocks away from the origin. Subdivide into child intervals at
+each successive mesh \(e^{-r'}\), where \(r'\) is the end of that block in this direction.
+The bound on the sum of suprema multiplies down the resulting tree. The uncovered ends have
+total length at most \(2T_0\) and cost at most \(C e^{2T_0}\) by subdivision. Taking
+separated witnesses and then averaging offsets bounds the left side of~\eqref{eq:kraft} for
+\(F\) by
+\[
+ C e^{2T_0}(C'_a)^{D/T_0}.
+\]
+This estimate includes the case of no whole block. Set \(r=uL,\ D=(v-u)L\). If the paths are
+within \(\rho_h\) of \(f\), each witness
+contributes at least \(\exp(-L(f(v)-f(u)+2\rho_h))\).
+A maximal separated family covers \(Y\) in the given ball up to
+a bounded change of grid. Thus the error in the exponent is at most
+\[
+ 2\rho_h+\frac{2T_0+O_a(1)}{L}+\frac{\log C'_a}{T_0}.
+\]
+Taking \(T_0/L\to0\), \(T_0\to\infty\) proves~\eqref{eq:count}. The argument also works after
+the bounded changes of coordinates in~\eqref{eq:phase}. We can always require \(T_0/L\to0\)
+and all fixed-stage errors in~\eqref{eq:transport}--\eqref{eq:compression},
+\eqref{eq:compare} to tend to zero on a diagonal subsequence. No uniform bound on the smooth
+seminorms as \(T_0\) increases is required.
+\end{proof}
+
+For later use with the raw cost, \eqref{eq:kraft} also gives
+\begin{equation}\label{eq:angular}
+ \int \exp\left(-\int_0^L a(z_b(t))\,dt\right)db\le C_a h .
+\end{equation}
+Use the same alternate-cell argument and integrate on cells of length \(h\).
+
+\section{A projection estimate for dense sets of pairs}\label{sec:projection}
+
+The restricted phase operator will give two finite sets and a probability
+law on slopes. For each slope only a dense subset of pairs will have
+small projection, and that subset may depend on the slope. We need
+a quantitative form of the discretized projection argument of Bourgain
+\cite{B}. We give the argument, including the dependence of the losses
+on the nonconcentration exponent \(c\).
+
+\begin{lemma}[Projection estimate]\label{lem:projection}
+Fix \(0<c\le2^{-10}\). Let \(0<\delta<1,\ K=\delta^{-c^{21}}\), and \(1\le
+N\le\delta^{-1+c}\). Let \(U,V\) be subsets of \(\delta\mathbb Z\) in bounded intervals with
+\(|U|,|V|\le KN\), and let a finite probability law on \(\lambda\) be supported in a fixed
+compact subset of \(\mathbb R\setminus\{0\}\). Suppose
+\begin{equation}\label{eq:slopes}
+ |U\cap B(x,r)|\le K r^c N,\qquad
+       \mathbb P(\lambda\in B(x,r))\le K r^c
+    \qquad(\delta\le r\le1).
+\end{equation}
+For all sufficiently small \(\delta\) there is a slope in the support
+such that every collection of at most \(KN\) cells of mesh \(\delta\)
+contains \(u-\lambda v\) for fewer than \(N^2/K\) pairs
+\((u,v)\in U\times V\). The threshold for \(\delta\) depends only on
+\(c\) and the fixed bounds on the sets and slopes.
+\end{lemma}
+
+We prove Lemma~\ref{lem:projection} in four steps. First we find a
+common set with small additive growth under many dilations. We then
+control polynomial combinations of those dilations. A packing argument
+produces many ratios with known denominators. Finally we use these
+ratios to build a sum with too many separated points.
+
+\subsection{From graphs to a common set}
+
+Write \([E]=N_\delta(E)\). We need the grid form of the Ruzsa triangle inequality
+\begin{equation}\label{eq:triangle}
+ [A-C]\le16[A-B][B-C]/[B]
+\end{equation}
+for nonempty finite sets. Choose a representative with a fixed witness in each occupied
+difference cell, insert a representative from every cell of \(B\), and record the cells of
+the two new differences. Their sum locates the original difference cell within three choices
+and the first entry then locates the middle cell within three choices. Exact finite
+cardinalities satisfy the same inequality with constant one. Bounded scalar dilation enlarges
+a grid count by only a bounded factor.
+
+Suppose the conclusion fails. For each slope choose a collection of
+at most \(KN\) cells capturing at least \(N^2/K\) pairs. Fix one
+slope and use its captured pairs as edges of a bipartite graph with
+rows \(U\) and columns \(V\). Delete rows of degree below \(N/(2K^2)\), retaining at least
+\(N^2/(2K)\) edges. The neighbors \(A'\) of a uniform column have expected number at least
+\(N/(2K^2)\).
+
+Call a row pair bad when it has fewer than \(N/K^{32}\) common columns. The expected number
+of ordered bad pairs inside \(A'\) is at most \(N^2/K^{28}\), using \(|V|\ge N/K^2\) before
+row deletion. The event \(|A'|\ge N/K^3\) has probability at least \(1/(4K^3)\) for large
+\(K\). Thus choose such a neighborhood with at most \(N^2/K^{18}\) bad pairs.
+
+Keep as \(A_\lambda\) its rows with at most \(N/K^9\) bad partners in \(A'\). Let
+\(B_\lambda\) be the columns having at least \(N/K^7\) neighbors in \(A'\). At most \(N/K^9\)
+rows were removed from \(A'\).
+The rows of \(A'\) send at least \(N^2/(2K^5)\) edges into \(V\).
+The columns outside \(B_\lambda\) receive at most \(N^2/K^6\)
+of these, and a column receives at most \(KN\) edges.
+It follows that \(|A_\lambda|\ge N/K^4\) and \(|B_\lambda|\ge N/K^6\).
+
+Every pair of these endpoints has at least \(N^2/K^{40}\) three-edge walks \(a,v,u,b\).
+Indeed there are at least \(N/K^7-N/K^9\) good choices of \(u\), each giving at least
+\(N/K^{32}\) choices of \(v\). Record the three cells of \(a-\lambda v,u-\lambda v,u-\lambda
+b\). The alternating sum determines the target cell up to bounded choice. For a fixed witness
+per target cell the interior vertices are determined up to bounded multiplicity by the grid
+and the slope bounds. The at most \((KN)^3\) records give
+\[
+ [A_\lambda-\lambda B_\lambda]\le K^{48}N.
+\]
+Two independent rectangles \(A_\lambda\times B_\lambda\) have expected intersection at least
+\(N^2/K^{22}\), by squaring inclusion probabilities and Cauchy--Schwarz. Fix a pivot
+\(\lambda_0\) so sections of intersection size at least \(N^2/K^{23}\) have slope mass at
+least \(K^{-26}\), using the upper bound \(K^2N^2\). Both coordinate intersections then have
+size at least \(N/K^{40}\).
+
+Put \(A=A_{\lambda_0}, B=B_{\lambda_0}\). Formula~\eqref{eq:triangle} first gives
+\([A-A],[B-B]\le K^{120}N\).
+
+For a retained slope, interpolate between \(A\) and \(\lambda B\) through \(A\cap A_\lambda\)
+and \(\lambda(B\cap B_\lambda)\) in~\eqref{eq:triangle}. The numerators use the last two
+difference bounds and the three-edge estimate, giving \([A-\lambda B]\le K^{400}N\).
+Inserting \(\lambda B\) between \(A\) and \((\lambda/\lambda_0)A\) yields
+\begin{equation}\label{eq:growth}
+ |A|\ge N/K^4,\quad |A-A|\le K^{124}|A|,\qquad
+    [A+z A]\le K^{600}N\quad(z\in Z).
+\end{equation}
+Here \(Z\) consists of \(-\lambda/\lambda_0\) with the transported conditional law. Both that
+law and the uniform law on \(A\) give a ball of radius \(r\in[\delta,1]\) mass at most
+\(K^{40}r^c\) by~\eqref{eq:slopes}. The equality of grid and exact counts for \(A-A\) uses
+\(A\subset\delta\mathbb Z\).
+
+\subsection{A bound for polynomial combinations of directions}
+
+For nonnegative integers \(m,n\) write \(mA-nA\) for a difference of repeated sums, with
+\(0A=\{0\}\). We have
+\begin{equation}\label{eq:sums}
+ |mA-nA|\le K^{124(m+n)}|A|.
+\end{equation}
+We use the minimal-growth argument of Petridis~\cite{P}. Take a nonempty \(W\subset A\)
+minimizing \(k'=|W-A|/|W|\). For any finite \(C\), insert translates \(W+t,\ t\in C\), one by
+one. If \(D\subset W\) consists of elements already covered after translation, then \(D-A+t\)
+is already covered in the enlarged union and has size at least \(k'|D|\). Thus \(|W-A+C|\le
+k'|W+C|\). Iterate and use the exact triangle inequality with middle set \(W\). This
+proves~\eqref{eq:sums}.
+
+Say a bounded scalar \(t\) admits exponent \(E\) if \(tA\) is covered by at most \(K^E\)
+translates of \(A-A+[-C\delta,C\delta]\), with fixed \(C\). From a bound \([A+tA]\le K^E
+|A|\) obtain such a cover by taking a maximal subcollection of \(A+x,\ x\in tA\), with
+disjoint occupied cell lists. Thus \(Z,0,1,-1\) admit \(E=10^4\). If \(s,t\) have exponents
+\(E_s,E_t\), admissible exponents for their sum or difference and for their product are
+respectively
+\begin{equation}\label{eq:algebra}
+ E_s+E_t+1000,\qquad E_s+E_t+\min(E_s,E_t)+1000.
+\end{equation}
+For sums combine covers. For a product dilate the cover of \(tA\) by \(s\) and cover both
+copies of \(sA\), or reverse the roles. This gives translates of \(2A-2A\) up to a fixed
+multiple of the mesh. Add \(A\), apply~\eqref{eq:sums} and cover again. All expressions below
+have complexity bounded in terms of fixed \(c\). The constants multiplying the mesh can be
+absorbed in the spare powers of \(K\) for small enough mesh.
+
+\subsection{Obtaining dense ratios without discarding small denominators}
+
+Let \(H=\lceil2\log_2(1/c)\rceil,\ b=c^6,\ \beta=\delta^b,\ l_j=\beta^{2(j+1)}\). Start with
+\(Z_0=Z\). For the current bounded set form
+\[
+ \mathcal R_j=\{(x-y)/(v-w)\in[0,1]: x,y,v,w\in Z_j,\ |v-w|\ge l_j\}.
+\]
+At \(j=0\) the ball bound gives at least \(\beta^{-c}\) mutually \(l_0\)-separated points by
+maximal packing. If \(\mathcal R_j\) is not \(2\beta\)-dense in \([0,1]\), there is
+\(t=(r+e)/2\) with \(r\in\mathcal R_j,\ e\in\{0,1\}\) at distance \(>\beta\) from it.
+Otherwise the maximum distance to the set is at most half itself plus \(\beta\), by the two
+inverse branches of doubling. Put \(Z_{j+1}=(Z_j+t Z_j)/2\). If \(Z_j\) contains \(m\) points
+at separation \(l_j\), they give \(m^2\) points in \(Z_{j+1}\) at separation \(l_{j+1}\).
+When the second entries differ, the ratio that would cancel their difference either belongs
+to the set of ratios or lies outside \([0,1]\), whose endpoints are already ratios. The gap
+after division by two is at least \(\beta l_j/2\). For equal second entries the separation is
+at least \(l_j/2\). The sets stay bounded. Since \(2^H c>2(H+1)\), the lower count
+\(\beta^{-c2^H}\) would exceed
+the packing bound \(O(\beta^{-2(H+1)})\) after \(H\) squarings.
+
+At every step keep a common denominator \(D_j\), starting at 1, for \(Z_j\). Write the chosen
+ratio as \((P_1-P_2)/Q\) with \(Q=P_3-P_4\) in terms of current numerators. For \((x+ty)/2\)
+the new numerator and common denominator can be taken to be
+\[
+ 2Q P_x+(P_1-P_2+eQ)P_y,\qquad 4Q D_j .
+\]
+Thus \(|D_{j+1}|\ge l_j|D_j|^2\). If the numerators and denominator admit exponent
+\(E\ge10^4\), \eqref{eq:algebra} gives exponent \(16E\) at the next step, by forming the
+factors 2 and 4 by addition. For example the two numerator summands each cost at most
+\(6E+4000\). Solving the denominator recurrence gives
+\[
+ |D_j|\ge\delta^{2b(2^{j+1}-j-2)} .
+\]
+Consequently every ratio in the dense set at some \(j<H\) is \(p/q'\) with
+\begin{equation}\label{eq:ratios}
+ |q'|\ge\delta^{2^{H+2}b},\qquad p,q'\text{ admitting exponent }
+    3\cdot10^4\,16^H\le c^{-10}.
+\end{equation}
+This last step uses \(2^H<2c^{-2}\) and \(c\le2^{-10}\). No bound for expansion by a
+reciprocal has been assumed.
+
+\subsection{Amplifying one separated sum}
+
+Let \(m=\lceil2/c\rceil\). Choose two independent lists \(a_i,a'_i\) of independent uniform
+points of \(A\). For \(Z_*=\max_i|a_i-a'_i|\) the ball bound gives
+\(\mathbb P(Z_*\le r)\le K^{40m} r^{mc}\) for \(\delta\le r\le1\). With independent uniform
+\(t_i\in[0,1]\),
+\[
+ \mathbb P\left(\left|\sum_i t_i(a_i-a'_i)\right|\le C\beta\right)
+    \le C' K^{40m}\beta .
+\]
+Condition on the samples, integrate in the coefficient of the largest difference and sum
+\(O_C(\beta/r)\) over doubling shells with \(Z_*\asymp r\), using \(mc\ge2\). Choose \(C\)
+large enough for moving each coefficient by \(2\beta\), then fix coefficients attaining this
+bound. Round them to the dense ratios \(r_i=p_i/q_i\). Collision in one \(\beta\)-cell for
+the rounded sums implies the preceding event. Cauchy--Schwarz and thinning the occupied cells
+give
+\[
+ W_0\subset\sum_i r_i A,\qquad |W_0|\ge C_0 K^{-40m}\beta^{-1},
+ \qquad |w-w'|\ge C_1\beta\quad(w\ne w').
+\]
+Take \(C_1>10(1+m\operatorname{diam} A)\) fixed. The diameter of \(W_0\) is bounded by
+\(m\operatorname{diam} A\).
+
+There is a positive difference \(a_*\) of two elements of \(Z\) between \(\delta^{bc/16}\)
+and \(\delta^{bc^2/32}\). Some interval of the larger length carries at least a fixed
+multiple of its length in mass. The mass bound \(K^{40}\delta^{bc^2/16}\) at the smaller
+radius is strictly smaller for small \(\delta\).
+
+Let \(p\) be the least positive integer with \(w=a_*^p\le\beta\). Then
+\(p\le33/c^2,\ w\ge\delta^{b(1+c/16)}\). Put
+\begin{equation}\label{eq:digits}
+ J=\lceil(1-c/2)/b\rceil,\quad D_*=\prod_i q_i,\qquad
+    \mathcal W=D_*\sum_{j=0}^{J-1} w^j W_0.
+\end{equation}
+Distinct digit strings have separation at least \(|D_*|\beta w^{J-1}\) by the first different
+term. Indeed, after factoring out its power
+of \(w\), the remaining tail has diameter at most
+\(m\operatorname{diam}(A)w/(1-w)\), less than \((C_1-1)\beta\). This exceeds \(\delta\), since
+\[
+ m2^{H+2}b+b+b(1+c/16)(J-1)<1
+\]
+by \(m\le3/c,\ 2^H<2c^{-2}\). Thus \([\mathcal W]\ge |W_0|^J\).
+
+On the other hand all \(mJ\) coefficients \(D_* r_i a_*^{pj}\) are products, with the
+denominator \(q_i\) replaced by \(p_i\) and no divisions left. Each admits exponent at most
+\(10c^{-11}\). Indeed appending factors one at a time in~\eqref{eq:algebra} costs at most
+\(3m c^{-10}+10^5 pJ\le10c^{-11}\), using~\eqref{eq:ratios}, \(J\le c^{-6}\) and the
+difference bound in~\eqref{eq:algebra}. Add the covers, use~\eqref{eq:sums} with \(mJ\)
+copies of each sign and absorb the fixed mesh factors. Since \(mJ\le3c^{-7}\), the result is
+\[
+ [\mathcal W]\le K^{c^{-19}} N\le\delta^{-(1-c+c^2)} .
+\]
+But \(bJ-40mJ c^{21}>1-c+c^2\) by \(bJ\ge1-c/2\). This contradicts the lower count and proves
+Lemma~\ref{lem:projection}.\hfill\(\square\)
+
+\section{Strict uncertainty for the logarithmic phase}\label{sec:strict}
+
+\subsection{Complementary scales}
+
+Suppose \(Y,X\) in the input and output boxes of~\eqref{eq:phase} satisfy~\eqref{eq:count}
+with profiles \(f,g\), respectively, and that the restricted norm is at least \(h^{o(1)}\)
+along a sequence. This means at least \(h^{e_h}\) for some \(e_h\to0\). Write
+\[
+ R_0=f(1)+g(1)-1,\qquad
+    S_f(t)=f(t)+g(1)-g(1-t)-t .
+\]
+Then
+\begin{equation}\label{eq:complement}
+ 0\le S_f(t)\le R_0,\quad 0\le S_g(t)\le R_0.
+\end{equation}
+For the lower bound, thicken the input to smooth bumps of width \(r=h^t\) majorizing its
+indicator in a sum, one per occupied cell, and use the product of the operator with its
+adjoint. In quadratic-form order the input multiplier can only increase. The integral over
+each bump in the resulting kernel is bounded by \(C_N r(1+r|x-x'|/h)^{-N}/h\), by integration
+by parts since the mixed derivative has one sign and is bounded away from zero on enlarged
+separated boxes. The number of bumps is at most \(h^{-f(t)-o(1)}\). In any interval of length
+\(h/r\) the output length is at most \(h^{1-g(1)+g(1-t)-o(1)}\), by~\eqref{eq:count}. Schur
+summation in these intervals bounds the squared norm by \(h^{-S_f(t)-o(1)}\). Use \(0<t<1\)
+first. Take the adjoint, then use \(S_f(t)+S_g(1-t)=R_0\) and continuity. This
+proves~\eqref{eq:complement}.
+
+\begin{proposition}\label{prop:strict}
+Under the preceding hypotheses, with the parameters in~\eqref{eq:constants},
+\begin{equation}\label{eq:strict}
+ \min(f(z),g(z))\ge16c z\quad(0\le z\le1/8)
+    \quad\Longrightarrow\quad R_0>d_* .
+\end{equation}
+\end{proposition}
+
+Assume \(R_0\le d_*\). We will choose two input intervals and let
+the output interval vary. On each resulting rectangle the phase is
+bilinear up to an error tending to zero. The ratio of the two bilinear
+coefficients gives a slope for Lemma~\ref{lem:projection}. The point of
+the following choice is to get both enough slopes and enough input
+points for that lemma.
+
+\paragraph{Choice of scale.} On \([8\ell,1-8\ell]\) use the grid of step \(\ell\). There is a
+step of average slope at least \(8c\) for \(f\) by \(1/8\), since \(f(1/8)\ge2c\) and
+\(8\ell\le c/2\). There is one of slope at most \(1-8c\) after \(7/8\), since
+\(z-f(1)+f(1-z)\ge g(z)-R_0\)
+by~\eqref{eq:complement}.
+
+Take the first step of slope at most \(1-8c\) strictly after the selected early step. Its
+predecessor has slope at least \(8c\). Minimize \(f(t)-ct\) on this pair of adjacent steps.
+
+A minimizer \(a\) lies in the first step before its right endpoint, since on the second the
+excess over the leftmost value is at least \((8c-2c)\ell>0\). Let \(a+d=b_1\) be the
+rightmost endpoint and set \(b_2=1-b_1\). Then
+\begin{equation}\label{eq:scale}
+ \begin{gathered}
+ \ell\le d\le2\ell,\qquad \min(a,b_2)\ge4d,\\
+ f(a+z)-f(a)\ge cz\quad(0\le z\le d),\\
+ D=f(b_1)-f(a)\le(1-c)d,\qquad E=g(1-a)-g(b_2),\\
+ |D+E-d|\le R_0 .
+ \end{gathered}
+\end{equation}
+For the upper bound on \(D\), the last step loses at least
+\(8c\ell\) from slope one, and \(d\le2\ell\).
+The last inequality subtracts the values of \(S_f\) at \(b_1\) and \(a\). All these choices
+are fixed on the limiting profiles. In the rest of this section set
+\[
+ \delta=h^d,\qquad B=\delta^{-c^{22}},\qquad N=h^{-D},\qquad
+    h^{-R_0}\le B,\quad \delta^{-1}h^E\le BN .
+\]
+All covering losses \(h^{-o(1)}\) at the fixed scales, and the reciprocal of the assumed
+norm, can be bounded by \(B\) eventually. In fact \(B\to\infty\) and any such loss is
+\(B^{o(1)}\).
+
+\subsection{Conditional measures on input and output intervals}
+
+Lebesgue lengths obey
+\begin{equation}\label{eq:lengths}
+ B^{-4}h^{1-f(1)}\le |Y|\le B h^{1-f(1)},\qquad
+ B^{-4}h^{1-g(1)}\le |X|\le B h^{1-g(1)} .
+\end{equation}
+For the lower bounds use \(|X||Y|/h\ge B^{-2}\) by Hilbert--Schmidt and the upper bound on
+the other side. Give each side its normalized length measure. On these probabilities the
+kernel \(e^{i\Phi/h}\) has norm at least \(B^{-3}\), since \(|X||Y|/h\le B^3\).
+
+Split \(Y\) into parents \(P\) of mesh \(h^a\) with centers \(y_P\), and \(X\) into parents
+\(Q\) of mesh \(h^{b_2}\) with centers \(x_Q\). Use their probabilities. Discard parents of
+mass below \(B^{-15}h^{f(a)}\) or \(B^{-15}h^{g(b_2)}\), respectively, losing at most
+\(B^{-14}\) mass on each side. Renormalize the parent laws. Conditional on these parents use
+coordinates \(u=(y-y_P)/h^a,\ v=(x-x_Q)/h^{b_2}\) and probabilities \(\mu_P,\nu_Q\).
+Equations~\eqref{eq:count}, \eqref{eq:scale} and~\eqref{eq:lengths} give the following
+bounds.
+\begin{equation}\label{eq:laws}
+ \begin{aligned}
+ \max\{\mathbb P(y_P\in B(x,r)),\mathbb P(x_Q\in B(x,r))\}
+       &\le B^6 r^{16c},\\
+ \mu_P(B(u,\delta))&\le B^{20}/N,\\
+ \nu_Q(B(v,\delta))&\le B^{20}h^E,\\
+ N_\delta(Y_P\cap B(u,r))&\le B^2 N r^c .
+ \end{aligned}
+\end{equation}
+Here \(\delta\le r\le1\), \(B(x,r)\) denotes a ball and \(Y_P\) is the rescaled input set in
+its parent. For instance at radius \(h^z\) the original \(Y\)-length in a ball is at most \(B
+h^{1-f(1)+f(z)}\). Divide by the lower length and, for a child, by the minimum parent mass,
+at \(z=b_1\). For the parent center laws \(z\le d\) and the parent width is much smaller. For
+the last line count from \(a+z\) to \(a+d\) when \(r=h^z\) and use~\eqref{eq:scale}. One may
+use~\eqref{eq:count} with fixed enlargements throughout.
+
+Remove the separate phases in \(x\) and \(y\) on each rectangle. Integrating the mixed
+derivative gives
+\[
+ \frac{k_{PQ}uv}{\delta}+O(\delta^3),\qquad
+    k_{PQ}=\frac{\kappa_h}{(x_Q-y_P)^2}
+\]
+for the remaining phase divided by \(h\), by \(\min(a,b_2)\ge4d\). Explicitly, write
+\[
+ T_{PQ}f(v)=\int e^{ik_{PQ}uv/\delta}f(u)\,d\mu_P(u)
+ \quad\text{in }L^2(\nu_Q).
+\]
+Then
+\begin{equation}\label{eq:blocks}
+ \mathbb E_{P,Q}\|T_{PQ}\|^2\ge B^{-7}.
+\end{equation}
+Before discarding, the squared norm of the original probability operator is bounded above by
+the weighted sum of squared block norms. Indeed, if the original block operators are
+\(K_{PQ}\), the parent
+probabilities are \(p_P,q_Q\), and \(\sum_Pp_P\|f_P\|^2=1\), then
+\[
+ \sum_Qq_Q\left\|\sum_P p_P K_{PQ}f_P\right\|^2
+ \le \sum_{P,Q}p_Pq_Q\|K_{PQ}\|^2
+\]
+by Cauchy--Schwarz. The discarded contribution is at most \(2B^{-14}\) since each probability
+block has norm at most one. Separate phases cost no block norm and the Taylor error is
+negligible.
+
+\subsection{Producing many directions from the same two sets}
+
+Write \(\widehat\nu(t)=\int e^{itv}d\nu(v)\). The squared Hilbert--Schmidt norm of
+\(T_{PQ}^*T_{PQ}\) is at least \(\|T_{PQ}\|^4\). Its integral is
+\(\mathbb E_{u,\tilde u\sim\mu_P}|\widehat\nu_Q(k_{PQ}(u-\tilde u)/\delta)|^2\).
+For fixed \(Q\) draw \(P\) from the retained parent law and draw
+\(u,\tilde u\) independently from \(\mu_P\) and let \(\xi=k_{PQ}(u-\tilde u)\). Use an
+independent copy \(\xi'\) conditional on \emph{the same} \(Q\). We obtain
+\begin{equation}\label{eq:moment}
+ \mathbb E_{Q,\xi,\xi'}\left|\widehat\nu_Q((\xi-\xi')/\delta)\right|^2
+    \ge B^{-28}.
+\end{equation}
+In fact the conditional expectation on the left is the integral of
+\(\left|\mathbb E_\xi e^{i\xi(v-v')/\delta}\right|^2\)
+against \(\nu_Q\otimes\nu_Q\). Bound it below by the squared modulus of the integral, then
+apply Jensen in \(Q\). In detail, the average of the squared Fourier
+modulus for a single \(\xi\) is at least
+\(\mathbb E_{P,Q}\|T_{PQ}\|^4\ge B^{-14}\) by~\eqref{eq:blocks}.
+The comparison with an independent \(\xi'\) squares this lower bound.
+
+The order of these choices matters. Conditional on \(Q\), the two
+input parents are independent draws from a law that does not depend
+on \(Q\). We can therefore fix both parents before selecting a subset
+of output intervals.
+
+The event \(|y_P-y_{P'}|\le B^{-100/c}\) has probability at most \(B^{6-1600}\) by~\eqref{eq:laws},
+since \(B^{-100/c}\ge\delta\). Fix two parents outside this event whose conditional average
+in~\eqref{eq:moment}, integrating \(Q\) and the child variables, is at least \(B^{-30}\).
+There is a family of \(Q\)'s of mass at least \(B^{-32}\) where the average over the child
+variables is at least \(B^{-32}\). For each such \(Q\), fix anchors \(\tilde u,\tilde u'\) by
+averaging. A set of pairs \((u,u')\) of product probability at least \(B^{-50}\) has Fourier
+modulus at least \(B^{-50}\), since all moduli are at most one.
+
+On a fixed bounded interval the \(z\)'s for which \(|\widehat\nu_Q(z/\delta)|\ge B^{-50}\)
+occupy at most \(B^{180}\delta^{-1}h^E\) mesh cells. Indeed
+\[
+ \begin{aligned}
+ \int e^{-z^2}|\widehat\nu_Q(z/\delta)|^2\,dz
+ &=\sqrt\pi\iint e^{-(v-v')^2/(4\delta^2)}\,d\nu_Q(v)d\nu_Q(v')\\
+ &\le C B^{20}h^E
+ \end{aligned}
+\]
+by summing the \(\delta\)-cell masses in~\eqref{eq:laws}. The Lipschitz constant is
+\(O(\delta^{-1})\). One high point in every third occupied cell gives disjoint neighborhoods
+of radius a fixed multiple of \(B^{-50}\delta\) retaining half the threshold. This proves the
+count.
+
+Round the rescaled sets in the two fixed parents down to \(\delta\mathbb Z\), obtaining
+\(U,V\). Each product cell has probability at most \(B^{40}/N^2\). There are at least
+\(B^{-91}N^2\) pairs for which
+\begin{equation}\label{eq:directions}
+ \begin{gathered}
+ u-\lambda_Q u'\ \text{lies in a collection of at most }B^{184}N
+ \text{ cells},\\
+ \lambda_Q=\left(\frac{x_Q-y_P}{x_Q-y_{P'}}\right)^2 .
+ \end{gathered}
+\end{equation}
+Here \(u,u'\) now denote rounded variables. The anchor translation, division by \(k_{PQ}\),
+and rounding enlarge the frequency count by just a fixed factor, and \(\delta^{-1}h^E\le
+BN\). Both cardinality bounds and the input ball bound in~\eqref{eq:slopes} follow
+from~\eqref{eq:laws} with at most \(B^4\) as loss.
+
+The derivative of the ratio in~\eqref{eq:directions} with respect to
+\(x_Q\) is
+\[
+ \frac{2(x_Q-y_P)(y_P-y_{P'})}{(x_Q-y_{P'})^3}.
+\]
+It has constant sign on the output interval and absolute value at
+least a fixed multiple of \(B^{-100/c}\).
+
+Condition the law of \(Q\) on the retained family and push it forward by \(Q\mapsto\lambda_Q\). This slope law gives a ball of radius \(r\ge\delta\) mass at most \(B^{150} r^c\)
+for \(r\le1\). Use the first line of~\eqref{eq:laws} weakened to exponent \(c\), on a
+preimage of radius at most \(C B^{100/c}r\), and the conditioning loss \(B^{32}\). The bound
+is trivial if that radius exceeds one. The slope range stays in a fixed positive compact
+interval. Since \(N\le\delta^{-1+c}\) and the \(K\) in \sect{projection} equals \(B^{1/c}\),
+\eqref{eq:directions} contradicts the finite lemma. This proves
+Proposition~\ref{prop:strict}.\hfill\(\square\)
+
+The mixed derivative ratio is essential in this argument. A constant mixed derivative would
+give just one direction and would fail the slope hypothesis of \sect{projection}.
+
+\section{From endpoint distributions to weighted centers}\label{sec:paths}
+
+The two endpoint transforms are not simultaneous diagonalizations of
+the quantum observations. We will compare the probabilities of two
+separate scalar sublevel events. Then a single weight at the center
+will let us estimate the exceptional events on either side.
+
+To prove~\eqref{eq:moving}, consider any sequence \(v=v_h\) of band
+unit vectors. Pass to a subsequence on which their averaged costs
+converge to the lower limit. Use the capped tests \(F=F_{T_0}\) of \sect{cost} on a diagonal
+with \(T_0\to\infty\) sufficiently slowly.
+Require~\eqref{eq:transport}--\eqref{eq:compression}, \eqref{eq:compare} with errors tending
+to zero for any fixed number of products and the fixed-stage weights below. Such a diagonal
+exists by using at stage \(n\) the first \(n\) bounds and \(T_0=n\), with \(h\) small enough
+for those bounds and \(T_0/L\le1/n\). Constants involving \([P,W]\) and fixed-stage symbol
+seminorms are allowed to depend on \(n\). In~\eqref{eq:transport} take the vector bound large
+enough at that stage for each application. All translations of band vectors have the same
+spectral localization.
+
+Write \(v_s=U(sL)v\) and \(m_h(s)=\langle v_s,A_h(F)v_s\rangle\). The smooth symbol bound
+and~\eqref{eq:cap} give \(-o(1)\le m_h\le1+o(1)\). Pass to a weak-\(*\) limit \(0\le m\le1\)
+on \([-2,S+2]\). Integrals converge on every fixed subinterval. For every fixed
+\(s\in[0,S]\),
+\begin{equation}\label{eq:baseline}
+ \int_{s-1}^{s+1}m(t)\,dt\ \ge\ 1 .
+\end{equation}
+Indeed the unweighted laws of the two paths for \(v_s\) are obtained by pushing forward
+\(|V_\pm v_s|^2d\lambda\,db\), summing over charts. They have masses tending to one and first
+moments at time 1 summing in the limit to the left side by~\eqref{eq:transport}. The
+elementary cutoff argument just below uses only~\eqref{eq:complement}
+for~\eqref{eq:baseline}. It can take a further subsequence for each \(s\) without changing
+the given \(m\).
+
+\subsection{Why only separate path laws are needed}
+
+Use the compact space of nondecreasing 2-Lipschitz paths starting at zero on \([0,1]\), in
+the uniform norm. Limit laws are supported on the 1-Lipschitz paths. Define a bad start by
+\begin{equation}\label{eq:bad}
+ f\in\mathcal B\ \Longleftrightarrow
+    f(z)<16cz\ \text{for some }0<z\le1/8 .
+\end{equation}
+This set is open. We use the following two choices of scalar cost and threshold.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Observation & Cost \(C(f)\) & Threshold \(D\)\\
+\midrule
+Basic cost & \(f(1)\) & \(1\)\\
+With a charge for a bad start & \(f(1)+d_*\ind_{\mathcal B}(f)\) & \(1+d_*\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+In either row \(C\) is nonnegative and lower semicontinuous. For any compact path sets
+\(K_+,K_-\) on whose 1-Lipschitz members \(C(f)+C(g)<D\) for every pair, the restricted norm
+\begin{equation}\label{eq:cutoff}
+ \|\ind_{K_+}(p_{+,h})\,T\,\ind_{K_-}(p_{-,h})\|\to0 .
+\end{equation}
+If it stayed positive along a subsequence, subdivide the compact sets into finitely many
+pieces of diameter at most \(1/n\) at each fixed \(n\). Some pair of pieces has norm bounded
+below along a subsequence by a positive number depending on \(n\), by the triangle
+inequality. Choose \(h\) small enough in that subsequence to give a lower bound \(h^{o(1)}\)
+on a diagonal, then take converging representative paths from the two compact sets. All data
+in the selected pieces have paths converging uniformly to these limiting paths, which are
+1-Lipschitz since the pieces used are nonempty on actual data. Reduction~\eqref{eq:phase}
+supplies scalar sets with the same lower-bound convention. Apply~\eqref{eq:count},
+\eqref{eq:complement} and~\eqref{eq:strict}.
+
+For the second row a bad start on either side already pays the added \(d_*\), and two good
+starts force the strict bound~\eqref{eq:strict}. Either way one gets a contradiction.
+
+\begin{lemma}[Scalar cost inequality]\label{lem:scalar}
+Let \(w_s\) be a bounded vector family with the localization and errors
+of~\eqref{eq:transport}, and use either a single center or integration over a bounded
+interval of centers. Write \(\alpha_\pm\) for subsequential weak limits of its two data laws,
+with the same integration over \(s\). Their common mass is \(M_0=\lim\int\|w_s\|^2ds\), with
+the obvious single-vector interpretation. Then
+\begin{equation}\label{eq:scalar}
+ \int C\,d\alpha_++\int C\,d\alpha_-
+    \ \ge\ D M_0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For \(r+t<D\) the compact sublevels \(C\le r,\ C\le t\) satisfy~\eqref{eq:cutoff}. Their
+product has a neighborhood covered by finitely many open rectangles of vanishing restricted
+norm. Indeed for any pair of limiting 1-Lipschitz paths in these sublevels, failure for every
+shrinking pair of neighborhoods would give the same diagonal contradiction
+as~\eqref{eq:cutoff}, now at that very pair. A path outside the closed 1-Lipschitz subset has
+an empty data neighborhood eventually. By compactness choose open neighborhoods of the two
+sublevels whose product lies in the finite union. Refine the rectangles into finitely many
+disjoint coordinate pieces to get vanishing norm on that product.
+
+For these open neighborhoods \(O_+,O_-\), reconstruct \(V_+w_s=T V_- w_s+o(1)\)
+by~\eqref{eq:transport}. Restrict on the left to \(O_+\), discard the \(O_-\) component by
+the norm bound just proved and use \(\|T\|\le1+o(1)\). Squaring, integrating and using the
+weak-limit lower bound for open sets gives
+\(\alpha_+(C\le r)+\alpha_-(C\le t)\le M_0\).
+Let \(t\uparrow D-r\). Except at the countably many atoms one can use the closed sublevel at
+\(D-r\) as well. Integrating in \(0<r<D\) gives~\eqref{eq:scalar} by the layer-cake formula,
+first for costs truncated at \(D\). More explicitly, the integrals of
+the two sublevel probabilities add to at most \(D M_0\), whereas
+their sum equals
+\[
+ 2D M_0-\sum_{\sigma=\pm}\int\min(C,D)\,d\alpha_\sigma .
+\]
+The assertion follows since \(C\ge\min(C,D)\).
+\end{proof}
+
+In particular the first row with \(w=v_s\) gives~\eqref{eq:baseline} for each fixed
+\(s\). Its proof only uses~\eqref{eq:complement}.
+
+\subsection{A common weight and the time-translation identity}
+
+We want both profiles to grow from the origin. Consider a path
+that is constant on most of the center interval and rises on one
+short subinterval. Sampling uniformly in time may give predominantly
+constant initial segments. Sampling against the increment of the
+path gives that constant part zero weight. The issue is to implement
+this sampling with the same quantum weight for the two signs.
+
+Quantize the two smooth functions \(\sqrt{F/2}\) and \(\sqrt{1-F/2}\) as self-adjoint tests
+\(W_1,W_2\) cut off radially and equal to those symbols on the shell. Their squares sum to
+the identity up to \(o(1)\) on localized vectors and \(W_1^2=A_h(F)/2+o(1)\) there. Use
+\(w_s=W_i v_s\) and integrate over \(0\le s\le S\) with ordinary length measure. Take weak
+limits \(\alpha_\sigma^i\) of the data laws along the same subsequence. The masses of
+\(\alpha_\sigma^1,\alpha_\sigma^2\) sum to \(S\), and
+\begin{equation}\label{eq:weights}
+ \begin{aligned}
+ M_1:=\alpha_\sigma^1(\mathrm{all})&=\tfrac12\int_0^S m(s)\,ds,\\
+ \sum_{\sigma,i}\int f(1)d\alpha_\sigma^i(f)
+    &=\int_0^S\int_{s-1}^{s+1}m(t)\,dt\,ds .
+ \end{aligned}
+\end{equation}
+The first identity follows from the squares. The second uses~\eqref{eq:transport}
+and~\eqref{eq:commute} to commute one weight past the integral and sum the squares.
+Interchanging the two time integrals tests weak-\(*\) convergence against an integrable
+function.
+
+The advantage of using the same weight at both endpoints is
+\begin{equation}\label{eq:exceptional}
+ \alpha_\sigma^1(\mathcal B)\le128c
+    \qquad(\sigma=+,-).
+\end{equation}
+Here the sampling identity has no invariance error, even for an arbitrary band vector.
+Partition \([0,S]\) into at most four intervals of lengths \(r\le1/2\). For the positive sign
+let \(s_0\) be the left endpoint of one such interval and for the negative sign its right
+endpoint. Parametrize this interval by \(s=s_0+\sigma t,\ 0\le t\le r\). Use an unweighted
+limiting path law \(\gamma_\sigma\) of \(v_{s_0}\) at this sign. We may take the finitely
+many additional subsequences needed for these laws and the weighted laws on the subintervals.
+For a continuous test \(P_1\) of the initial \(1/8\) of a path, the contribution of this
+subinterval to \(\int P_1\,d\alpha_\sigma^1\) is
+\begin{equation}\label{eq:sampling}
+ \frac12\int\left[\int_0^r
+        P_1\big(f(t+\cdot)-f(t)\big)\,df(t)\right]d\gamma_\sigma(f).
+\end{equation}
+
+\emph{Proof of~\eqref{eq:sampling}.}
+First take a polynomial in finitely many initial evaluations. By~\eqref{eq:transport} the
+weighted test is evaluated on \(W_1 v_s\) by the corresponding ordered polynomial in
+\(C_{\sigma,[0,z]}\). By~\eqref{eq:commute} move one weight across it and place \(A_h(F)/2\)
+on the left. Conjugate the whole test back to \(v_{s_0}\). The polynomial now involves
+\(C_{\sigma,[t,t+z]}\), and the leftmost factor is \(U(\sigma tL)^*A_h(F)U(\sigma tL)/2\).
+This is exact time translation.
+
+On intervals of a partition of \([0,r]\) freeze \emph{only the polynomial} at their left
+ends, keeping the leftmost factor integrated. The error is bounded by \(C_{P_1}\) times the
+mesh, since moving an integration endpoint by \(\Delta t\) costs at most \(\|A_h(F)\||\Delta
+t|\), uniformly bounded on the diagonal. At fixed mesh, \eqref{eq:transport} now converts
+every integrated factor to the corresponding path increment on \(v_{s_0}\). All shifted
+evaluations end by \(5/8\). Let the mesh decrease. The Stieltjes sums converge uniformly on
+the Lipschitz path space. Polynomial approximation on this compact space
+proves~\eqref{eq:sampling} for continuous tests and thus identifies the two measures on
+initial paths. This order of integration needs no pointwise derivative limit of the paths.
+
+\emph{The exceptional starts.}
+For one path \(f\), a bad translated start \(t\) belongs to an interval \([t,t+z]\) with
+increment less than \(16cz\). Enlarge a little at both ends to an open interval with
+increment less than \(32c\) times its length, extending \(f\) constantly to the left if
+needed. All such intervals can stay in one interval of length one since \(r+1/8\le5/8\).
+Cover any compact subset of the bad starts by finitely many such intervals and delete
+redundant ones. At most two of the remaining intervals cover any point, since among three
+meeting there one is contained in the union of the other two. Their total length is at most
+two. Thus the \(df\)-mass of the bad starts is at most \(64c\), by inner regularity.
+Equation~\eqref{eq:sampling} costs at most \(32c\) per subinterval. This
+proves~\eqref{eq:exceptional}.
+
+\section{Proof of the moving-center bound}\label{sec:centers}
+
+We now combine the two estimates on starts. The central interval
+itself must carry cost. At \(s=S/2\), \eqref{eq:baseline} and \(m\le1\) imply
+\begin{equation}\label{eq:middle}
+ \int_0^S m(t)\,dt\ge 1-(2-S)=q .
+\end{equation}
+Apply~\eqref{eq:scalar} with the second row to the two first-weight laws, and with the first
+row to the two second-weight laws. Adding and using~\eqref{eq:weights}--\eqref{eq:middle}
+yields
+\begin{equation}\label{eq:gain}
+ \begin{aligned}
+ &\int_0^S\left(\int_{s-1}^{s+1}m(t)\,dt-1\right)ds\\
+ &\qquad\ge d_*\big(M_1-\alpha_+^1(\mathcal B)-\alpha_-^1(\mathcal B)\big)\\
+ &\qquad\ge d_*(q/2-256c)=qd_*/4 .
+ \end{aligned}
+\end{equation}
+Dividing by \(S\le2\) gives \(2G(q)\). Inequality~\eqref{eq:compare} transfers this lower
+bound to the original fixed code. This proves~\eqref{eq:moving} for \(D_R\). The proof never
+selects unrelated vectors at different times. In particular the quantifier \(\inf_v\)
+in~\eqref{eq:moving} is outside the integral.
+
+\section{Narrow windows and the band operator}\label{sec:spectral}
+
+\subsection{Eigenfunctions and a quadratic loss in the width}
+
+For an eigenvector every translate is a scalar multiple. Thus~\eqref{eq:moving} at \(q=1\)
+gives \(2\mu(a)-1\ge2G\) along any converging sequence. Use~\eqref{eq:approx} and let
+\(\varepsilon\downarrow0\) to get~\eqref{eq:entropy}. Energy localization and fixed-time
+Egorov give invariant probability limits by compactness. The same invariance holds for all
+the following windows since their widths tend to zero.
+
+In fact for fixed \(b\ge0\) and the \emph{hard spectral support} \(|P-R|\le b/L\), the estimate is
+\begin{equation}\label{eq:quadratic}
+ h_\mu(g^1)\ \ge\ \tfrac12+G-\tfrac23 b^2 .
+\end{equation}
+Use the diagonal capped functions~\eqref{eq:cap}, and center the outer observation interval
+at zero, so both integrations are over \([-1,1]\). On the sub-band put \(B=L(P-R)\),
+\(\|B\|\le b\). The compression of \(A_h(F)-I/2\) has norm at most \(1/2+o(1)\) by smooth
+positivity at each stage. Writing \(A\) for this compression, we have
+\[
+ m_h''(s)=-\langle v_s,[B,[B,A]]v_s\rangle,\qquad
+ |m_h''(s)|\le4b^2\|A\|\le (2+o(1))b^2 .
+\] The linear term integrates to zero. Consequently
+\[
+ 1+2G\ \le\ \liminf_h\frac12\int_{-1}^1\int_{-1}^1 m_h(s+t)\,dt\,ds
+ \ \le\ 2\limsup_h m_h(0)+\tfrac43 b^2 .
+\]
+The left inequality is the capped assertion~\eqref{eq:gain}, applied after translating the
+initial vector by \(-L\).
+
+For the right use the second moment of the sum of two independent uniforms on \([-1,1]\),
+which is \(2/3\). The pointwise symbol comparison in~\eqref{eq:cap} gives \(\limsup
+m_h(0)\le\mu(a)\) if the stages grow sufficiently slowly.
+
+For each fixed stage the expectation tends to \(\mu(F_{T_0})\le\mu(a)+\epsilon_T\) by
+invariance, and we include this in the diagonal conditions. Now apply~\eqref{eq:approx}. In
+particular one may take any \(b\le\sqrt{3G/4}\) for the gain \(G/2\). For \(o(1/L)\) take
+\(b\downarrow0\). The quadratic estimate uses hard support. A bound on a residual alone does
+not bound the generator on
+its entire spectral support. This proves Theorem~\ref{thm:entropy}.
+
+\subsection{The boundary matrix and its trace normalization}
+
+In~\eqref{eq:transform} put \(r=\ind_{|\lambda-1|\le hL},\ n_h=\max(1,\|V_+\|,\|V_-\|)\),
+\(T_\sigma=r V_\sigma/n_h\). Now take the \emph{raw} code \(a\) in~\eqref{eq:paths}, write
+\(p_\sigma=p_{\sigma,h}(1)\), and put
+\begin{equation}\label{eq:matrix}
+ \begin{aligned}
+ M_\sigma &= T_\sigma^* p_\sigma T_\sigma+3(I-T_\sigma^*T_\sigma),\\
+ H_R &=\Pi(M_++M_-)\Pi-I+\tfrac{3\log L}{L}I,\qquad
+ Z_R=R^{-H_R}.
+ \end{aligned}
+\end{equation}
+The last two operators act on the band. The term with coefficient \(3\) assigns a fixed cost
+to the part
+of a vector omitted by the truncated transform. The scalar shift will
+absorb the logarithmic factors in the trace estimate. Equations~\eqref{eq:transport}
+and~\eqref{eq:compression} give \(H_R=D_R(a)+o(1)\) in band norm by the uniform
+quadratic-form estimate. In particular~\eqref{eq:moving} holds for \(H_R\).
+
+We need a trace estimate in addition to the norm comparison.
+An \(o(1)\) change in the exponent \(H_R\) can change \(R^{-H_R}\)
+by an unbounded factor. We therefore work with~\eqref{eq:matrix} directly. Set
+\(Q_\sigma=T_\sigma^*R^{-p_\sigma}T_\sigma\). Formula~\eqref{eq:angular}, the \(O(h^{-1})\)
+kernel bound in~\eqref{eq:transform} and the \(O(h^{-3/2})\) cross bound proved
+after~\eqref{eq:phase} give
+\[
+ \Tr Q_\sigma=O_a(L),\qquad
+ \Tr(Q_+Q_-)=O_a(hL^2).
+\]
+The second estimate is the squared Hilbert--Schmidt norm of the weighted cross kernel, with
+\(O(hL)\) for each radial length and \(O_a(h)\) for each angular weight integral. No band
+projection is inserted between the two transforms.
+
+Put \(\tau=R^{-3}\), and let \(E\) project onto the span of the band and the eigenvectors of
+either \(Q_\sigma\) of eigenvalue \(>\tau\). The rank is \(O_a(R^3 L)\) by the trace
+estimates and the elementary Weyl upper bound \(O(R^2)\) for the band. On this finite space
+take \(X_\sigma=EQ_\sigma E+\tau I\). Then
+\(-L E M_\sigma E\le\log X_\sigma\).
+Indeed use the isometry \(z\mapsto(T_\sigma z,(I-T_\sigma^*T_\sigma)^{1/2}z)\) on that space
+and compress the logarithm of \(\operatorname{diag}(R^{-p_\sigma},\tau I)\). The logarithm of
+the compression dominates the compressed logarithm and is at most \(\log X_\sigma\). Both
+inequalities follow by integrating the inverse order and inverse compression inequalities
+against the usual resolvent formula for the logarithm. The latter inverse inequality follows
+by taking the supremum of \(2\Re\langle x,y\rangle-\langle y,Ay\rangle\), \(A>0\), over the
+smaller and larger spaces.
+
+Scalar Jensen on an eigenbasis of the band compression of \(M_++M_-\), followed by the finite
+Golden--Thompson inequality~\cite{G,T}, gives
+\[
+ \Tr_{\Pi} e^{-L\Pi(M_++M_-)\Pi}
+   \le\Tr_{E} e^{\log X_++\log X_-}
+   \le\Tr_{E}X_+X_- .
+\]
+The main term on the right is \(\|Q_+^{1/2} E Q_-^{1/2}\|_{\HS}^2\). Replacing \(E\) by \(I\)
+changes the norm by at most \(\sqrt{\tau\Tr Q_-}\), since \(\|Q_+^{1/2}(I-E)\|\le\sqrt\tau\).
+The scalar shifts contribute \(O_a(\tau L+\tau^2R^3L)\). Multiplying by \(R/L^3\) gives
+\begin{equation}\label{eq:trace}
+ \Tr Z_R\le C_a/L,\quad H_R\ge0
+    \quad\text{eventually}.
+\end{equation}
+In fact each eigenvalue of \(Z_R\) is then bounded by \(C_a/L<1\).
+
+\subsection{Compression before exponentiation}
+
+Let \(J_R\) be any nonempty spectral subinterval of the band, of radius at most \(b/L\) about
+an arbitrary center, and let \(B_J\) project onto it. Uniformly over such intervals,
+\begin{equation}\label{eq:subband}
+ \liminf_R\inf_{J_R}\lambda_{\min}
+       \big((B_J H_R B_J)|_{\operatorname{ran}B_J}\big)
+    \ \ge\ 2G-\tfrac23 b^2 .
+\end{equation}
+Indeed take a minimizing sequence of vectors. Replace \(D_R(a)\) from below by \(D_R(F)\)
+using~\eqref{eq:compare}. For \(D_R(F)\) the band norm is \(\le1+o(1)\) and~\eqref{eq:gain}
+gives the averaged bound \(2G\). In the outer average over \([-1,1]\) the generator after
+subtraction of the center phase has norm \(\le b\) on \(J_R\). The second derivative bound is
+now \((4+o(1))b^2\) and the second moment \(1/3\), giving~\eqref{eq:subband}. This step
+controls \(H_R\) itself on a subspace. The extra averaging in~\eqref{eq:quadratic} was needed
+to control the fixed observable.
+
+For \(b\le\sqrt{3G/4}\), form
+\[
+ \begin{gathered}
+ Z_J=\exp[-L(B_J H_R B_J)|_{\operatorname{ran}B_J}],\\
+ \overline H=\tfrac12\int_{-1}^1 U(sL)^*H_R U(sL)\,ds,\qquad
+ \overline Z=R^{-\overline H}.
+ \end{gathered}
+\]
+Each of \(Z'=Z_J,\overline Z\) on its own invariant space satisfies, for all large \(R\),
+\begin{equation}\label{eq:exponential}
+ \begin{gathered}
+ \|Z'\|\le R^{-G},\qquad \Tr Z'\le C_a/L,\\
+ \sup_{t\in\R}\Tr(Z'U(t)Z'U(-t))\le (C_a/L)R^{-G}.
+ \end{gathered}
+\end{equation}
+Use~\eqref{eq:subband} or~\eqref{eq:moving} for the norm. For the trace use scalar Jensen in
+an eigenbasis of the compressed or averaged \(H\), then~\eqref{eq:trace}. The final
+inequality uses positivity. Exponentiating the compression and compressing the exponential
+are different operations. In particular~\eqref{eq:exponential} is not an estimate of the
+unmodified single-time trace.
+
+\subsection{Repeated projections at finitely many propagation times}
+
+\begin{proposition}[Repeated observations]\label{prop:returns}
+Let \(G_q=G(q)\), \(x=G_q/2\), \(F_x=\ind_{(-\infty,x]}(H_R)\) on the band. Choose any fixed
+integer \(n\ge 8S/G_q\), and use the grid
+\(s_j=1+(j+1/2)S/n,\ 0\le j<n\).
+It lies between 1 and 3. For every fixed code, for all sufficiently large \(R\),
+\begin{equation}\label{eq:grid}
+ \left\|\frac1n\sum_j U(s_jL)^* F_x U(s_jL)\right\|
+    \le 1-G_q/4 .
+\end{equation}
+The grid and the loss are independent of the code.
+\end{proposition}
+
+\begin{proof}
+Use the capped \(D_R(F)\) along a sufficiently slow diagonal. Its norm is at most \(1+o(1)\),
+it is bounded below by \(-o(1)I\) by~\eqref{eq:baseline}, and \(D_R(F)\le H_R+o(1)I\)
+by~\eqref{eq:compare}. Its integral average is at least \((2G_q-o(1))I\) by~\eqref{eq:gain}.
+All four assertions hold in quadratic-form order uniformly on the band. Otherwise choose
+violating vectors along a subsequence of this diagonal and apply the same proof to them. The
+diagonal estimates in Sections~\ref{sec:measure} and~\ref{sec:cost} are uniform on band
+vectors. A common shift of the integration interval just changes the initial vector.
+
+Add \(o(1)I\) to make \(D_R(F)\) positive, calling the result \(B_0\). Then
+\[
+ B_0\le 2F_x B_0 F_x+2(I-F_x)B_0(I-F_x)
+    \le 2xI+2(I-F_x)+o(1)I.
+\]
+The first inequality is the squared triangle estimate after applying \(B_0^{1/2}\), and the
+second uses the band comparison with \(H_R\) on \(F_x\). The readings of \(B_0\) are
+\((2+o(1))\)-Lipschitz in \(s\) by moving the integration limits. Midpoint discretization
+costs at most \(G_q/8+o(1)\) in the average. Averaging the displayed upper bound and
+comparing gives a deficit of at least \(7G_q/16-o(1)\), which implies~\eqref{eq:grid}.
+\end{proof}
+
+For the Hilbert--Schmidt estimate we keep the intermediate
+projections and take the unnormalized trace. Let \(j_i\) be independent uniform grid indices
+and \(C_m=F_x U(s_{j_m}L) F_x\cdots F_x U(s_{j_1}L) F_x\), with \(C_0=F_x\). Then
+\begin{equation*}\tag{48a}\label{eq:survival}
+ \mathbb E\Tr(C_m^*C_m)
+ \le (1-G_q/4)^m \operatorname{rank}F_x
+ \le e^{-mG_q/4}R^x.
+\end{equation*}
+Indeed, conditioning on the first \(m-1\) indices gives
+\[
+ \mathbb E(C_m^*C_m\mid j_1,\ldots,j_{m-1})
+ \le (1-G_q/4) C_{m-1}^*C_{m-1}
+\]
+by~\eqref{eq:grid}. Iterate and use
+\(R^{-x}\operatorname{rank}F_x\le\Tr Z_R\le1\)
+from~\eqref{eq:trace}.
+
+For any fixed \(A>0\), some word of length \(\lceil4(A+x)L/G_q\rceil\) satisfies
+\(\|C_m\|_{\HS}^2\le R^{-A}\). Each propagation step is between \(L\) and \(3L\). The total
+propagation length here is of order \(L^2\), with projections after every step. This is a
+survival estimate with repeated measurements. Formula~\eqref{eq:grid} by itself permits the
+best center to depend on the input vector. Neither formula gives a small unmeasured two-time
+return.
+
+\section{A positive entropy bound at every fixed width}\label{sec:interpolation}
+
+For large \(b\) the right side of~\eqref{eq:quadratic} becomes negative. There is a different
+consequence of \emph{hard} spectral support that works for every fixed \(b\), even large. We
+will use one vector at many observation times and interpolate
+its values at the opposite translations. More precisely, our bounds are
+\begin{equation}\label{eq:allwidths}
+ \begin{gathered}
+ \mathcal H_M(b)\ge
+ \max\left\{\tfrac12+G-\tfrac23 b^2,\frac1{8NA^2}\right\},\\
+ n=\lceil8(1+b)\rceil,\qquad N=16n,\qquad A=\frac{(2N)^{n-1}}{(n-1)!}.
+ \end{gathered}
+\end{equation}
+In particular the second term is at least \(2^{-135(1+b)}\). Conversely for \(b\ge10\),
+\begin{equation}\label{eq:upper}
+ \mathcal H_M(b)\le 3\cdot4^{-\lfloor b/10\rfloor}.
+\end{equation}
+\subsection{Simultaneous observations for one sign}
+
+The upper bound will follow from the orbit packets in
+\sect{packets}. For the second term in~\eqref{eq:allwidths} we need only~\eqref{eq:baseline},
+so the argument for that term is independent of the strict projection estimate.
+
+Work with a converging sequence and a fixed raw code \(a\). As in \sect{spectral} arrange
+that \(\limsup m_h(0)\le\mu(a)\) for the capped tests. Use
+\[
+ w(r)=e^{-ir L(P-R)}v,\quad
+ M_h(r)=\tfrac12\langle w(r),A_h(F)w(r)\rangle .
+\]
+The vector curve satisfies \(\|w^{(k)}(r)\|\le b^k\) at all orders and all \(r\), and
+\(|M_h'|\le 2b\) eventually for \(b>0\), with zero derivative for \(b=0\).
+By~\eqref{eq:baseline} one sign \(\sigma\), fixed on a subsequence, gives \(\int_0^1
+M_h(\sigma t)dt\ge1/4-o(1)\). Use \(t_j=(j-1/2)/N,\ 1\le j\le N\). Their mean reading is at
+least \(1/4-b/N-o(1)>3/16\) eventually. Take a subsequence on which these scalar values and
+\(M_h(0)\) converge, with \(x=\lim M_h(0)\le\mu(a)/2\).
+
+Use just this one sign for all the following measurements. In its data space let
+\[
+ p_j=\frac{p_{\sigma,h}([t_j-\eta,t_j+\eta])}{4\eta}
+    \in[0,1],\qquad 0<\eta<1/(2N).
+\]
+For \(\omega\in\{0,1\}^N\) let \(T_\omega\) be \(V_\sigma\) followed by multiplication by the
+square root of \(\prod_{\omega_j=1}p_j\prod_{\omega_j=0}(1-p_j)\). Then
+\begin{equation}\label{eq:outcomes}
+ \begin{aligned}
+ \sum_\omega\|T_\omega z\|^2&=\|V_\sigma z\|^2\le(1+o(1))\|z\|^2,\\
+ \sum_{\omega_j=1}\|T_\omega w(r)\|^2
+     &=M_h(r+\sigma t_j)+o(1)\quad
+    (r=0,-\sigma t_j).
+ \end{aligned}
+\end{equation}
+In the second sum the index ranges over strings with the indicated bit. For \(\omega_j=1\),
+summing the other bits leaves precisely the
+multiplier \(p_j\). Thus by~\eqref{eq:transport} this marginal is
+\[
+ \frac1{2\eta}\int_{t_j-\eta}^{t_j+\eta}
+ M_h(r+\sigma t)\,dt+\frac{o(1)}{\eta}.
+\]
+The derivative bound costs \(O(b\eta)\) in replacing the average by
+its midpoint value. Let \(\eta\to0\) sufficiently slowly for the uniform errors
+in~\eqref{eq:transport} divided by \(\eta\) to vanish. The identity in the first line holds
+also on every derivative of \(w\). This construction avoids any assumption of commutation at
+isolated times.
+
+Give the strings mass \(\|T_\omega w(0)\|^2\), of total \(1+o(1)\). Their mean fraction of
+ones exceeds \(3/16\) eventually.
+
+The set \(\mathcal E\) with at least \(n\) ones has mass at least \(1/8-o(1)\), since the
+other strings have fraction at most \(n/N=1/16\). For each such string, select its first
+\(n\) ones in order, at indices \(j_k\), and interpolate the vector \(T_\omega w\) at nodes
+\(r_k=-\sigma t_{j_k}\) to evaluate it at zero. Each node has modulus at most one and the
+spacing of nodes \(k,l\) is at least \(|k-l|/N\). Hence
+\begin{equation}\label{eq:interpolation}
+ \begin{gathered}
+ \left\|T_\omega w(0)-\sum_{k=1}^n \lambda_{\omega k} T_\omega w(r_k)\right\|
+ \le\frac{\sup_{r\in I_\sigma}\|T_\omega w^{(n)}(r)\|}{n!},\\
+ |\lambda_{\omega k}|\le\frac{N^{n-1}}{(k-1)!(n-k)!}.
+ \end{gathered}
+\end{equation}
+Here \(I_\sigma\) joins 0 to \(-\sigma\). The ordinary real interpolation remainder applies
+by testing against a real linear functional of norm one attaining the error norm. The product
+of distances from the target to the nodes is at most one.
+
+\subsection{Summing the interpolation errors}
+
+The nodes depend on the string. Summing a uniform error estimate
+over the strings would introduce a factor exponential in their number. For any differentiable
+vector function \(z\) on \(I_\sigma\),
+\(\sup\|z\|^2\le2\|z(0)\|^2+2\int_{I_\sigma}\|z'(r)\|^2dr\).
+Use this with \(z=T_\omega w^{(n)}\), sum, and apply~\eqref{eq:outcomes}. The square root of
+the sum of squared remainders is at most
+\[
+ (1+o(1))\sqrt{2(1+b^2)}\, b^n/n! \ <\ 1/16
+\]
+eventually. Indeed \(n!\ge(n/e)^n\), \(\sqrt{2(1+b^2)}\le2(1+b)\le n/4\), and
+\((n/4)(3/8)^n<1/16\) for \(n\ge8\).
+
+For a fixed \(k\), group by the selected index \(j_k\).
+Each summand in the group with \(j_k=j\) has \(\omega_j=1\).
+The second line of~\eqref{eq:outcomes} at \(-\sigma t_j\) gives
+\[
+ \sum_{\omega\in\mathcal E}\|T_\omega w(r_k)\|^2
+ \le\sum_{j=1}^N\sum_{\omega_j=1}\|T_\omega w(-\sigma t_j)\|^2
+ =N(x+o(1)).
+\] The sum of the coefficient bounds in~\eqref{eq:interpolation} is \(A\). The triangle
+inequality in the direct sum therefore gives
+\[
+ \sqrt{1/8}\le A\sqrt{Nx}+1/16 .
+\]
+In particular \(x\ge1/(16NA^2)\). Use~\eqref{eq:approx} to prove the second term
+in~\eqref{eq:allwidths}. Finally \(A\le(32en/(n-1))^{n-1}\le128^{n-1}\), \(N\le2^n\),
+\(n\le9(1+b)\), giving the stated exponential estimate. The interpolation argument uses exact
+spectral support. The higher derivatives in~\eqref{eq:interpolation} require control of
+higher spectral
+moments. This completes the lower bound of Theorem~\ref{thm:windows}.
+
+\section{Orbit packets and the two sharp thresholds}\label{sec:packets}
+
+We construct many orthogonal states that follow one orbit for slightly
+less than one logarithmic time, with the estimate uniform on their span.
+The same states serve two purposes. Translating their observation interval
+gives the obstruction for Theorem~\ref{thm:centers}. Filtering them and
+selecting the frequency center proves the upper bound in
+Theorem~\ref{thm:windows}.
+
+\subsection{A code of small cost along one orbit}
+
+Choose an oriented simple closed geodesic \(\gamma\) of primitive length \(l_0\), writing
+\(\gamma\) also for its invariant probability. One can use a shortest noncontractible closed
+geodesic. A self-intersection would split off a shorter noncontractible loop. An embedded
+one-sided geodesic is allowed.
+
+For any \(\epsilon>0\) there is a \emph{single fixed} code of the form~\eqref{eq:code} with
+\begin{equation*}\tag{O1}\label{eq:orbitcost}
+ \begin{aligned}
+ \int_J a(g^t z)\,dt&\le(1+\epsilon)|J|+C &&(z\in X_0),\\
+ \int_J a(g^t z)\,dt&\le\epsilon |J|+C &&(z\in\gamma).
+ \end{aligned}
+\end{equation*}
+These are estimates for every physical interval \(J\), with \(C\) independent of it.
+
+To see this, partition the base by successive differences of small balls with radii below the
+injectivity radius. Refine on \(X_0\) by the two base positions at times 0 and a fixed
+\(0<t_0<\operatorname{inj}(M)\). The two positions determine the unit vector continuously on
+their compact image, so the resulting partition has arbitrarily small diameter. Every ray
+spends zero Lebesgue time on its boundaries, since a geodesic cannot follow a small circle
+and a fixed lifted circle meets a geodesic in at most two points. During any unit time the
+occupation of shrinking neighborhoods of the boundary tends uniformly to zero. Otherwise take
+a converging subsequence of initial points and use dominated convergence away from the
+limiting null set. Choose smooth probabilities \(p_i\) subordinate to small enlargements of
+these cells and agreeing with their indicators outside such a neighborhood. This can be done
+by retaining the disjoint closed cores first. For \(e(z)=-\sum p_i(z)\log p_i(z)\), with
+\(0\log0=0\), ensure
+\(\sup_z\int_0^1e(g^t z)dt<\epsilon/4\)
+since the number of symbols \(m\) was fixed before the neighborhood was chosen.
+
+For sufficiently small fixed \(\rho\), a net tracing every orbit for \(0\le t\le k\) within
+\(\rho\) has size at most \(C_\rho e^k\). In finitely many lifted charts use initial point
+mesh \(c\rho\) and forward endpoint mesh \(c\rho e^{-k}\). At fixed endpoint initial position
+errors stay bounded multiples of their original size, as seen by sending that endpoint to
+infinity. Endpoint derivatives are \(O(e^t)\) in the unit frame. On the closed orbit a net of
+bounded size suffices by phase shift. Choose \(\zeta>0\) with \(\log(1+m\zeta)<\epsilon/4\),
+then \(\rho\) small enough that each \(p_i\) varies by at most \(\zeta\) at that distance.
+For each net point \(y\) use the word probability
+\[
+ \pi_w(y)=\prod_{j=0}^{k-1}
+    \frac{p_{w_j}(g^j y)+\zeta}{1+m\zeta}.
+\]
+Mix the two nets equally, uniformly within each. For a ray traced by a point of the net of
+size \(N\) the mixture dominates its word probability under the actual \(p_i\)'s divided by
+\(2N(1+m\zeta)^k\). Taking cross entropy gives
+\[
+ a(z)\le k^{-1}\log(2N)+\log(1+m\zeta)
+    +k^{-1}\sum_{j=0}^{k-1}e(g^j z).
+\]
+Take \(k\) large, then integrate on \(J\) using the unit-interval bound and a bounded
+remainder. This proves~\eqref{eq:orbitcost}. In particular \(\gamma(a)\le\epsilon\). The
+first net has size \(O_\rho(e^k)\) for each
+fixed small \(\rho\), giving topological entropy at most one.
+The variational principle for the continuous time-one map on the
+compact unit bundle therefore bounds each invariant entropy by one.
+
+\subsection{Uniform localization on a packet subspace}
+
+\begin{proposition}\label{prop:packets}
+Let
+\[
+ \beta>1/2,\qquad \alpha>0,\qquad w=\alpha+\beta<1,\qquad
+    J_*=[-\beta,\alpha].
+\]
+For all sufficiently large real \(R\) there is a subspace \(\mathcal V_R\) of the exact
+band \([R,R+1]\) of dimension \(\gtrsim R^{1-w}\) such that, uniformly for its unit vectors
+\(v\) and intervals \(I\subset J_*\),
+\begin{equation*}\tag{O2}\label{eq:localization}
+ \left\|\int_I U(sL)^*A_h(F)U(sL)v\,ds-|I|\gamma(F)v\right\|
+    \longrightarrow0
+\end{equation*}
+for each fixed smooth test \(F\). \end{proposition}
+
+\begin{proof}
+The transverse spacing and the longitudinal length play different
+roles. The spacing gives enough disjoint translates for a growing
+subspace. A long fixed interval on the lifted axis makes the spectral
+loss small on that entire subspace.
+
+Lift \(\gamma\) to the downward vertical axis, with horizontal coordinate \(u\) and log
+height \(x\). Write \(p=R+1/2,\ \widetilde h=1/p,\ \omega=h^{1-\beta}\). Choose real smooth
+compactly supported unit \(L^2\) functions \(g,\varphi\) with \(\|\partial_x g\|_2<1/100\) by
+dilating a fixed bump, and \(\operatorname{supp}\varphi\subset(-1,1)\). In a transverse
+interval \([h^\alpha,(1+\rho)h^\alpha]\) with fixed \(1+\rho<e^{l_0}\), take centers \(u_i\)
+at spacing \(3\omega\), leaving a margin \(\omega\). There are \(\asymp R^{1-w}\). Project to
+the surface the functions
+\begin{equation*}\tag{O3}\label{eq:packet}
+ w_i(u,e^x)=e^{x/2-ipx}g(x)\omega^{-1/2}
+    \varphi((u-u_i)/\omega).
+\end{equation*}
+Their entire support union upstairs projects injectively for large \(R\). In fact only
+finitely many deck transformations could cause intersections on the fixed compact
+longitudinal range. Distinct lifts of the simple geodesic are disjoint, so only the axis
+stabilizer is relevant in the limit. Its nonidentity elements act by scaling of the
+horizontal coordinate with absolute ratio \(e^{ml_0}\) for a nonzero integer \(m\), possibly
+with reflection. An isometry reversing the axis direction would fix a point of it. The chosen
+positive transverse interval misses its nonidentity images. Thus~\eqref{eq:packet} are
+orthonormal, using \(dz_g=e^{-x}du\,dx\). Compact support in \(x\) is fixed, even if it spans
+many laps.
+
+For \(\widetilde D=(\widetilde h^2P^2-1)/(2\widetilde h)\), conjugation by \(e^{x/2-ipx}\) gives
+\[
+ i\partial_x-\tfrac{\widetilde h}{2}\partial_x^2+
+    \tfrac{\widetilde h}{8}-\tfrac{\widetilde h}{2}e^{2x}\partial_u^2 .
+\]
+On each packet the final term has norm \(O_g(h^{2\beta-1})\). All residuals are supported
+disjointly. On every raw unit combination \(w'\) we obtain
+\(\|\widetilde D w'\|\le1/100+o(1)\)
+and \(\|(P-p)w'\|\le2\|\widetilde D w'\|\). In particular \(\|(P-R)w'\|\) is bounded.
+
+In the lift used in~\eqref{eq:packet}, the forward data concentrate on endpoints within
+\(h^{\alpha-\eta}\) of 0 and the backward data on endpoints within \(h^{\beta-\eta}\) of
+infinity in its local chart, for every fixed \(0<\eta<\min(\alpha,\beta)\). To check this
+restrict first to \(|\lambda-1|\le hL\) by~\eqref{eq:transport} on the entire combination.
+Pull the finitely many overlapping patches back to this lift, transforming endpoints as well.
+
+At an excluded forward endpoint in the chart near zero the absolute horizontal phase
+derivative in the integral~\eqref{eq:transform} is comparable to \(|u-b|\asymp|b|\), by the
+explicit \(B_b\). At an excluded backward endpoint in the infinity chart it is comparable to
+\(|b|\), and higher horizontal derivatives of \(B_b\) there are \(O_j(|b|)\). After rescaling
+by \(\omega\), integration by parts gains \(O(h/(\omega|b|))=O(h^\eta)\) or better per step.
+For the finite chart this uses \(\omega=o(h^\alpha)\), and for the infinity chart it uses the
+stated derivative bounds.
+
+Away from the appropriate chart the full spatial gradient is separated from zero by
+uniqueness of the endpoint for the limiting vertical covector. One gains \(O(h/\omega)\) per
+step there. All constants may depend on the fixed longitudinal support. Take enough steps
+for~\eqref{eq:transform}, the finite chart sum and the factor \(\sqrt{\#\{i\}}\) from an
+arbitrary unit combination. Thus the error is \(o(1)\) on the span.
+
+On any shortened interior of \(J_*\) choose \(\eta\) smaller than the time margin. The
+deviations from the axis for geodesics issued from a fixed point on it are
+\(O(h^{\alpha-\eta}e^{sL})\) forward and \(O(h^{\beta-\eta}e^{|s|L})\) backward. Changing
+base point at fixed endpoint costs \(O(1/L)\) for the normalized integrated tests by the
+vertical-coordinate argument in \sect{measure}. By periodicity the integrated reading of
+\(F\) on the retained data is \(|I|\gamma(F)+o(1)\) uniformly. Split at zero,
+apply~\eqref{eq:transport} and~\eqref{eq:compression}, then let the deleted end lengths tend
+to zero. This proves~\eqref{eq:localization} on the raw span.
+
+Finally choose \(0\le\chi\le1\) smooth supported in \((-1/2,1/2)\), equal to one on
+\([-1/4,1/4]\). On the raw span \(\|\chi(P-p)w'\|^2\ge1-16\|(P-p)w'\|^2>0.98\) for large
+\(R\). For the integrated operator in~\eqref{eq:localization} its commutator with
+\(\chi(P-p)\) is \(O_F(1/L)\) by Fourier inversion, since translating by physical time \(t\)
+changes the interval by at most \(2|t|/L\) in length of symmetric difference.
+
+The image span has the same dimension and the errors in~\eqref{eq:localization} stay
+uniform there.
+\end{proof}
+
+\subsection{The obstruction for short center spans}
+
+Let \(s_*=(\alpha-\beta)/2\), the midpoint of \(J_*\). Translate the entire packet subspace
+by \(U(s_* L)\), obtaining \(\mathcal W_R\). For every \(|s|\le1/2\), the interval
+\([s_*+s-1,s_*+s+1]\) contains \(J_*\). Apply~\eqref{eq:localization}
+with~\eqref{eq:orbitcost} there. On the portions outside \(J_*\), the upper bound per unit of
+scaled length is \(1+\epsilon\) up to an \(o(1)\) integrated error. To see this for any
+interval of length at most one translate the vector to its initial time and
+use~\eqref{eq:transport}, \eqref{eq:compression} and~\eqref{eq:orbitcost} on each ray. Divide
+longer intervals into a bounded number of such pieces. Thus
+\begin{equation*}\tag{O4}\label{eq:short}
+ \begin{aligned}
+ &\sup_{\substack{v\in\mathcal W_R,\ \|v\|=1\\ |s|\le1/2}}
+ \langle U(sL)v,H_R(a)U(sL)v\rangle\\
+ &\qquad\le \epsilon w+(1+\epsilon)(2-w)-1+o(1)
+ =1-w+2\epsilon+o(1).
+ \end{aligned}
+\end{equation*}
+For every \(\eta>0\) we may first take \(w<1\) close enough to 1 and then fix \(\epsilon\)
+and the code so this is \(<\eta\) eventually. In particular for \emph{every center span
+\(0<S\le1\)} the infimum over fixed codes of the limit inferior
+in~\eqref{eq:moving} is zero, by~\eqref{eq:trace} and translation. The code may depend on
+\(\eta\), and \(\dim\mathcal W_R\gtrsim R^{1-w}\). Thus the span must exceed \(L\) for a positive lower bound
+uniform over codes. This completes
+Theorem~\ref{thm:centers}.
+
+\paragraph{A lower bound for the two-factor trace.}
+The same packet obstructs a small return at any single time of
+absolute value at most \(L\). For any unitary \(V\) on the band, let
+\(b_0=\|Z_R^{1/2}VZ_R^{1/2}\|\). Then \(V^*Z_R V\le b_0^2 Z_R^{-1}\). Taking the
+operator-monotone logarithm and evaluating at a unit vector \(v\) gives
+\begin{equation*}\tag{O5}\label{eq:return}
+ \|Z_R^{1/2}VZ_R^{1/2}\|_{\HS}^2
+ \ \ge\ b_0^2\ \ge
+ R^{-\langle v,H_Rv\rangle-\langle Vv,H_RVv\rangle}.
+\end{equation*}
+For \(|t|\le L\) use the same packet at centers \(-t/(2L)\) and \(t/(2L)\)
+in~\eqref{eq:short}. For any \(\eta>0\) a fixed code gives
+\[
+ \Tr(Z_R U(t)Z_R U(-t))\ge R^{-\eta}
+    \qquad(|t|\le L)
+\]
+for all large \(R\), choosing the bound in~\eqref{eq:short} below \(\eta/2\).
+
+In particular a power saving for this trace at \(|t|\le L\) cannot
+hold uniformly over codes. For an eigenfunction limit of entropy at
+most \(1/2+\delta\), \eqref{eq:approx} gives a code with mean \(H_R\) at most
+\(2\delta+2\varepsilon+o(1)\) on the defining subsequence. The
+corresponding exponent in~\eqref{eq:return} is \(4\delta+4\varepsilon+o(1)\),
+since the same expectation occurs twice.
+
+\subsection{Filtering the packet and choosing the window}
+
+Fix \(b\ge10\), put \(n=\lfloor b/10\rfloor\), and select \(\alpha=3/10,\ \beta=3/5\) in
+Proposition~\ref{prop:packets}. For unit \(z_R\in\mathcal W_R\) and each fixed smooth \(F\)
+vanishing on the oriented orbit, \eqref{eq:localization} gives
+\begin{equation*}\tag{O6}\label{eq:inside}
+ \int_{-2/5}^{2/5}\langle U(sL)z_R,
+    A_h(F)U(sL)z_R\rangle\,ds\to0 .
+\end{equation*}
+Use smooth \(0\le F_j\le1\) increasing to \(\ind_{X_0\setminus\gamma}\), zero on a
+neighborhood of \(\gamma\), and take a positive quantization \(A_j\) with \(0\le A_j\le I\),
+equal to \(A_h(F_j)+o(1)\) in norm for fixed \(j\). For example use squared smooth cutoffs of
+the distance in an embedded tube with a smooth constant extension. Quantize their square
+roots with radial cutoff \(\psi\), take adjoint products and divide by the larger of one and
+their norm. The smooth calculus gives the desired principal symbol and norm comparison. The
+same comparisons hold if the central frequency is changed by a bounded amount.
+
+Let \(\chi_n\) be the convolution of \(n\) uniform probability densities on \([-5,5]\). Then
+\(\chi_n\in L^2\), its support lies in \([-5n,5n]\), and its Fourier transform is
+\((\sin(5s)/(5s))^n\) for the convention \(e^{-ist}\). Put \(z_E=\chi_n(L(P-E))z_R\).
+Write \(a_j(s)=\langle U(sL)z_R,A_j U(sL)z_R\rangle\).
+Vector-valued Plancherel in the real center \(E\), applied to
+\(A_j^{1/2}z_E\) and to \(z_E\), gives
+\begin{equation*}\tag{O7}\label{eq:plancherel}
+ \frac{\int_{\mathbb R}\langle z_E,A_j z_E\rangle\,dE}
+      {\int_{\mathbb R}\|z_E\|^2dE}
+  =\frac{\int_{\mathbb R}|\widehat\chi_n(s)|^2
+    a_j(s)\,ds}
+         {\int_{\mathbb R}|\widehat\chi_n(s)|^2 ds}.
+\end{equation*}
+Indeed each eigenfrequency component acquires its own translation phase on Fourier
+transformation. The factor \(1/(2\pi L)\) cancels. The sign change of \(s\) is harmless by
+evenness. The finite band also allows a discontinuity at an endpoint for \(n=1\).
+
+Inside \(|s|\le2/5\) the contribution to the numerator on the right is \(o(1)\) for fixed \(j,n\) by positivity
+and~\eqref{eq:inside}. Outside, the weight integral is at most
+\[
+ \frac{4}{5(2n-1)}\,4^{-n},
+\]
+by integrating \((5|s|)^{-2n}\).
+
+The denominator is at least \(4/(15\sqrt n)\), by using \(|5s|\le1/\sqrt n\), \(\sin
+x/x\ge1-x^2/6\), and \((1-1/(6n))^{2n}\ge2/3\). Thus the ratio is bounded by
+\begin{equation*}\tag{O8}\label{eq:tail}
+ \frac{3\sqrt n}{2n-1}\,4^{-n}+o(1)
+    \le 3\cdot4^{-n}+o(1).
+\end{equation*}
+Some nonzero \(z_E\), normalized to norm one, has expectation at most this bound up to an
+arbitrarily small tolerance. Necessarily \(E\in[R-5n/L,R+1+5n/L]\). Clamp the center to
+\([R,R+1]\) if necessary, keeping the \emph{vector} unchanged. Its spectral support is still
+within the new radius \(5n/L\) since it was in the unit band. For all large \(R\) this is at
+most \(b/\log E_{\mathrm{new}}\) because \(5n\le b/2\).
+
+Choose \(j\to\infty\) slowly on a diagonal so~\eqref{eq:inside} and~\eqref{eq:tail} hold with
+vanishing errors. Ensure \(A_i\le A_j+o(1)\) on this diagonal for each fixed \(i\le j\), by
+the smooth quadratic-form comparison at each fixed pair. Pass to a probability limit \(\mu\).
+Its invariance follows from the shrinking width. Every fixed \(F_i\) has mean at most
+\(3\cdot4^{-n}\), so by monotone convergence
+\[
+ \mu(\gamma)\ge1-3\cdot4^{-n}.
+\]
+The normalized invariant restriction to the orbit, if nonzero, has entropy zero. The
+complementary invariant probability has entropy at most one by \sect{packets}. Recording the
+orbit membership bit once in a length-\(k\) partition name costs at most \(\log2\), so
+\(h_\mu(g^1)\le1-\mu(\gamma)\). This proves~\eqref{eq:upper}. The construction uses a
+superposition of frequencies in the selected window.
+
+Finally suppose \(b(R)\to\infty\). For the \(n\)-th choice use
+the preceding construction at fixed \(b=10n\). Take \(R_n\)
+large enough that \(b(E)\ge10n\) on \([R_n,R_n+1]\),
+\(5n/\log R_n\le1/n\), and each of the first \(n\) tests has
+expectation at most \(3\cdot4^{-n}+1/n\). This is possible by the
+fixed-\(n\) limit just constructed. For the resulting centers
+\(E_n\in[R_n,R_n+1]\) the actual radius is at most
+\(5n/\log R_n\le b(E_n)/\log E_n\). Every cluster measure is invariant
+and carried by the oriented orbit. Its only invariant probability is
+\(\gamma\), so the whole sequence converges to \(\gamma\). This shows why a theorem uniform
+over all shrinking windows with \(\log R\) times their width unbounded cannot give a positive
+entropy floor. In the opposite direction~\eqref{eq:allwidths} excludes full concentration on
+any invariant set carrying only zero-entropy probabilities at every fixed finite \(b\). This
+completes Theorem~\ref{thm:windows}.
+
+\section{What the estimates leave open}\label{sec:limits}
+
+Theorem~\ref{thm:entropy} leaves open the Rudnick--Sarnak quantum
+unique ergodicity conjecture \cite{RS}. It also leaves open whether
+an eigenfunction limit can give positive mass to a periodic orbit.
+Indeed, if \(\mathcal P\) is the union of all periodic orbits, entropy
+affinity gives \(h_\mu(g^1)\le1-\mu(\mathcal P)\). The periodic
+orbits form a countable family, and the invariant restriction to their
+union has entropy zero. Thus the bound proved here is
+\(\mu(\mathcal P)\le1/2-G\). The examples in \sect{packets} concern
+windows whose centers and vectors are chosen together.
+
+For the original exponential \(Z_R=R^{-H_R}\), a power-saving upper
+bound at a single time beyond \(L\) for
+\[
+ \Tr\bigl(Z_R U(t) Z_R U(-t)\bigr)
+ =\|Z_R^{1/2}U(t)Z_R^{1/2}\|_{\HS}^2
+\]
+remains open here. Equation~\eqref{eq:grid} allows different vectors
+to have large return at different times. Equation~\eqref{eq:survival}
+inserts a projection after each propagation, and
+\eqref{eq:exponential} forms the exponential after compression or
+averaging.
+
+Even the infinite-time average of the displayed trace sees an order
+of operations that the moving-center bound does not control. If
+\(E_p\) projects onto the full eigenspace of frequency \(p\) in the
+band, expansion of the finite sum gives
+\[
+ \lim_{T\to\infty}\frac1T\int_0^T
+ \Tr(Z_R U(t)Z_R U(-t))\,dt
+ =\sum_p\|E_p Z_R E_p\|_{\HS}^2 .
+\]
+For \(H=\operatorname{diag}(0,1)\) the unit vector
+\(v=(1,1)/\sqrt2\) has \(\langle v,Hv\rangle=1/2\) and
+\(\langle v,R^{-H}v\rangle=(1+R^{-1})/2\). Adding
+\((2\log L/L)I\) to \(H\) makes the trace of its exponential
+\(O(L^{-2})\) while retaining the discrepancy in powers of \(R\).
+
+\section*{Scope of the finite checks}
+The accompanying Python program checks rational inequalities for the
+constants, polynomial identities at sampled parameters, and finite
+examples of the counting, interpolation and trace arguments. For
+example, it enumerates short products of noncommuting rational
+orthogonal matrices with a rank-two projection and compares their
+mean squared Hilbert--Schmidt norm with the recursion in
+\eqref{eq:survival}. The propagation estimates, uniformity in the
+frequency, limiting path laws and entropy bounds are analytic arguments.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{PW3}
+\small
+\raggedright
+\setlength{\itemsep}{3pt}
+\bibitem[A]{An}
+N.~Anantharaman,
+\paper{10.4007/annals.2008.168.435}{Entropy and the localization of eigenfunctions},
+Ann. of Math. (2) \textbf{168} (2008), no.~2, 435--475.
+
+\bibitem[AN]{AN}
+N.~Anantharaman and S.~Nonnenmacher,
+\paper{10.5802/aif.2340}{Half-delocalization of eigenfunctions for the Laplacian on an Anosov manifold},
+Ann. Inst. Fourier (Grenoble) \textbf{57} (2007), no.~7, 2465--2523.
+
+\bibitem[B]{B}
+J.~Bourgain,
+\paper{10.1007/s11854-010-0028-x}{The discretized sum-product and projection theorems},
+J. Anal. Math. \textbf{112} (2010), 193--236.
+
+\bibitem[BD]{BD}
+J.~Bourgain and S.~Dyatlov,
+\paper{10.4007/annals.2018.187.3.5}{Spectral gaps without the pressure condition},
+Ann. of Math. (2) \textbf{187} (2018), no.~3, 825--867.
+
+\bibitem[Br]{Bro}
+S.~Brooks,
+\paper{10.1093/imrn/rnv050}{Logarithmic-scale quasimodes that do not equidistribute},
+Int. Math. Res. Not. IMRN \textbf{2015}, no.~22, 11934--11960.
+
+\bibitem[C]{talk}
+A.~Cohen,
+\href{https://calendar.math.yale.edu/event/improved-entropy-bound-compact-hyperbolic-surfaces}{\emph{An improved entropy bound for compact hyperbolic surfaces}},
+Yale mathematics colloquium, December 7, 2026. Announcement of joint work with S.~Dyatlov.
+
+\bibitem[CD]{CD}
+A.~Cohen and S.~Dyatlov,
+\href{https://arxiv.org/abs/2610.37549}{\emph{Nonlinear uncertainty principle}},
+arXiv:2610.37549 (2026).
+
+\bibitem[DJ]{DJ}
+S.~Dyatlov and L.~Jin,
+\paper{10.4310/ACTA.2018.v220.n2.a3}{Semiclassical measures on hyperbolic surfaces have full support},
+Acta Math. \textbf{220} (2018), no.~2, 297--339.
+
+\bibitem[E]{Esw}
+S.~Eswarathasan,
+\paper{10.1007/s00220-025-05467-3}{Entropy of logarithmic modes},
+Comm. Math. Phys. \textbf{406} (2025), no.~12, Paper No.~294.
+
+\bibitem[EN]{EN}
+S.~Eswarathasan and S.~Nonnenmacher,
+\paper{10.5802/aif.3137}{Strong scarring of logarithmic quasimodes},
+Ann. Inst. Fourier (Grenoble) \textbf{67} (2017), no.~6, 2307--2347.
+
+\bibitem[G]{G}
+S.~Golden, \paper{10.1103/PhysRev.137.B1127}{Lower bounds for the Helmholtz function},
+Phys. Rev. \textbf{137} (1965), no.~4B, B1127--B1128.
+
+\bibitem[PW1]{finite}
+Q.~Peng and P.~Wu,
+\href{https://github.com/zxcipo753/half-entropy-quantum-limits-finite-volume-hyperbolic-surfaces-three-manifolds}{\emph{Half entropy and quantum limits on finite-volume hyperbolic surfaces and three-manifolds}},
+preprint (2026).
+
+\bibitem[PW2]{anosov}
+Q.~Peng and P.~Wu,
+\paper{10.5281/zenodo.25700789}{A strict half-Ruelle entropy gap on closed Anosov surfaces},
+preprint (2026).
+
+\bibitem[PW3]{higher}
+Q.~Peng and P.~Wu,
+\href{https://github.com/zxcipo753/hyperbolic-manifolds-uniform-half-entropy-gap}{\emph{A uniform gap above half entropy for quantum limits on closed hyperbolic manifolds}},
+preprint (2026).
+
+\bibitem[P]{P}
+G.~Petridis,
+\paper{10.1007/s00493-012-2818-5}{New proofs of Pl\"unnecke-type estimates for product sets in groups},
+Combinatorica \textbf{32} (2012), no.~6, 721--733.
+
+\bibitem[RS]{RS}
+Z.~Rudnick and P.~Sarnak,
+\paper{10.1007/BF02099418}{The behaviour of eigenstates of arithmetic hyperbolic manifolds},
+Comm. Math. Phys. \textbf{161} (1994), no.~1, 195--213.
+
+\bibitem[T]{T}
+C.~J.~Thompson,
+\paper{10.1063/1.1704727}{Inequality with applications in statistical mechanics},
+J. Math. Phys. \textbf{6} (1965), no.~11, 1812--1813.
+
+\bibitem[WP1]{residual}
+P.~Wu and Q.~Peng,
+\href{https://github.com/zxcipo753/hyperbolic-quantum-limits-sharp-logarithmic-residuals}{\emph{Sharp logarithmic residuals and spectral-window exclusion for zero-entropy quantum limits on hyperbolic manifolds}},
+preprint (2026).
+
+\bibitem[WP2]{negative}
+P.~Wu and Q.~Peng,
+\href{https://github.com/zxcipo753/logarithmic-quasimodes-zero-entropy-negative-curvature}{\emph{Logarithmic quasimodes and zero-entropy limits in negative curvature}},
+preprint (2026).
+
+\bibitem[Z]{Zw}
+M.~Zworski,
+\paper{10.1090/gsm/138}{Semiclassical analysis},
+Graduate Studies in Mathematics, vol.~138, American Mathematical Society, Providence, RI, 2012.
+\end{thebibliography}
+\end{document}
