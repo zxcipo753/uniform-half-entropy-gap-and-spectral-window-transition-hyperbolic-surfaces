@@ -15,7 +15,7 @@ contact:
     given-names: "Qian"
     email: "qianpeng@student.unimelb.edu.au"
 date-released: "2026-12-29"
-version: "1.0.0"
+version: "1.0.1"
 license: CC-BY-4.0
 repository-code: "https://github.com/zxcipo753/uniform-half-entropy-gap-and-spectral-window-transition-hyperbolic-surfaces"
 keywords:
@@ -38,6 +38,6 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0008-3096-1669"
   year: 2026
   date-released: "2026-12-29"
-  version: "1.0.0"
+  version: "1.0.1"
   url: "https://github.com/zxcipo753/uniform-half-entropy-gap-and-spectral-window-transition-hyperbolic-surfaces"
   notes: "Preprint."

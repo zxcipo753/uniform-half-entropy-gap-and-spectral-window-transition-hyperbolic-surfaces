@@ -2,17 +2,19 @@
   "title": "A uniform gap above half entropy and the spectral window transition on hyperbolic surfaces",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "description": "On every closed surface of curvature -1, each semiclassical limit of normalized Laplace eigenfunctions has time-one entropy at least 1/2+2^(-238). The same bound holds for spectral windows of width o(1/log R) in the frequency R. For windows of half-width b/log R, the infimum of limiting entropies is positive for each fixed b and decays exponentially in b, up to constants in the exponent. If b tends to infinity, suitably chosen windows admit limits supported on a single oriented closed geodesic. We prove a lower bound for a time-averaged operator on an entire unit frequency band. A positive gain uniform over the coding functions holds precisely when the observation centers range over an interval longer than log R. The proof combines a projection estimate for the logarithmic boundary phase with a sampling identity for translated states.",
+  "description": "<p>Let P be the square root of the nonnegative Laplacian on a closed surface of curvature -1. For normalized eigenfunctions P v_R = R v_R with R tending to infinity, every semiclassical limit at scale h = 1/R has time-one entropy at least 1/2 + 2^(-238). The same bound holds for normalized states with frequency residual o(1/log R), including those in hard windows of radius o(1/log R).</p><p>We test one vector at moving observation centers on the full unit frequency band [R,R+1]. For a fixed S > 0, the centers range over an interval of length S log R. For each fixed code we average the operator, take its minimum eigenvalue, and then take the limit inferior as R tends to infinity. The infimum of these values over codes is positive exactly when S > 1.</p><p>For hard frequency windows of radius b/log R, we give explicit two-sided bounds on the infimum of limiting entropies. It is positive for every fixed b and decays exponentially as b tends to infinity. If b = b(R) tends to infinity, suitably chosen windows admit a limit supported on a single oriented closed geodesic.</p><p>The proof retains the actual row count in the projection estimate. A one-sided estimate for exceptional observation times and a choice of interpolation nodes and spectral filters sharpen the quantitative bounds. We also derive the earlier spectral-window bounds in the frequency convention used here.</p>",
   "publication_date": "2026-12-29",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "creators": [
     {
       "name": "Peng, Qian",
-      "orcid": "0009-0009-2486-2485"
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
     },
     {
       "name": "Wu, Peiwei",
-      "orcid": "0009-0008-3096-1669"
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
     }
   ],
   "language": "eng",

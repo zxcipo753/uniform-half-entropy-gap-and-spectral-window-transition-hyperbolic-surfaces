@@ -32,19 +32,23 @@ window transition on hyperbolic surfaces}
 \maketitle
 
 \begin{abstract}
-On every closed surface of curvature \(-1\), each semiclassical limit of
-normalized Laplace eigenfunctions has time-one entropy at least
-\(1/2+2^{-238}\). The same bound holds for spectral windows of width
-\(o(1/\log R)\) in the frequency \(R\). For windows of half-width
-\(b/\log R\), the infimum of limiting entropies is positive for each
-fixed \(b\) and decays exponentially in \(b\), up to constants in the
-exponent. If \(b\) tends to infinity, suitably chosen windows admit
-limits supported on a single oriented closed geodesic. We prove a
-lower bound for a time-averaged operator on an entire unit frequency
-band. A positive gain uniform over the coding functions holds precisely
-when the observation centers range over an interval longer than
-\(\log R\). The proof combines a projection estimate for the logarithmic
-boundary phase with a sampling identity for translated states.
+Let \(P=\sqrt{-\Delta_g}\) on a closed surface of curvature \(-1\).
+For normalized eigenfunctions \(Pv_R=Rv_R\), \(R\to\infty\), every
+semiclassical limit at scale \(h=1/R\) has time-one entropy at least
+\(1/2+2^{-238}\). The same bound holds for unit vectors with
+\(\|(P-R)v_R\|=o(1/\log R)\), including those in frequency
+windows of radius \(o(1/\log R)\) about \(R\).
+We prove an operator estimate by testing the same vector at moving
+observation centers. On the full band \([R,R+1]\), let the centers
+range over an interval of length \(S\log R\) with \(S>0\) fixed.
+For each fixed code we take the limit inferior of the lowest
+eigenvalue after averaging. The infimum of these values over codes
+is positive exactly when \(S>1\).
+For hard frequency windows of radius \(b/\log R\) we give explicit
+two-sided bounds on the infimum of limiting entropies. It is positive
+for every fixed \(b\) and decays exponentially as \(b\to\infty\).
+For \(b=b(R)\to\infty\), suitably chosen windows admit a limit
+supported on a single oriented closed geodesic.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -73,6 +77,9 @@ measure \(\mu\) obtained along some sequence of real \(R\to\infty\) by
  \int_{T^*M} F\,d\mu,\qquad F\in C_c^\infty(T^*M),
 \]
 in a fixed standard quantization. We write \(\mu(F)=\int F\,d\mu\).
+For eigenfunctions we always take \(R\) to be the eigenfrequency,
+so \(Pv_R=Rv_R\) and \(hP v_R=v_R\). In the entropy estimates
+for spectral windows, \(R\) denotes the center frequency.
 For \(v_R\) supported in a frequency interval of radius \(o(1)\) about
 \(R\), spectral localization and compactness give probability limits
 supported on \(X_0\). For each fixed \(t\), the spectral theorem gives
@@ -84,7 +91,8 @@ We impose no arithmetic, reality, orientability or multiplicity condition.
 We first describe the observable used to test a single vector at many
 centers. Let \(\Pi\) be the spectral projection of \(P\) onto any
 subinterval of \([R-1,R+1]\), including the entire interval or
-\([R,R+1]\). We omit empty bands. The identity in a compressed operator
+\([R,R+1]\). We call \([R,R+1]\) the unit band. We omit empty bands.
+The identity in a compressed operator
 will always mean the identity on its indicated space.
 
 A \emph{code} consists of a finite smooth partition of unity
@@ -108,6 +116,8 @@ self-adjoint semiclassical quantization of the symbol
 \begin{equation}\label{eq:average}
  D_R(F)=\Pi\left[\int_{-1}^{1}U(tL)^* A_h(F)U(tL)\,dt-I\right]\Pi .
 \end{equation}
+The inner integral has mass two. Only the average over centers
+below is normalized by its interval length.
 We will also use \(H_R(a)\), defined by the two boundary measurements
 in \eqref{eq:matrix}. It differs from \(D_R(a)\) by \(o(1)\) in band
 norm. Its normalization matters when we exponentiate the operator.
@@ -121,7 +131,8 @@ For \(0<q\le1\) put
 \end{equation}
 
 \begin{theorem}[Moving centers]\label{thm:centers}
-For every fixed code, every \(q\) as in \eqref{eq:constants}, and
+On any nonempty band as above, for every fixed code,
+every fixed \(q\) as in \eqref{eq:constants}, and
 \(K_R=D_R(a)\) or \(H_R(a)\), one has
 \begin{equation}\label{eq:moving}
  \liminf_{R\to\infty}\lambda_{\min}\left(
@@ -129,7 +140,7 @@ For every fixed code, every \(q\) as in \eqref{eq:constants}, and
 \end{equation}
 The center interval may be translated by any amount depending on \(R\).
 For every fixed \(S>2\) a positive bound follows by subdivision.
-For \(0<S\le1\), on the band \([R,R+1]\) the infimum over fixed codes
+For fixed \(0<S\le1\), on the band \([R,R+1]\) the infimum over fixed codes
 of the left side is zero.
 \end{theorem}
 
@@ -140,19 +151,33 @@ lengths in \((1,2]\). In particular the choice \(S=2\) gives
  \liminf_{R\to\infty}\lambda_{\min}\left(
  \frac1{2L}\int_L^{3L} U(t)^*H_R(a)U(t)\,dt\right)\ge 2G .
 \]
-The minimum is taken \emph{after} integration. The same vector must
-have small cost at many centers to make this minimum small. The
-obstruction \eqref{eq:short} supplies a whole subspace with that
-property for shorter spans, with a code depending on the tolerance.
+The minimum is taken \emph{after} integration, with the same vector
+at every center. For shorter spans \eqref{eq:short} supplies a whole
+subspace of small cost. The code may depend on the tolerance and
+the frequency threshold may depend on the code.
+
+Write \(T_R(S)\) for the average in~\eqref{eq:moving}.
+If \(S_R=1+1/L\), then
+\[
+ \|T_R(S_R)-T_R(1)\|
+ \le 2\|K_R\|(S_R-1)/S_R=o(1)
+\]
+for each fixed code, since \(\|K_R\|=O_a(1)\). Thus the span \(L+1\)
+still gives zero after taking the limit inferior and then the
+infimum over codes on the unit band. The choice of band also matters.
+On a single eigenspace conjugation has no effect, and
+\eqref{eq:subband} with \(b=0\) gives a lower bound \(2G\) in the
+limit inferior for every span.
 
 \begin{theorem}[Entropy]\label{thm:entropy}
-Every probability semiclassical limit \(\mu\) of normalized Laplace eigenfunctions
-on \(M\) satisfies
+Let \(Pv_R=Rv_R\), \(\|v_R\|=1\), and \(R\to\infty\). Every
+semiclassical limit \(\mu\) at \(h=R^{-1}\) satisfies
 \begin{equation}\label{eq:entropy}
  h_\mu(g^1)\ge \tfrac12+2^{-238}.
 \end{equation}
-The same estimate holds for unit vectors in hard spectral windows of
-width \(o(1/L)\). For half-width \(b/L\) with
+The same estimate holds for unit vectors with
+\(\|(P-R)v_R\|=o(1/L)\), in particular for hard spectral windows of
+radius \(o(1/L)\) about \(R\). For hard windows of radius \(b/L\) with
 \(0\le b\le\sqrt{3G/4}\), the lower bound is at least \(1/2+G/2\).
 \end{theorem}
 
@@ -180,9 +205,10 @@ oriented simple closed geodesic. Their actual radii may tend to zero.
 
 Thus bounded scaled widths exclude every zero-entropy limit. Diverging
 scaled widths permit complete periodic concentration along selected
-centers. The two exponential rates in Theorem~\ref{thm:windows} need
-not be optimal. In particular we do not determine \(\mathcal H_M(b)\)
-at a fixed positive \(b\).
+centers. Sections~\ref{sec:interpolation} and~\ref{sec:packets} sharpen
+the displayed bounds by varying the interpolation nodes and the
+filter. The exact value of \(\mathcal H_M(b)\) at a fixed positive
+\(b\) remains open here.
 
 \subsection{Relation to earlier work}
 
@@ -200,43 +226,105 @@ further estimate is needed, let \(m\) be Liouville probability and
  \operatorname{supp}\nu=X_0,\qquad h_\nu(g^1)=\tfrac12 .
 \]
 Here we used affinity of entropy and \(h_m(g^1)=1\).
-This is a test of the two constraints on invariant measures. We know
-of no eigenfunction sequence realizing \(\nu\).
+This special case of the mixtures discussed in \cite{DJ} satisfies
+both constraints. Theorem~\ref{thm:entropy} rules it out as an
+eigenfunction limit.
 
-Cohen and Dyatlov announced a universal positive improvement on
-compact hyperbolic surfaces in December 2026 \cite{talk}. Their work
-on nonlinear uncertainty \cite[Section~3.2]{CD} motivates the
-fourth-moment comparison in \sect{strict}. In our earlier work
+Cohen's announcement of joint work with Dyatlov \cite{talk} states
+the qualitative conclusion \(h_\mu(g^1)\ge 1/2+c\) for eigenfunction
+limits on compact hyperbolic surfaces, with a universal \(c>0\).
+The announcement specifies neither a value of \(c\) nor a threshold
+for moving centers on a frequency band. Their nonlinear uncertainty
+principle \cite[Theorem~1.1]{CD} concerns oscillatory operators.
+Its reduction to an additive energy estimate
+\cite[Section~3.2, Proposition~3.2]{CD} motivates our fourth-moment
+comparison in \sect{strict}. We prove the estimate needed here
+directly, keeping the output interval fixed while sampling the two
+inputs.
+
+In our earlier work
 \cite[Theorem~1]{finite} we obtained a non-effective
 \(\epsilon_M>0\) for exact eigenfunctions on each fixed finite-area
 hyperbolic surface, assuming a probability limit. Our Anosov surface
 result \cite{anosov} also gives a metric-dependent gain. The
 dimension-dependent uniform bound of \cite[Theorem~1]{higher}
-starts in dimension \(d=3\). We retain the description of orbit
-segments by words and the comparison of two input intervals with
-one output interval. Here we track a numerical gain in dimension
-two and work on the entire unit band before using spectral
-concentration.
+starts in dimension \(d=3\). From \cite{finite} we retain the word
+description of orbit segments and the comparison of two input
+intervals with a common output interval. Here a quantitative
+one-dimensional projection estimate and the sampling identity
+\eqref{eq:sampling} give a numerical gain in dimension two for a
+single vector throughout the center average, before any use of
+narrow spectral support.
 
 Brooks \cite{Bro} and Eswarathasan and Nonnenmacher \cite{EN}
 constructed logarithmic quasimodes with positive mass on a closed
 orbit. Eswarathasan \cite{Esw} gave entropy bounds depending on the
-spectral width. Our earlier papers \cite{residual,negative} concern
-the weight of components of positive entropy and the spectral mass
-outside a window for a prescribed limit. In particular they already
-exclude zero entropy for fixed hard logarithmic windows. In
-\cite[Theorem~B and the estimate following (8)]{negative}, the
-component estimate also implies an exponential entropy lower bound
-in constant curvature.
-For comparison, the endpoints in the present frequency convention
-become \(1\pm 2bh/L+b^2h^2/L^2\) for \(-h^2\Delta_g\).
-The quantity estimated here is the infimum of the \emph{entropy itself}
-under exact support in the interval. Our lower estimate uses a
-simultaneous interpolation on one boundary data space. The upper
-estimate selects a frequency center after filtering an orbit packet.
-All arguments for the three theorems are given below using classical
-analytic and dynamical tools. No theorem from a recent preprint or
-announcement is used as an input.
+spectral width. Both exponential orders in Theorem~\ref{thm:windows}
+can already be deduced from \cite{residual,negative}. We spell out
+the deductions because the distinction between a residual and hard
+support affects the constants.
+
+\paragraph{Converting energy windows.}
+Write \(B_b=\ind_{[R-b/L,R+b/L]}(P)\) and
+\(D=(L/h)(-h^2\Delta_g-1)=L(P-R)(1+hP)\).
+The frequency endpoints correspond to energies
+\(1\pm 2bh/L+b^2h^2/L^2\). For fixed \(b\) the range of \(B_b\)
+therefore lies in \(|D|\le 2b+1\) for large \(R\).
+In curvature \(-1\) and dimension two,
+\cite[Theorem~B and the estimate following (8)]{negative} with
+\(\kappa=7/8\) gives weight at least \(\delta_{7/8}(2b+1)\)
+to ergodic components of entropy greater than \(1/16\), where
+\(\log(1/\delta_{7/8}(2b+1))=O(1+b)\). Affinity gives the lower
+bound \(\delta_{7/8}(2b+1)/16\) for \(\mathcal H_M(b)\).
+
+\paragraph{Projecting a state concentrated on an orbit.}
+Suppose normalized \(u_h\) converge to the probability on an
+oriented simple closed geodesic \(\gamma\). Off the window,
+\(|D|\ge 2b-hb^2/L\) for large \(R\), by monotonicity of the energy
+in the nonnegative frequency. Thus every fixed energy window
+\(|D|\le C\) with \(C<2b\) eventually lies in the frequency window.
+For \(b>0\) and integers \(k\ge1\) with \(u_h\in\operatorname{Dom}D^k\),
+\[
+ 1-\|B_bu_h\|^2\le
+ \frac{\|D^ku_h\|^2}{(2b-hb^2/L)^{2k}} .
+\]
+Pass to a subsequence with \(\|B_bu_h\|^2\to p\). If \(p>0\),
+pass further so that \(v_h=B_bu_h/\|B_bu_h\|\) has limit \(\nu\).
+Take a positive contraction \(A_h\) quantizing a smooth cutoff equal
+to one near \(\gamma\) and supported in a tube around it.
+Since \(\|(I-A_h)u_h\|=o(1)\), Cauchy--Schwarz gives
+\[
+ p=\lim|\langle u_h,v_h\rangle|^2
+   \le\lim\langle v_h,A_hv_h\rangle .
+\]
+Shrinking the tube gives \(\nu(\gamma)\ge p\), so
+\(h_\nu(g^1)\le1-p\) by affinity and the entropy bound one.
+Thus \(\mathcal H_M(b)\le1-p\), which also holds for \(p=0\).
+
+For \(-h^2\Delta_g\) at energy one the Hamiltonian flow has speed
+two and unstable exponent two. With prescribed energy one,
+\cite[Proposition~1.5]{EN} supplies such \(u_h\) with
+\(\limsup\|Du_h\|\le C_\gamma\) for any \(C_\gamma>2\pi\).
+For \(b>\pi\), taking \(2\pi<C_\gamma<2b\) gives
+\(1-p\le(C_\gamma/(2b))^2\). Letting \(C_\gamma\downarrow2\pi\)
+yields \(\mathcal H_M(b)\le(\pi/b)^2\).
+For \(b(R)\to\infty\) use \(k=1\) and replace \(b\) by
+\(\min\{b(R),\sqrt L\}\). The discarded norm goes to zero and
+the actual radius goes to zero, giving the full orbit limit.
+
+The high-moment construction proving \cite[(1.4a)]{residual}
+gives, for each fixed \(k\), a sequence with the same orbit limit
+and \(\limsup\|D^ku_h\|\le(4\pi k)^k\).
+Projecting first and then optimizing over \(k\) gives, for \(b>0\),
+\[
+ \mathcal H_M(b)\le
+ \min\bigl\{1,\inf_{k\ge1,\ k\in\mathbb Z}(2\pi k/b)^{2k}\bigr\}.
+\]
+Choosing \(k\sim b/(2\pi e)\) gives exponential decay with rate
+at least \(1/(\pi e)\). The proofs below are independent of these
+comparisons. They give explicit bounds by interpolating on one
+boundary data space and by filtering the very packets that obstruct
+a uniform gain for short center intervals.
 
 \subsection{How the proof uses the center}
 
@@ -717,10 +805,16 @@ row deletion. The event \(|A'|\ge N/K^3\) has probability at least \(1/(4K^3)\) 
 Keep as \(A_\lambda\) its rows with at most \(N/K^9\) bad partners in \(A'\). Let
 \(B_\lambda\) be the columns having at least \(N/K^7\) neighbors in \(A'\). At most \(N/K^9\)
 rows were removed from \(A'\).
-The rows of \(A'\) send at least \(N^2/(2K^5)\) edges into \(V\).
-The columns outside \(B_\lambda\) receive at most \(N^2/K^6\)
-of these, and a column receives at most \(KN\) edges.
-It follows that \(|A_\lambda|\ge N/K^4\) and \(|B_\lambda|\ge N/K^6\).
+Write \(m'=|A'|\ge N/K^3\). Summing the degrees of these \(m'\)
+rows gives at least \(m'N/(2K^2)\) edges. At most
+\(|V|N/K^7\le N^2/K^6\) end outside \(B_\lambda\), and each column
+receives at most \(m'\) edges from \(A'\). Hence
+\[
+ m'|B_\lambda|\ge\frac{m'N}{2K^2}-\frac{N^2}{K^6},\qquad
+ |B_\lambda|\ge\frac{N}{2K^2}-\frac{N}{K^3}\ge\frac{N}{K^6}
+ \quad(K\ge4).
+\]
+Also \(|A_\lambda|\ge m'-N/K^9\ge N/K^4\).
 
 Every pair of these endpoints has at least \(N^2/K^{40}\) three-edge walks \(a,v,u,b\).
 Indeed there are at least \(N/K^7-N/K^9\) good choices of \(u\), each giving at least
@@ -1233,7 +1327,7 @@ function.
 
 The advantage of using the same weight at both endpoints is
 \begin{equation}\label{eq:exceptional}
- \alpha_\sigma^1(\mathcal B)\le128c
+ \alpha_\sigma^1(\mathcal B)\le20c
     \qquad(\sigma=+,-).
 \end{equation}
 Here the sampling identity has no invariance error, even for an arbitrary band vector.
@@ -1268,16 +1362,23 @@ proves~\eqref{eq:sampling} for continuous tests and thus identifies the two meas
 initial paths. This order of integration needs no pointwise derivative limit of the paths.
 
 \emph{The exceptional starts.}
-For one path \(f\), a bad translated start \(t\) belongs to an interval \([t,t+z]\) with
-increment less than \(16cz\). Enlarge a little at both ends to an open interval with
-increment less than \(32c\) times its length, extending \(f\) constantly to the left if
-needed. All such intervals can stay in one interval of length one since \(r+1/8\le5/8\).
-Cover any compact subset of the bad starts by finitely many such intervals and delete
-redundant ones. At most two of the remaining intervals cover any point, since among three
-meeting there one is contained in the union of the other two. Their total length is at most
-two. Thus the \(df\)-mass of the bad starts is at most \(64c\), by inner regularity.
-Equation~\eqref{eq:sampling} costs at most \(32c\) per subinterval. This
-proves~\eqref{eq:exceptional}.
+Fix a path \(f\), put \(T=r+1/8\), and subtract the threshold slope.
+For \(0\le t\le T\) set
+\[
+ H(t)=f(t)-16ct,\qquad j(t)=\min_{t\le u\le T}H(u).
+\]
+Every bad start in \([0,r]\) belongs to \(E=\{H>j\}\), since its
+witness in~\eqref{eq:bad} lies at or before \(T\).
+Uniform continuity of \(H\) gives continuity of \(j\).
+On \(E\) the minimum is attained strictly to the right and remains
+unchanged under small shifts of the left endpoint. Thus \(j\) is
+constant on each component of \(E\). At its right endpoint \(v\)
+one has \(H(v)=j(v)\), since \(T\notin E\). At the left endpoint
+\(u\), possibly zero, \(H(u)\ge j(u)=j(v)\). Consequently
+\(f(v)-f(u)\le16c(v-u)\). Summing and using that \(df\) has no
+atoms gives \(df(E)\le16cT\).
+The factor \(1/2\) in~\eqref{eq:sampling} and at most four
+subintervals give \(8c(S+4/8)\le20c\) for each sign.
 
 \section{Proof of the moving-center bound}\label{sec:centers}
 
@@ -1293,10 +1394,10 @@ yields
  \begin{aligned}
  &\int_0^S\left(\int_{s-1}^{s+1}m(t)\,dt-1\right)ds\\
  &\qquad\ge d_*\big(M_1-\alpha_+^1(\mathcal B)-\alpha_-^1(\mathcal B)\big)\\
- &\qquad\ge d_*(q/2-256c)=qd_*/4 .
+ &\qquad\ge d_*(q/2-40c)\ge qd_*/4 .
  \end{aligned}
 \end{equation}
-Dividing by \(S\le2\) gives \(2G(q)\). Inequality~\eqref{eq:compare} transfers this lower
+Dividing by \(S\le2\) gives at least \(2G(q)\). Inequality~\eqref{eq:compare} transfers this lower
 bound to the original fixed code. This proves~\eqref{eq:moving} for \(D_R\). The proof never
 selects unrelated vectors at different times. In particular the quantifier \(\inf_v\)
 in~\eqref{eq:moving} is outside the integral.
@@ -1305,7 +1406,8 @@ in~\eqref{eq:moving} is outside the integral.
 
 \subsection{Eigenfunctions and a quadratic loss in the width}
 
-For an eigenvector every translate is a scalar multiple. Thus~\eqref{eq:moving} at \(q=1\)
+For \(Pv_R=Rv_R\) we have \(U(t)v_R=e^{-itR}v_R\).
+Thus~\eqref{eq:moving} at \(q=1\)
 gives \(2\mu(a)-1\ge2G\) along any converging sequence. Use~\eqref{eq:approx} and let
 \(\varepsilon\downarrow0\) to get~\eqref{eq:entropy}. Energy localization and fixed-time
 Egorov give invariant probability limits by compactness. The same invariance holds for all
@@ -1336,10 +1438,37 @@ m_h(0)\le\mu(a)\) if the stages grow sufficiently slowly.
 
 For each fixed stage the expectation tends to \(\mu(F_{T_0})\le\mu(a)+\epsilon_T\) by
 invariance, and we include this in the diagonal conditions. Now apply~\eqref{eq:approx}. In
-particular one may take any \(b\le\sqrt{3G/4}\) for the gain \(G/2\). For \(o(1/L)\) take
-\(b\downarrow0\). The quadratic estimate uses hard support. A bound on a residual alone does
-not bound the generator on
-its entire spectral support. This proves Theorem~\ref{thm:entropy}.
+particular one may take any \(b\le\sqrt{3G/4}\) for the gain \(G/2\).
+For a radius \(o(1/L)\) first use each fixed \(b>0\), then let
+\(b\downarrow0\). More generally the same Taylor estimate with outer
+centers in \([-S/2,S/2]\) gives
+\[
+ h_\mu(g^1)\ge\tfrac12+G(q)-(1/3+S^2/12)b^2
+ \qquad(S=1+q,\ 0<q\le1).
+\]
+Indeed the two centered uniforms now have variances \(1/3\) and
+\(S^2/12\). Using only~\eqref{eq:baseline} at the single center
+zero gives the complementary bound \(1/2-b^2/3\).
+
+\paragraph{Spectral tails of quasimodes.}
+For \(\epsilon_R=L\|(P-R)v_R\|\to0\) take
+\(b_R=\sqrt{\epsilon_R}+1/L\). The spectral theorem gives
+\[
+ \|(I-B_{b_R})v_R\|\le\epsilon_R/b_R=o(1).
+\]
+Normalizing \(B_{b_R}v_R\) changes the vector by \(o(1)\) in norm,
+so all semiclassical limits are unchanged. This also applies to
+\(\|(-h^2\Delta_g-1)v_R\|=o(h/L)\) since
+\(-h^2\Delta_g-1=h(P-R)(1+hP)\) and \(1+hP\ge I\).
+This proves Theorem~\ref{thm:entropy}.
+
+The weaker assumption \(\epsilon_R\le C\) gives a bound \(C^2/b^2\)
+on the squared norm discarded at a fixed \(b>0\). It gives no
+uniform higher moment estimates. For instance, a spectral law for
+\(L(P-R)\) with masses \(1-t^{-2}\) at zero and \(t^{-2}\) at
+\(t>1\) has second moment one and \(2k\)-th moment \(t^{2k-2}\).
+This is why the interpolation argument in \sect{interpolation}
+requires a separate support hypothesis.
 
 \subsection{The boundary matrix and its trace normalization}
 
@@ -1477,14 +1606,19 @@ comparing gives a deficit of at least \(7G_q/16-o(1)\), which implies~\eqref{eq:
 \end{proof}
 
 For the Hilbert--Schmidt estimate we keep the intermediate
-projections and take the unnormalized trace. Let \(j_i\) be independent uniform grid indices
-and \(C_m=F_x U(s_{j_m}L) F_x\cdots F_x U(s_{j_1}L) F_x\), with \(C_0=F_x\). Then
+projections and take the unnormalized trace. For independent
+uniform grid indices \(j_i\), put
+\[
+ C_0=F_x,\qquad C_m=F_xU(s_{j_m}L)C_{m-1}\quad(m\ge1).
+\]
+Then
 \begin{equation*}\tag{48a}\label{eq:survival}
  \mathbb E\Tr(C_m^*C_m)
  \le (1-G_q/4)^m \operatorname{rank}F_x
  \le e^{-mG_q/4}R^x.
 \end{equation*}
-Indeed, conditioning on the first \(m-1\) indices gives
+Indeed, \(F_x^2=F_x\) and \(F_x C_{m-1}=C_{m-1}\).
+Conditioning on the first \(m-1\) indices gives
 \[
  \mathbb E(C_m^*C_m\mid j_1,\ldots,j_{m-1})
  \le (1-G_q/4) C_{m-1}^*C_{m-1}
@@ -1538,20 +1672,21 @@ least \(1/4-b/N-o(1)>3/16\) eventually. Take a subsequence on which these scalar
 
 Use just this one sign for all the following measurements. In its data space let
 \[
- p_j=\frac{p_{\sigma,h}([t_j-\eta,t_j+\eta])}{4\eta}
-    \in[0,1],\qquad 0<\eta<1/(2N).
+ p_j=\frac{p_{\sigma,h}([t_j-\eta,t_j+\eta])}{4\eta}.
 \]
+For \(0<\eta<1/(2N)\) each interval lies in \([0,1]\) and
+\(0\le p_j\le1\) by~\eqref{eq:cap}.
 For \(\omega\in\{0,1\}^N\) let \(T_\omega\) be \(V_\sigma\) followed by multiplication by the
 square root of \(\prod_{\omega_j=1}p_j\prod_{\omega_j=0}(1-p_j)\). Then
 \begin{equation}\label{eq:outcomes}
  \begin{aligned}
  \sum_\omega\|T_\omega z\|^2&=\|V_\sigma z\|^2\le(1+o(1))\|z\|^2,\\
  \sum_{\omega_j=1}\|T_\omega w(r)\|^2
-     &=M_h(r+\sigma t_j)+o(1)\quad
-    (r=0,-\sigma t_j).
+     &=M_h(r+\sigma t_j)+o(1).
  \end{aligned}
 \end{equation}
-In the second sum the index ranges over strings with the indicated bit. For \(\omega_j=1\),
+The second line holds for \(r=0\) and \(r=-\sigma t_j\).
+For \(\omega_j=1\),
 summing the other bits leaves precisely the
 multiplier \(p_j\). Thus by~\eqref{eq:transport} this marginal is
 \[
@@ -1613,8 +1748,59 @@ In particular \(x\ge1/(16NA^2)\). Use~\eqref{eq:approx} to prove the second term
 in~\eqref{eq:allwidths}. Finally \(A\le(32en/(n-1))^{n-1}\le128^{n-1}\), \(N\le2^n\),
 \(n\le9(1+b)\), giving the stated exponential estimate. The interpolation argument uses exact
 spectral support. The higher derivatives in~\eqref{eq:interpolation} require control of
-higher spectral
-moments. This completes the lower bound of Theorem~\ref{thm:windows}.
+higher spectral moments, which a bounded first-order residual does
+not supply. This completes the lower bound of Theorem~\ref{thm:windows}.
+
+\paragraph{Dependence on the interpolation parameters.}
+The exponent \(135\) can be reduced by changing the sampling grid.
+For example, take \(n=\lceil4(1+b)\rceil\), \(N=8n\).
+The midpoint loss is at most \(b/N<1/32\), so the limit inferior of the mass
+of strings with at least \(n\) hits is at least \(7/32-1/8=3/32\).
+Since \(b\le(n-4)/4\), the limiting remainder is at most
+\[
+ \sqrt{2(1+b^2)}\,b^n/n!\le
+ \frac{\sqrt2\,n}{4}(e/4)^n e^{-4}\le\frac{\sqrt2}{256}<1/128 .
+\]
+Here \(n(e/4)^n\) decreases for \(n\ge4\).
+As \(\sqrt{3/32}-1/128>1/4\), the same argument gives
+\(\mathcal H_M(b)\ge1/(8NA^2)\) with these new parameters.
+Now \(A\le(16en/(n-1))^{n-1}\le64^{n-1}\) and \(N\le2^{n+1}\).
+Thus \(8NA^2\le2^{13n-8}\le2^{57(1+b)}\).
+
+For the large-\(b\) rate one can also remove the midpoint loss.
+Fix \(\varepsilon>0\) and, for each sufficiently large fixed \(b\), set
+\[
+ n=\lceil(e+\varepsilon)b\rceil,\qquad
+ N=\lceil(2+\varepsilon)n\rceil .
+\]
+Divide the path increments defining \(p_j\) by
+\(2\eta(1+\epsilon_T)\) in place of \(4\eta\).
+By~\eqref{eq:cap} these are still probabilities.
+The readings in~\eqref{eq:outcomes} now use
+\(m_h=2M_h\) up to \(o(1)\). At fixed \(b\) these functions are
+equicontinuous on \([-1,1]\). Pass to a uniform limit \(m\), so
+\(m(0)\le\mu(a)\). By~\eqref{eq:baseline} choose a sign with
+\(\int_0^1m(\sigma t)\,dt\ge1/2\).
+For \(t_j=(j-1+\theta)/N\) the average over \(0<\theta<1\) of
+\(N^{-1}\sum_j m(\sigma t_j)\) equals this integral.
+Fix an interior \(\theta\) attaining at least \(1/2\), and take
+\(\eta\) small enough that every interval stays in \([0,1]\).
+
+The mass of strings with at least \(n\) hits has limit inferior at
+least \(d_\varepsilon=1/2-1/(2+\varepsilon)>0\).
+The node spacing is unchanged. The limiting remainder is at most
+\(\sqrt{2(1+b^2)}(eb/n)^n\), hence below \(\sqrt{d_\varepsilon}/2\)
+for all sufficiently large \(b\). The direct sum estimate gives
+\(A\sqrt{N\mu(a)}\ge\sqrt{d_\varepsilon}/2\).
+Applying~\eqref{eq:approx} gives
+\(\mathcal H_M(b)\ge d_\varepsilon/(4NA^2)\).
+Only now let \(b\to\infty\). Stirling's formula gives
+\(\log A/n\to\log(2e(2+\varepsilon))\), so letting
+\(\varepsilon\downarrow0\) yields
+\[
+ \limsup_{b\to\infty}\frac{-\log\mathcal H_M(b)}{b}
+ \le 2e\log(4e).
+\]
 
 \section{Orbit packets and the two sharp thresholds}\label{sec:packets}
 
@@ -1794,12 +1980,25 @@ longer intervals into a bounded number of such pieces. Thus
  \end{aligned}
 \end{equation*}
 For every \(\eta>0\) we may first take \(w<1\) close enough to 1 and then fix \(\epsilon\)
-and the code so this is \(<\eta\) eventually. In particular for \emph{every center span
-\(0<S\le1\)} the infimum over fixed codes of the limit inferior
-in~\eqref{eq:moving} is zero, by~\eqref{eq:trace} and translation. The code may depend on
-\(\eta\), and \(\dim\mathcal W_R\gtrsim R^{1-w}\). Thus the span must exceed \(L\) for a positive lower bound
-uniform over codes. This completes
-Theorem~\ref{thm:centers}.
+and the code so this is \(<\eta\) eventually. On \([R,R+1]\), for
+each fixed \(0<S\le1\) the infimum over fixed codes of the limit
+inferior in~\eqref{eq:moving} is therefore zero, by~\eqref{eq:trace}
+and translation. The code may depend on \(\eta\), and
+\(\dim\mathcal W_R\gtrsim R^{1-w}\).
+This completes Theorem~\ref{thm:centers}.
+
+The same comparison quantifies the approach to the threshold.
+Write \(\Phi_M(S)\) for the infimum over fixed codes of the left
+side of~\eqref{eq:moving} on the unit band. For \(1<S\le2\)
+and \(|s|\le S/2\), the portion of \(J_*\) missed by the observation
+has length \((|s|-1+w/2)_+\). In~\eqref{eq:short} this adds at
+most that length to the bound, since the outside and inside rates
+differ by one. Averaging gives
+\[
+ \Phi_M(S)\le 1-w+2\epsilon+\frac{(S-2+w)_+^2}{4S}.
+\]
+Taking \(w\uparrow1\) and \(\epsilon\downarrow0\) after the frequency
+limit gives \(2G(q)\le\Phi_M(1+q)\le q^2/(4(1+q))\).
 
 \paragraph{A lower bound for the two-factor trace.}
 The same packet obstructs a small return at any single time of
@@ -1908,7 +2107,69 @@ entropy floor. In the opposite direction~\eqref{eq:allwidths} excludes full conc
 any invariant set carrying only zero-entropy probabilities at every fixed finite \(b\). This
 completes Theorem~\ref{thm:windows}.
 
+\paragraph{Dependence on the filter.}
+For any bounded real even \(\chi\in L^2(\R)\) of positive norm supported in
+\([-b,b]\), \(b>0\), the argument gives
+\[
+ \mathcal H_M(b)\le
+ \frac{\int_{|s|\ge1/2}|\widehat\chi(s)|^2\,ds}
+      {\int_{\mathbb R}|\widehat\chi(s)|^2\,ds}.
+\]
+Indeed, use \(L'=\log(R+1)\) in \(\chi(L'(P-E))\) and in
+\eqref{eq:plancherel}. Clamping the center now gives radius
+\(b/L'\le b/\log E_{\rm new}\) without reserving half the width.
+For \(0<T<1/2\) take \(\beta=3/5\) and
+\(\max(2T,\beta)<w<1\). Since \(L'/L\to1\), the interval
+\([-T,T]L'\) lies inside the centered packet interval for large \(R\).
+After rescaling time, \eqref{eq:localization} gives~\eqref{eq:inside}
+on that interval. The weight is bounded since \(\chi\in L^1\).
+The same diagonal argument bounds the infimum by the ratio with
+tail \(|s|\ge T\). Let \(T\uparrow1/2\) in this numerical bound.
+In particular the convolution filter with \(n=\lfloor b/5\rfloor\)
+already gives \(3\cdot4^{-\lfloor b/5\rfloor}\) for \(b\ge5\)
+by~\eqref{eq:tail}.
+
+For a faster rate take \(b\ge2\) and the Kaiser--Bessel window
+\[
+ \chi(x)=\frac{1}{2\pi}\int_0^{2\pi}
+ \exp\!\bigl(\tfrac12\sqrt{b^2-x^2}\cos\theta\bigr)\,d\theta
+ \quad (|x|\le b),
+\]
+extended by zero. On the sphere of radius \(b\) in \(\mathbb R^3\),
+the first coordinate \(x\) and polar angle about that axis give
+area element \(b\,dx\,d\theta\). For real \(v\), rotation of the
+axis gives \(\int e^{v\cdot X}\,dS(X)=4\pi b\sinh(b|v|)/|v|\).
+The power series in \(v\cdot v\) extends the formula to complex
+vectors. Taking \(v=(-is,1/2,0)\) and dividing by \(2\pi b\) gives
+\[
+ \widehat\chi(s)=2\sinh(bk)/k,\qquad k^2=1/4-s^2 ,
+\]
+with the continuous value at \(k=0\).
+On \(|s|\le1/(2\sqrt b)\) the positive root satisfies
+\(k\ge1/2-2s^2\ge1/2-1/(2b)\). Thus \(bk\ge1/2\) and
+\(2\sinh(bk)/k\ge e^{bk}\). The denominator is at least
+\(e^{b-1}/\sqrt b\). In the numerator put \(u=\sqrt{s^2-1/4}\).
+The two tails together contribute
+\[
+ 8\int_0^\infty\frac{\sin^2(bu)}{u\sqrt{u^2+1/4}}\,du
+ \le 8(1+2\log b+1).
+\]
+Indeed, on the three intervals separated by \(1/b\) and \(1\)
+the integrand without the factor eight is bounded respectively by
+\(2b^2u,\ 2/u,\ 1/u^2\). We obtain
+\[
+ \mathcal H_M(b)\le16e\sqrt b(1+\log b)e^{-b}\qquad(b\ge2).
+\]
+
 \section{What the estimates leave open}\label{sec:limits}
+
+The interpolation and filter estimates give
+\[
+ 1\le\liminf_{b\to\infty}\frac{-\log\mathcal H_M(b)}b
+ \le\limsup_{b\to\infty}\frac{-\log\mathcal H_M(b)}b
+ \le2e\log(4e).
+\]
+Does this rate have a limit, and if so, is it independent of \(M\)?
 
 Theorem~\ref{thm:entropy} leaves open the Rudnick--Sarnak quantum
 unique ergodicity conjecture \cite{RS}. It also leaves open whether
@@ -1948,17 +2209,18 @@ For \(H=\operatorname{diag}(0,1)\) the unit vector
 \(O(L^{-2})\) while retaining the discrepancy in powers of \(R\).
 
 \section*{Scope of the finite checks}
-The accompanying Python program checks rational inequalities for the
-constants, polynomial identities at sampled parameters, and finite
-examples of the counting, interpolation and trace arguments. For
-example, it enumerates short products of noncommuting rational
-orthogonal matrices with a rank-two projection and compares their
-mean squared Hilbert--Schmidt norm with the recursion in
-\eqref{eq:survival}. The propagation estimates, uniformity in the
-frequency, limiting path laws and entropy bounds are analytic arguments.
+The accompanying Python program tests the constants at rational
+parameters, the row and column counts on finite examples, and the
+interpolation and filtering estimates. For piecewise linear paths
+it computes translated integrals and exceptional sets in two ways.
+It also compares the recursion in~\eqref{eq:survival} with a direct
+enumeration of short products of rational orthogonal matrices and
+a rank-two projection. The general projection estimate, quantum
+transport, the limiting identity~\eqref{eq:sampling} and the entropy
+bounds are proved analytically.
 
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{PW3}
 \small
@@ -2020,7 +2282,7 @@ Phys. Rev. \textbf{137} (1965), no.~4B, B1127--B1128.
 
 \bibitem[PW1]{finite}
 Q.~Peng and P.~Wu,
-\href{https://github.com/zxcipo753/half-entropy-quantum-limits-finite-volume-hyperbolic-surfaces-three-manifolds}{\emph{Half entropy and quantum limits on finite-volume hyperbolic surfaces and three-manifolds}},
+\paper{10.5281/zenodo.25718221}{Half entropy and quantum limits on finite-volume hyperbolic surfaces and three-manifolds},
 preprint (2026).
 
 \bibitem[PW2]{anosov}
@@ -2030,7 +2292,7 @@ preprint (2026).
 
 \bibitem[PW3]{higher}
 Q.~Peng and P.~Wu,
-\href{https://github.com/zxcipo753/hyperbolic-manifolds-uniform-half-entropy-gap}{\emph{A uniform gap above half entropy for quantum limits on closed hyperbolic manifolds}},
+\paper{10.5281/zenodo.25679080}{A uniform gap above half entropy for quantum limits on closed hyperbolic manifolds},
 preprint (2026).
 
 \bibitem[P]{P}
@@ -2050,12 +2312,12 @@ J. Math. Phys. \textbf{6} (1965), no.~11, 1812--1813.
 
 \bibitem[WP1]{residual}
 P.~Wu and Q.~Peng,
-\href{https://github.com/zxcipo753/hyperbolic-quantum-limits-sharp-logarithmic-residuals}{\emph{Sharp logarithmic residuals and spectral-window exclusion for zero-entropy quantum limits on hyperbolic manifolds}},
+\paper{10.5281/zenodo.25673162}{Sharp logarithmic residuals and spectral-window exclusion for zero-entropy quantum limits on hyperbolic manifolds},
 preprint (2026).
 
 \bibitem[WP2]{negative}
 P.~Wu and Q.~Peng,
-\href{https://github.com/zxcipo753/logarithmic-quasimodes-zero-entropy-negative-curvature}{\emph{Logarithmic quasimodes and zero-entropy limits in negative curvature}},
+\paper{10.5281/zenodo.25673796}{Logarithmic quasimodes and zero-entropy limits in negative curvature},
 preprint (2026).
 
 \bibitem[Z]{Zw}

@@ -53,14 +53,15 @@ def constants():
         S = 1+q
         check("cap and total gain", c/24 <= ell <= c/16 and
               (Q(1, 8)/ell).denominator == 1 and
-              (q/2-256*c)*dstar/S >= 2*gain > 0, q)
+              16*c*(S+Q(4, 8)) <= 40*c and
+              (q/2-40*c)*dstar/S >= 2*gain > 0, q)
         check("early and late step", min(2*c-8*ell, 2*c-dstar-8*ell) >
               8*c*(Q(1, 8)-8*ell), q)
         check("two step minimizer", (8*c-2*c)*ell > 0 and
               8*c*ell >= 2*c*ell and 16*c < 1, q)
         if q == 1:
-            check("explicit gain", gain == Q(1, 2**238))
-            check("residual exponent", 4*Q(7, 40) == Q(7, 10))
+            check("explicit gain", ell == Q(1, 2**14) and
+                  dstar == Q(1, 2**234) and gain == Q(1, 2**238))
         H = ceil_pow2(c**-2)
         b = c**6
         m = ceil(2/c)
@@ -85,13 +86,12 @@ def constants():
             loss = 2*loss+2*b*(j+1)
         check("polynomial complexity", 3*expo <= c**-10 and
               3*m*c**-10 + 10**5*33*c**-2*J <= 10*c**-11 and
-              (10*c**-11+1000)*m*J <= c**-19, q)
+              1+(10*c**-11+1000)*m*J <= c**-19, q)
         check("digit string separation", m*2**(H+2)*b+b+
               b*(1+c/16)*(J-1) < 1 and J <= c**-6, q)
         check("digit string growth", b*J-40*m*J*c**21 > 1-c+c**2)
         check("all angular losses fit", 184 < 1/c and
-              100*c**21 <= 1 and 16*c*100/c > 6+28 and
-              dstar <= ell*c**22)
+              100*c**21 <= 1 and 16*c*100/c > 6+28)
     # Bookkeeping in powers K^e, and in powers B^e from section 5.
     for need, budget in (
         (2+2-32, -28), (-28+18, -4), (32+7, 40), (3+40, 48),
@@ -143,6 +143,34 @@ def dif(A, B):
 
 
 def graph_checks():
+    # Normalize cardinalities by N and edge counts by N^2. Include the
+    # least admissible row count as well as larger neighborhoods.
+    for K in (Q(j, 4) for j in range(16, 129)):
+        for rows in (K**-3, K**-2, Q(1), K):
+            sent = rows/(2*K**2)
+            outside = K*K**-7
+            cols = (sent-outside)/rows
+            check("row and column lower bounds",
+                  rows-K**-9 >= K**-4 and
+                  cols >= 1/(2*K**2)-K**-3 >= K**-6, K, rows)
+    # Borderline degree example. Each row has N/(2K^2) neighbors:
+    # shared columns followed by disjoint private columns. The latter
+    # lie strictly below the column threshold N/K^7 = 2.
+    K, N = 4, 32768
+    for m in (N//K**3, 2*N//K**3, 3*N//K**3):
+        private = (K*N-N//(2*K**2))//m
+        shared = N//(2*K**2)-private
+        degrees = Counter()
+        for i in range(m):
+            degrees.update(range(shared))
+            start = shared+i*private
+            degrees.update(range(start, start+private))
+        inside = [d for d in degrees.values() if d*K**7 >= N]
+        outside = sum(degrees.values())-sum(inside)
+        check("bipartite degree sums", len(degrees) <= K*N and
+              0 < outside <= Q(N*N, K**6) and
+              m*len(inside) >= Q(m*N, 2*K**2)-outside and
+              len(inside) >= Q(N, K**6), m)
     universe = [Q(-5, 3), Q(-1, 3), Q(0), Q(2, 3), Q(5, 3)]
     sets = [set(z) for n in (1, 2, 3) for z in combinations(universe, n)]
     pairs = {(i, j): dif(a, b) for i, a in enumerate(sets)
@@ -200,6 +228,78 @@ def fourth_moment():
               lhs*len(V)**2 >= mean*mean)
 
 
+def translated_integral(rates, sign):
+    # Seven cells of length 1/16 and heights rates[i]/2. Integrate
+    # p(t)/2 times the square of its one-sided 1/8-window integral.
+    # Work in half-cells for the overlap calculation. Simpson's rule
+    # is exact on each open cell, where the integrand is quadratic.
+    total = 0
+    for i in (range(5) if sign == 1 else range(2, 7)):
+        for offset, weight in ((0, 1), (1, 4), (2, 1)):
+            x = 2*i+offset
+            lo, hi = sorted((x, x+sign*4))
+            mass = sum(a*max(0, min(hi, 2*j+2)-max(lo, 2*j))
+                       for j, a in enumerate(rates))
+            total += weight*rates[i]*mass**2
+    return Q(total, 6*64**3)
+
+
+def path_integral(rates):
+    # Stieltjes form in (40). The increment F(t+1/8)-F(t)
+    # interpolates linearly between successive knot values x and y.
+    knots = [0]
+    for a in rates:
+        knots.append(knots[-1]+a)
+    increments = [b-a for a, b in zip(knots, knots[2:])]
+    total = sum((knots[i+1]-knots[i])*(x*x+x*y+y*y)
+                for i, (x, y) in enumerate(zip(increments, increments[1:])))
+    return Q(total, 6*32**3)
+
+
+def exceptional_starts(rates, level):
+    # H has slopes 2*rates[i]-level on unit cells. Compute the full
+    # future-minimum set E backwards, allowing a partial cell at entry.
+    H = [0]
+    for a in rates:
+        H.append(H[-1]+2*a-level)
+    future = H[-1]
+    lengths = []
+    for i in reversed(range(7)):
+        if H[i] > future:
+            length = Q(1)
+        elif H[i+1] <= future:
+            length = Q(0)
+        else:
+            length = Q(H[i+1]-future, H[i+1]-H[i])
+        lengths.append(length)
+        future = min(future, H[i])
+    lengths.reverse()
+
+    # Independent forward search, including the actual two-cell
+    # bad-start horizon. Crossings with knot levels and with H(t+2)
+    # have denominators dividing 12 (integer slopes of size <= 4).
+    # Midpoints of twelfths therefore give exact lengths. All values
+    # below are scaled by 24 to avoid rounding at equality.
+    mass = bad_mass = 0
+    for i, a in enumerate(rates):
+        count = 0
+        for u in range(1, 24, 2):
+            val = 24*H[i]+u*(2*a-level)
+            in_E = any(24*y < val for y in H[i+1:])
+            count += in_E
+            if i < 5:
+                end = 24*H[i+2]+u*(2*rates[i+2]-level)
+                bad = min(24*H[i+1], 24*H[i+2], end) < val
+                if bad and not in_E:
+                    raise AssertionError((rates, level, i, u))
+                bad_mass += a*bad
+        check("exceptional cell length", Q(count, 12) == lengths[i],
+              rates, level, i)
+        mass += a*count
+    check("one-sided exceptional mass", 2*bad_mass <= 2*mass <= 12*7*level,
+          rates, level)
+
+
 def path_tests():
     # f and g have reversed complementary increments, the equality case.
     for rates in product(range(3), repeat=7):
@@ -210,17 +310,13 @@ def path_tests():
         check("complementary prefix", all(
             f[t]+g[-1]-g[7-t] == 2*t and g[t]+f[-1]-f[7-t] == 2*t
             for t in range(8)))
-        d = Q(1, 7)
-        for t in range(7):
-            # Finite tests for the Stieltjes start sampling (40).
-            check("positive translation sampling",
-                  d*(f[t+1]-f[t])*(f[min(t+2, 7)]-f[t]) ==
-                  d*rates[t]*sum(rates[t:t+2]))
-        # Discrete covering version of the one-sided bad-start estimate.
-        for c in (Q(1, 4), Q(1, 2), Q(3, 4)):
-            bad = [j for j in range(7) if any(
-                f[k]-f[j] < c*(k-j) for k in range(j+1, 8))]
-            check("bad start cover", sum(rates[j] for j in bad) <= 14*c)
+        for sign in (1, -1):
+            check("translated Stieltjes integral",
+                  translated_integral(rates, sign) == path_integral(rates[::sign]),
+                  rates, sign)
+        # Model threshold slopes 1/4, 1/2 and 3/4.
+        for level in (1, 2, 3):
+            exceptional_starts(rates, level)
     # Layer-cake inequality (37) for equal mass transports with a shifted
     # threshold. Atom endpoints are handled by exact truncated lengths.
     for i, j, D in product(range(11), range(11), range(1, 11)):
@@ -267,6 +363,31 @@ def spectral_tests():
         check("hit threshold", Q(1, 4)-b/N > Q(3, 16) and
               Q(3, 16)-Q(n, N) == Q(1, 8) and
               Q(1, 8) > (Q(1, 16)+Q(1, 4))**2)
+        # The second, smaller choice of interpolation parameters.
+        n = ceil(4*(1+b))
+        N = 8*n
+        A = Q((2*N)**(n-1), factorial(n-1))
+        check("refined interpolation", Q(1, 4)-b/N-Q(n, N) > Q(3, 32)
+              and 2*(1+b*b)*(b**n/factorial(n))**2 < Q(1, 128)**2
+              and Q(3, 32) > (Q(1, 128)+Q(1, 4))**2
+              and 8*N*A**2 <= 2**(13*n-8) and 13*n-8 <= 57*(1+b), b)
+    # Put x=L(p-R), t=h/L. The scaled energy is x(2+tx).
+    # Include both endpoints and the bottom of the frequency spectrum.
+    for t, b in product((Q(1, 8), Q(1, 32), Q(1, 128)),
+                        (Q(1, 2), Q(1), Q(2), Q(5, 2))):
+        xs = [-1/t, -2*b, -b, -b/2, Q(0), b/2, b, 2*b, 1/t]
+        energy = [((1+t*x)**2-1)/t for x in xs]
+        check("energy window inclusion",
+              all(abs(D) <= 2*b+1 if abs(x) <= b
+                  else abs(D) >= 2*b-t*b*b
+                  for x, D in zip(xs, energy)))
+        for weights in (range(1, 10), range(9, 0, -1), (0, 1, 2, 3, 4, 3, 2, 1, 0)):
+            tail = sum(w for w, x in zip(weights, xs) if abs(x) > b)
+            check("frequency tail", tail*b*b <=
+                  sum(w*x*x for w, x in zip(weights, xs)))
+            for k in range(1, 5):
+                check("energy tail", tail*(2*b-t*b*b)**(2*k) <=
+                      sum(w*D**(2*k) for w, D in zip(weights, energy)))
     for n in range(1, 151):
         check("sinc bound", (1-Q(1, 6*n))**(2*n) >= Q(2, 3) and
               n <= (2*n-1)**2)
