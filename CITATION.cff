@@ -1,6 +1,6 @@
 cff-version: "1.2.0"
 message: "Please cite the preprint using the preferred citation below."
-type: dataset
+type: software
 title: "A uniform gap above half entropy and the spectral window transition on hyperbolic surfaces"
 authors:
   - family-names: "Peng"
@@ -14,8 +14,8 @@ contact:
   - family-names: "Peng"
     given-names: "Qian"
     email: "qianpeng@student.unimelb.edu.au"
-date-released: "2026-12-29"
-version: "1.0.1"
+date-released: "2026-12-28"
+version: "1.1.0"
 license: CC-BY-4.0
 repository-code: "https://github.com/zxcipo753/uniform-half-entropy-gap-and-spectral-window-transition-hyperbolic-surfaces"
 keywords:
@@ -37,7 +37,7 @@ preferred-citation:
       given-names: "Peiwei"
       orcid: "https://orcid.org/0009-0008-3096-1669"
   year: 2026
-  date-released: "2026-12-29"
-  version: "1.0.1"
+  date-released: "2026-12-28"
+  version: "1.1.0-rc.1"
   url: "https://github.com/zxcipo753/uniform-half-entropy-gap-and-spectral-window-transition-hyperbolic-surfaces"
   notes: "Preprint."

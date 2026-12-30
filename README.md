@@ -1,59 +1,63 @@
 # A uniform gap above half entropy and the spectral window transition on hyperbolic surfaces
 
-Qian Peng and Peiwei Wu · December 29, 2026  
+Qian Peng and Peiwei Wu · December 28, 2026  
 Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-[Manuscript](main.pdf) · [Source](main.tex) · [Finite checks](verify.py) · [Citation](CITATION.cff)
+[Source](main.tex) · [Finite checks](verify.py) · [Citation](CITATION.cff) · [Checksums](SHA256SUMS.txt)
 
-The [archived manuscript and code](https://doi.org/10.5281/zenodo.25733171) are the original release, v1.0.0. This revision is v1.0.1.
+This source revision is **1.1.0-rc.1**, a local release candidate. The [first release](https://doi.org/10.5281/zenodo.25733171) and [version 1.0.1](https://doi.org/10.5281/zenodo.25735171) contain the earlier PDFs. The source includes its bibliography. No PDF of the revised text is included here.
 
 ## Results
 
-Fix a closed surface of curvature $-1$. Write $P=\sqrt{-\Delta_g}$, $L=\log R$ and $G=2^{-238}$. Entropy is in nats for the time-one map of the unit-speed geodesic flow. The constants below are independent of the surface. The proof gives no effective frequency threshold.
+Fix a closed surface of curvature $-1$. Write $P=\sqrt{-\Delta_g}$ and $L=\log R$. Entropy is in nats for the time-one map of the unit-speed geodesic flow. The entropy gain $G>0$ is universal. Frequency thresholds may depend on the surface and the code.
 
-**Theorem 1** tests the same vector at all observation centers. On the full unit band $[R,R+1]$, fix $S>0$ and take the centers in an interval of length $S\log R$. The inner integral in (2) has mass two. The outer average in (4) has mass one. For each fixed code, take the minimum eigenvalue after averaging, then the limit inferior as $R\to\infty$. The infimum of these values over codes is positive exactly when $S>1$. For example, the interval $[L,3L]$ gives a lower bound $2G$. The span $L+1$ still gives infimum zero. The lower bound for $S>1$ also holds on nonempty subbands, whereas the obstruction (O4) uses the whole unit band.
-
-**Theorem 2** gives $h_\mu(g^1)\ge 1/2+G$ for semiclassical limits of normalized eigenfunctions with $Pv_R=Rv_R$, $R\to\infty$ and $h=1/R$. Every unit vector in a multiple eigenspace is allowed. The estimate extends to $\|(P-R)v_R\|=o(1/L)$, hence to energy residuals $\|(-h^2\Delta_g-1)v_R\|=o(h/L)$ and to frequency windows of radius $o(1/L)$. A fixed $O(1/L)$ frequency residual gives no such control of higher spectral moments.
-
-**Theorem 3** concerns exact spectral support for $P$. Let $\mathcal H_M(b)$ be the infimum of limiting entropies over normalized states in $[R-b/L,R+b/L]$, with centers allowed to vary. For every fixed $b\ge0$,
+**Theorem 1.** On the unit frequency band $[R,R+1]$, propagate one unit vector for time $(s+t)L$, with independent uniform $s\in[0,S]$ and $t\in[-1,1]$. Average its observations before taking a semiclassical limit. The infimum of the entropies of these limits is $(1+\Phi_M(S))/2$. For fixed $S>0$ it equals $1/2$ exactly when $S\le1$. At onset,
 
 $$
-\mathcal H_M(b)\ge \max\{1/2+G-2b^2/3,\ 2^{-135(1+b)}\}.
+\frac{4Gq^2}{1+q}\le \Phi_M(1+q)\le\frac{q^2}{4(1+q)}
+\qquad(0<q\le1).
 $$
 
-For $b\ge10$ the upper bound is $3\cdot 4^{-\lfloor b/10\rfloor}$. When $b(R)\to\infty$, selected centers admit a sequence converging to the probability on one oriented closed geodesic. The actual widths may still tend to zero.
+In the operator formulation the inner integral has mass two. The outer average has mass one. Take the lowest eigenvalue **after averaging**, then the limit inferior in frequency, then the infimum over fixed codes. Equation (4a) identifies this quantity with twice the entropy excess. The lower bound applies to every sequence of nonempty subbands in $[R-1,R+1]$.
 
-Sections 9 and 10 refine these estimates. The limit inferior of $-\log\mathcal H_M(b)/b$ as $b\to\infty$ is at least $1$, and the limit superior is at most $2e\log(4e)$. The exact rate remains open.
+**Theorem 2.** Every semiclassical limit of normalized Laplace eigenfunctions with $Pv_R=Rv_R$ has entropy at least $1/2+G$. The same holds for unit vectors with $\|(P-R)v_R\|=o(1/L)$, in particular for exact spectral support in a window of radius $o(1/L)$. The effectiveness remark after the theorem gives the numerical value of $G$ and retains the original lower bound.
 
-## Relation to earlier results
+**Theorem 3.** Without time averaging, let $\mathcal H_M(b)$ be the entropy infimum over limits of unit vectors in $[R-b/L,R+b/L]$, allowing the centers to vary. For every fixed $b\ge0$,
 
-The [Cohen–Dyatlov announcement](https://calendar.math.yale.edu/event/improved-entropy-bound-compact-hyperbolic-surfaces) states a universal positive improvement over half entropy for eigenfunctions. Their [nonlinear uncertainty principle](https://arxiv.org/abs/2610.37549) motivates the fourth-moment argument. The present proof gives an explicit surface-independent constant and a threshold for averages on the entire unit band.
+$$
+\mathcal H_M(b)\ge\max\left\{\frac12+G-\frac{b^2}{2},\ \frac12-\frac{2b^2}{\pi^2},\ \frac14 e^{-8\pi b/5}\right\}.
+$$
 
-Section 1.2 derives both exponential orders from earlier work. The high moments used to prove [(1.4a) in WP1](https://doi.org/10.5281/zenodo.25673162) give an upper bound after projection. [Theorem B and the estimate following (8) in WP2](https://doi.org/10.5281/zenodo.25673796) give the lower bound by entropy affinity. [Eswarathasan–Nonnenmacher, Proposition 1.5](https://doi.org/10.5802/aif.3137) already implies $\mathcal H_M(b)\le(\pi/b)^2$ for $b>\pi$ and full concentration for diverging scaled widths. The proofs in Sections 9 and 10 use interpolation and orbit packets independently of these deductions.
+For $b\ge2$ the upper bound is $6\pi e\sqrt{b-1}\,e^{-b}$. The fixed-width construction selects the centers. When $b(R)\to\infty$, any prescribed sequence of centers admits complete concentration on any prescribed oriented simple closed geodesic. The actual radii can tend to zero.
 
-## Reading guide
+**Theorem 4.** At every finite hard width, a positive proportion of the ergodic components have entropy above any fixed threshold below $1/2+G$. On a connected surface every limit has full support. A flow-ergodic limit can be realized with radius $o(1/L)$ after allowing a change of centers. A bounded first-order residual alone does not give the hard spectral support used here.
 
-| Sections | Main argument |
+**Theorem 5.** In the same hard windows the analogue $\Phi_{M,b}(1)$ is comparable to $(1+b)^{-2}$ with absolute constants. Section 11 gives joint bounds for $0\le S\le2$. On prescribed nonempty subbands of radii $d_R$ in $[R-1,R+1]$ and for positive spans $S_R$, the infimum of the limit inferior vanishes exactly when **one subsequence** has both $d_R L\to\infty$ and $(S_R-1)_+\to0$.
+
+## Proof and context
+
+| Sections | Argument |
 | --- | --- |
-| 2–3 | Transport to the forward and backward endpoints, then count angular cells using the cost of a word. |
-| 4–5 | Exclude simultaneous near-equality by comparing the projections of pairs from two fixed input intervals. |
-| 6–7 | Sample the observation centers by their local cost and bound the exceptional starts separately for each sign. |
-| 8 | Pass to eigenfunctions and narrow windows. Normalize the boundary matrix in (44) and estimate repeated projected returns in (48a). |
-| 9–10 | Interpolate the translated vector on one data space, then filter an orbit packet to select windows with small entropy. |
-| 11 | Separate the measured return estimates from the single-time trace problem. |
+| 2–3 | Read each endpoint separately, identify the entropy of averaged limits and count angular cells by the cost of a word. |
+| 4–5 | Compare two input intervals with a common output interval. A quantitative projection estimate excludes near equality. |
+| 6–7 | Sample two complementary pieces of the center interval against their local cost. Together they yield the quadratic lower bound at onset. |
+| 8 | Bound the loss from narrow spectral support and distinguish compression before exponentiation from repeated measurements. |
+| 9 | Bound relative entropy under translation of one measurement, then transfer estimates to time zero. |
+| 10–11 | Localize a packet subspace in a prescribed band. Filtering and choosing the center give upper bounds. Positive paired observations give the matching critical order. |
+| 12 | Delineate the remaining rate, periodic mass and single-time trace questions. |
 
-Equation (48a) bounds the unnormalized squared Hilbert–Schmidt norm in expectation **with intermediate projections**. The paper leaves open a power saving for the original single-time trace beyond $L$, exclusion of all positive periodic mass for eigenfunction limits, and full Rudnick–Sarnak quantum unique ergodicity.
+The [Cohen–Dyatlov announcement](https://calendar.math.yale.edu/event/improved-entropy-bound-compact-hyperbolic-surfaces) states a universal gain for eigenfunctions. Their [nonlinear uncertainty principle](https://arxiv.org/abs/2610.37549) motivates the fourth-moment argument. Section 1 compares the results with earlier work in the same frequency convention. The high moments in [WP1](https://doi.org/10.5281/zenodo.25673162) and the component weights in [WP2](https://doi.org/10.5281/zenodo.25673796) already imply exponential bounds. [Eswarathasan–Nonnenmacher, Proposition 1.5](https://doi.org/10.5802/aif.3137) implies full concentration for diverging scaled widths by projection. The proofs here are independent of those deductions. The full-support estimate uses [Dyatlov–Jin, Theorem 2](https://arxiv.org/abs/1705.05019).
+
+Equation (48a) concerns the unnormalized squared Hilbert–Schmidt norm in expectation **with intermediate projections**. The unmeasured single-time trace beyond $L$ and full quantum unique ergodicity remain outside the conclusions.
 
 ## Finite verification
 
-Run the following command from the repository directory with Python 3.9 or later. The program uses the standard library, runs deterministically and requires no network access or data files.
+Run the following command with Python 3.9 or later from this directory.
 
 ~~~sh
 python3 verify.py
 ~~~
 
-A successful run reports **128,217 exact finite checks in 57 groups**. The program checks the column bound using rational parameters and explicit graphs. On all $3^7$ seven-cell paths with slopes in $\{0,1/2,1\}$, it compares translated integrals with Stieltjes integrals in both directions and a forward search for exceptional starts with a backward minimum calculation. Other checks cover hyperbolic coordinates, the spectral tail estimates on discrete examples, interpolation constants, a finite Plancherel identity and the trace recursion.
+A successful run reports **189,654 exact finite checks in 87 groups**. The program uses only the standard library and no external data. It compares two evaluations of translated integrals and exceptional starts on all $3^7$ seven-cell paths with slopes in $\{0,1/2,1\}$. Other checks cover graph counts, weighted time identities, spectral compression, interpolation, finite Fourier identities, span kernels and the projected trace recursion. The counts include repeated parameters and regression cases from earlier estimates. The continuum arguments and entropy theorems are proved analytically.
 
-The count includes repeated parameter cases. The projection lemma, passage to limiting path laws, continuous filter estimates and entropy theorems rely on the analytic proofs in the manuscript.
-
-The manuscript contains its bibliography. The license is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

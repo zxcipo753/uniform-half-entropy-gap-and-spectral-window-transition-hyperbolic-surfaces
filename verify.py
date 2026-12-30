@@ -46,12 +46,31 @@ def constants():
         check("uniform power majorants", lhs < rhs, tag, lhs, rhs)
     for q in sorted({Q(j, 100) for j in range(1, 101)} |
                     {Q(1, 2**j) for j in range(1, 45)}):
+        # Revised proof: the exponent is fixed. The grid step and
+        # the two sampling intervals shrink with the surplus q.
+        c, horizon, S = c0, q/8, 1+q
+        ell = q*c/16
+        dstar = ell*c**22
+        G = (1-80*c)*(c/16)*c**22/4
+        Gq = 2*G*q**2/S
+        check("paired scale and grid", 2*ell == c*horizon and
+              dstar < c*horizon and
+              16*c*horizon-dstar-10*ell > 8*c*horizon and
+              8*ell >= 4*(2*ell), q)
+        check("two sampled intervals", q/2+horizon <= Q(5, 8) and
+              4*16*c*(q/2+horizon) == 40*c*q and
+              dstar*(q-80*c*q)/S == 2*Gq <= q*q/(4*S), q)
+        check("universal entropy gain", G == Q(59, 16*2**238)
+              and Gq >= q*q*G > 0, q)
+
+        # Retain the earlier parameter choices as regression cases
+        # for the projection argument and compare the resulting gains.
         c = q / 1024
         ell = Q(1, 8*ceil(2/c))
         dstar = ell*c**22
         gain = q*dstar/16
         S = 1+q
-        check("cap and total gain", c/24 <= ell <= c/16 and
+        check("earlier gain comparison", Gq >= gain and c/24 <= ell <= c/16 and
               (Q(1, 8)/ell).denominator == 1 and
               16*c*(S+Q(4, 8)) <= 40*c and
               (q/2-40*c)*dstar/S >= 2*gain > 0, q)
@@ -60,7 +79,7 @@ def constants():
         check("two step minimizer", (8*c-2*c)*ell > 0 and
               8*c*ell >= 2*c*ell and 16*c < 1, q)
         if q == 1:
-            check("explicit gain", ell == Q(1, 2**14) and
+            check("earlier explicit gain", ell == Q(1, 2**14) and
                   dstar == Q(1, 2**234) and gain == Q(1, 2**238))
         H = ceil_pow2(c**-2)
         b = c**6
@@ -230,7 +249,7 @@ def fourth_moment():
 
 def translated_integral(rates, sign):
     # Seven cells of length 1/16 and heights rates[i]/2. Integrate
-    # p(t)/2 times the square of its one-sided 1/8-window integral.
+    # p(t) times the square of its one-sided 1/8-window integral.
     # Work in half-cells for the overlap calculation. Simpson's rule
     # is exact on each open cell, where the integrand is quadratic.
     total = 0
@@ -241,7 +260,7 @@ def translated_integral(rates, sign):
             mass = sum(a*max(0, min(hi, 2*j+2)-max(lo, 2*j))
                        for j, a in enumerate(rates))
             total += weight*rates[i]*mass**2
-    return Q(total, 6*64**3)
+    return Q(total, 3*64**3)
 
 
 def path_integral(rates):
@@ -253,7 +272,7 @@ def path_integral(rates):
     increments = [b-a for a, b in zip(knots, knots[2:])]
     total = sum((knots[i+1]-knots[i])*(x*x+x*y+y*y)
                 for i, (x, y) in enumerate(zip(increments, increments[1:])))
-    return Q(total, 6*32**3)
+    return Q(total, 3*32**3)
 
 
 def exceptional_starts(rates, level):
@@ -323,6 +342,17 @@ def path_tests():
         if i+j >= D:
             check("cutoff integration", min(i, D)+min(j, D) >= D and
                   all(int(i <= r)+int(j < D-r) <= 1 for r in range(D)))
+    # The middle row of the scalar inequality. Prescribe the forward
+    # increments and add arbitrary surplus to the reversed complementary
+    # increments. Check the backward indexing and every prefix length.
+    for rates in product(range(3), repeat=5):
+        for mask in product(range(2), repeat=5):
+            backward = [2-x*(1-y) for x, y in zip(rates[::-1], mask)]
+            for i in range(6):
+                check("paired interval cost",
+                      sum(rates[:i])+sum(backward[5-i:]) ==
+                      2*i+sum(x*y for x, y in zip(rates[:i], mask[::-1]))
+                      >= 2*i, rates, mask, i)
     for S in range(9, 17):
         for left in range(17-S):
             for right in range(17-S-left):
@@ -340,18 +370,58 @@ def path_tests():
             t = mid+Q(j, 20)
             check("packet intersection", t-1 <= -beta < alpha <= t+1 and
                   1-beta > alpha and 2*beta > 1)
-    check("exact packet band filtering", 1-16*Q(2, 100)**2 > Q(98, 100))
+    # Regression for the former fixed longitudinal cutoff.
+    check("fixed cutoff band filtering", 1-16*Q(2, 100)**2 > Q(98, 100))
     check("filtered packet interior", Q(-3, 20)-Q(2, 5) > -Q(3, 5) and
           Q(-3, 20)+Q(2, 5) < Q(3, 10))
 
 
 
 def spectral_tests():
-    # Symmetric time moments for the two width losses.
+    # u is b squared. Retain the strict margin before rounding.
+    G = Q(59, 16*2**238)
+    for j in range(121):
+        u = Q(j, 120)
+        if u <= Q(1, 2):
+            check("window quadratic loss",
+                  1-(Q(1, 2)-G)/(1-2*u/3) >= Q(1, 2)+G-u/2)
+        check("subband quadratic loss", (2*G-u/3)/(1-u/3) >= 2*G-u/2)
+        u *= 2*G
+        check("strict exponent at endpoint",
+              (2*G-u/3)/(1-u/3) >= (4*G/3)/(1-2*G/3) > G)
+    # Mixing the two complementary time weights in Section 9.
+    previous = Q(0)
+    for j in range(1, 121):
+        t = Q(j, 240)
+        F = 1-(1-(t/(1-t))**2)/(1+(t/(1+t))**2)
+        check("interval distribution", previous < F <= 1 and (F == 1) == (j == 120))
+        previous = F
+        left, right = (1-t)**-2, (1-F)/(1+t)**2
+        W = F/t**2
+        den = (1-t)**2*(1+2*t+2*t*t)
+        check("time weight balance", W == left+right and
+              right == (1-2*t)/den and 0 < den == 1-t*t-2*t**3+2*t**4 < 1)
+        for a, d, e in product(range(5), repeat=3):
+            if a+d >= 4 and a+e >= 4:
+                check("complementary time readings", W*a+left*d+right*e >= 4*W)
+    check("integrated weight minorant", 1+Q(1, 2)-Q(1, 2)**2 == Q(5, 4))
+    check("triangular density constant", 2*(Q(1, 4)+Q(8, 27)) == Q(59, 54))
+    for j in range(241):
+        t = Q(j, 120)
+        check("triangular envelope", t*t*(2-t)/4 <=
+              (Q(1, 4) if t <= 1 else Q(8, 27)))
+        # k^2=1/4-s^2. Compare squares for |s| <= 1/2.
+        s = t/4
+        check("difference filter core", Q(1, 4)-s*s >=
+              (Q(1, 2)-2*s*s)**2 and Q(1, 2)-2*s*s >= 0)
+    # 1/4 times the mean of 1-x^2 on [-1,1].
+    check("filter integral coefficient", (1-Q(1, 3))/4 == Q(1, 6))
+    # Center and observation moments for the overlap bounds.
     moment = lambda j: Q(0) if j % 2 else Q(1, j+1)
     check("symmetric time moments", moment(2) == Q(1, 3) and
           2*moment(2)+2*moment(1)**2 == Q(2, 3))
     for b in [Q(i, 10) for i in range(501)]+[Q(1, 10**103), Q(100)]:
+        # The older, coarser interpolation bound is a regression case.
         n = ceil(8*(1+b))
         N = 16*n
         A = Q((2*N)**(n-1), factorial(n-1))
@@ -363,10 +433,14 @@ def spectral_tests():
         check("hit threshold", Q(1, 4)-b/N > Q(3, 16) and
               Q(3, 16)-Q(n, N) == Q(1, 8) and
               Q(1, 8) > (Q(1, 16)+Q(1, 4))**2)
-        # The second, smaller choice of interpolation parameters.
+        # Current finite alternative (55), plus the older midpoint
+        # error margins, which the shifted grid no longer needs.
         n = ceil(4*(1+b))
         N = 8*n
         A = Q((2*N)**(n-1), factorial(n-1))
+        check("shifted grid interpolation",
+              Q(1, 2)-Q(n, N) == Q(3, 8) > (Q(1, 128)+Q(1, 2))**2 and
+              2*(1+b*b)*(b**n/factorial(n))**2 < Q(1, 128)**2, b)
         check("refined interpolation", Q(1, 4)-b/N-Q(n, N) > Q(3, 32)
               and 2*(1+b*b)*(b**n/factorial(n))**2 < Q(1, 128)**2
               and Q(3, 32) > (Q(1, 128)+Q(1, 4))**2
@@ -412,6 +486,21 @@ def spectral_tests():
             for r in range(n):
                 check("interpolation exactness", sum(
                     w*x**r for w, x in zip(weights, nodes)) == int(r == 0))
+    # A common interior offset does not affect the spacing estimate.
+    for n in (2, 3, 4):
+        N = 8*n
+        for offset in (Q(1, 100), Q(1, 2), Q(99, 100)):
+            for chosen in combinations([0, 1, 2, N//2, N-3, N-2, N-1], n):
+                nodes = [Q(i+offset, N) for i in chosen]
+                coeffs = []
+                for x in nodes:
+                    c = Q(1)
+                    for y in nodes:
+                        if x != y:
+                            c *= -y/(x-y)
+                    coeffs.append(c)
+                check("shifted nodes", sum(coeffs) == 1 and
+                      sum(map(abs, coeffs)) <= Q((2*N)**(n-1), factorial(n-1)))
     # Binary simultaneous readings form a probability and preserve the
     # individual expectations. Endpoint probabilities 0 and 1 are included.
     for ps in product((Q(0), Q(1, 3), Q(1, 2), Q(1)), repeat=4):
@@ -433,7 +522,9 @@ def spectral_tests():
             if not any(chi):
                 continue
             coeff = (1+2j, -1+1j, 2-3j)
-            # Arbitrary linear readout of filtered coordinates.
+            # Arbitrary linear readout of filtered coordinates. The roots
+            # have coordinates 0, 1, -1 and all intermediate coordinates
+            # are small integers exactly represented by Python complex.
             lhs = sum(sq(sum(z*chi[(p-r) % 4] for p, z in zip(spec, coeff)))
                       for r in range(4))
             rhs = 0
@@ -445,6 +536,66 @@ def spectral_tests():
     # The order of compressing and exponentiating matters.
     for r in range(2, 101):
         check("compression order", Q(1, r) < (1+Q(1, r*r))/2)
+
+
+def span_tests():
+    # Independent description of the convolution by interval overlap.
+    def kernel(S, t):
+        if S == 0:
+            return int(abs(t) <= Q(1, 2))
+        lo = max(-S/2, t-Q(1, 2))
+        hi = min(S/2, t+Q(1, 2))
+        return max(0, hi-lo)/S
+
+    for j in range(25):
+        S = Q(j, 12)
+        x, y = max(S-1, Q(0)), max(1-S, Q(0))
+        for k in range(49):
+            t = Q(k, 24)
+            if S >= 1:
+                check("long span kernel", 2*kernel(S, t) >= kernel(Q(1), t))
+            if S > 0:
+                # Integrate the two positive parts by their primitives.
+                missed = sum(max(0, (S-1)/2+u)**2-max(0, (-S-1)/2+u)**2
+                             for u in (t, -t))/(2*S)
+            else:
+                missed = max(0, t-Q(1, 2))
+            check("averaged missed length", 0 <= missed <=
+                  4*(x*x+t*t)*int(t >= y/2))
+            if S >= 1:
+                check("cosine filter moment bound", missed <= (x*x/4+t*t)/S)
+            if S == 1:
+                check("critical span moment bound", missed <= t*t/2)
+            if t == 0 and S >= 1:
+                check("quadratic onset", missed == x*x/(4*S))
+        if S > 1:
+            continue
+        for b in (Q(0), Q(1, 2), Q(1), Q(7), Q(8), Q(25), Q(96), Q(150)):
+            r = max(y, 1/(1+b))
+            check("edge scale", 0 < r <= 1 and b*r <= 1+b*y and
+                  r*r >= (1+b)**-2)
+            n = int(b*y/8)
+            check("sinc tail argument", n == 0 or b*y/(4*n) >= 2)
+            for k in range(13):
+                u = Q(k, 12)
+                t = u*(1-r)
+                check("inner kernel", kernel(1+r, t) <= 3*kernel(S, t))
+                edge = 1-r+u*3*r/2
+                inside = 1-r+u*r/4
+                check("edge transport", kernel(1+r, edge) <= 3*r/2 and
+                      kernel(S, inside) >= r/4 and
+                      max(abs(inside-(1-r)), abs(inside-(1+r/2))) <= 2*r)
+    check("edge divergence factor", 2*2**2*4 == 32 and Q(2, 9) > Q(1, 6))
+    check("filter core lower bound", (1-Q(1, 96))**4*(1-Q(1, 24))**2 > Q(1, 2))
+    for j in range(2, 61):
+        # Choose L*d_R=j^2. Then T/L=1/j and T*d_R=j.
+        for L in (Q(j*j), Q(j**3), Q(j**4)):
+            d, T = j*j/L, L/j
+            check("packet width scaling", d <= 1 and T*T*d == L and
+                  T*d == j and 1/(T*d) == T/L)
+    for j in range(2, 301):
+        S = 1+Q(j, 2)
+        check("subdivision coverage", S/2 <= 2*int(S/2) <= S)
 
 
 def measured_returns():
@@ -506,6 +657,7 @@ def main():
     fourth_moment()
     path_tests()
     spectral_tests()
+    span_tests()
     measured_returns()
     for title, count in counts.items():
         print(f"{title:34s} {count:7d}")
