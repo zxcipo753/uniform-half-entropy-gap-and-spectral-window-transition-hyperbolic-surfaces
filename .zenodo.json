@@ -3,8 +3,8 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "description": "<p>On every closed surface of curvature −1, all semiclassical limits of normalized Laplace eigenfunctions have time-one entropy at least 1/2 + G for an explicit universal G &gt; 0. The same holds for unit vectors with frequency residual o(1/log R).</p><p>For a single unit vector in the unit frequency band [R,R+1], average observations at time (s+t) log R over independent uniform s in [0,S] and t in [−1,1]. The infimum of the entropies of these limits equals 1/2 for 0 &lt; S ≤ 1 and exceeds 1/2 for S &gt; 1. The excess grows quadratically at onset. For hard windows of radius b/log R with freely varying frequency centers, the excess at S = 1 is comparable to (1+b)^(−2).</p><p>Without time averaging, the entropy infimum in these hard windows is positive for every fixed b ≥ 0 and decays exponentially as b grows. We bound the relative entropy of translated observations, prove full support on connected surfaces and realize all flow-ergodic limits in windows of radius o(1/log R) after allowing a change of centers. When b(R) tends to infinity, windows at arbitrary prescribed centers admit complete concentration on any prescribed oriented simple closed geodesic.</p><p>This revision identifies the entropy of time averages by a variational formula, proves matching bounds at the critical span and extends the packet construction to prescribed bands.</p><p>Correspondence to Qian Peng (qianpeng@student.unimelb.edu.au).</p>",
-  "publication_date": "2026-12-28",
-  "version": "1.1.0",
+  "publication_date": "2026-12-29",
+  "version": "1.1.1",
   "creators": [
     {
       "name": "Peng, Qian",

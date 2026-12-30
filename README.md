@@ -1,6 +1,6 @@
 # A uniform gap above half entropy and the spectral window transition on hyperbolic surfaces
 
-Qian Peng and Peiwei Wu · December 28, 2026  
+Qian Peng and Peiwei Wu · December 29, 2026  
 Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
 [Source](main.tex) · [Finite checks](verify.py) · [Citation](CITATION.cff) · [Checksums](SHA256SUMS.txt)
